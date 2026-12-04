@@ -13,8 +13,9 @@ description: Revisa a spec de um requisito com peixinhos sem contexto (egm-revie
 
 ## Passos
 
-1. **Spec.** Confirme o caminho `specs/<RF>/spec.md` e que o status é `em revisão`. Se a spec tiver pendência que
-   bloqueia, pare: o item não está "suficientemente claro" e volta para o refinamento.
+1. **Spec.** Confirme o caminho `specs/<RF>/spec.md` e que o status é `em revisão`. Pendência que bloqueia não impede
+   a revisão: os peixinhos costumam achar mais perguntas, e é melhor levá-las ao cliente de uma vez. Ela impede só a
+   aprovação (passo 5).
 2. **Revisão EGM.** Chame `egm-review` (`/egm:egm-review` no Claude Code) com:
    - `TargetFile`: a spec;
    - `GoldfishContext`: `referencias/spec.md` do plugin, `docs/projeto/` (requisitos e arquitetura) e os arquivos
@@ -27,7 +28,8 @@ description: Revisa a spec de um requisito com peixinhos sem contexto (egm-revie
    contexto não substitui os peixinhos.
 4. **MR da spec.** Faça commit de `specs/<RF>/` e de `specs/indice.md` e abra um MR em rascunho pelo MCP `gitlab`:
    título `spec: <RF> — <título>`, descrição com o resumo da revisão e os achados resolvidos e contestados.
-5. **Gate: aprovar a spec do item** (tech lead). Peça a revisão do tech lead definido em `altis.json`. A skill nunca
+5. **Gate: aprovar a spec do item** (tech lead). Com pendência bloqueante aberta, o MR fica em rascunho e o item volta
+   para o refinamento até a resposta. Peça a revisão do tech lead definido em `altis.json`. A skill nunca
    aprova nem faz merge. Depois da aprovação, marque o RF como `aprovada` em `specs/indice.md`.
 6. **Próximo passo.** RF aprovado entra no planejamento da sprint e na atualização do documento de requisitos e do
    caderno de testes.
