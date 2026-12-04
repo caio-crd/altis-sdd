@@ -4,26 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glossário</title>
-<meta name="description" content="Termos usados no processo SDD da Altis.">
+<meta name="description" content="Siglas e termos usados no processo SDD da Altis, com o nome por extenso e o significado.">
 <link rel="stylesheet" href="assets/estilo.css">
+<style>
+  .busca { width: 100%; max-width: 420px; padding: 10px 14px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); margin: 8px 0 8px; }
+  .vazio { color: var(--muted); display: none; }
+  td.sigla { width: 22%; min-width: 130px; }
+  td.extenso { width: 20%; min-width: 130px; color: var(--muted); }
+  @media (max-width: 720px) {
+    .grupo thead { display: none; }
+    .grupo table, .grupo tbody, .grupo tr, .grupo td { display: block; width: auto; min-width: 0; }
+    .grupo tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .grupo tr:last-child { border-bottom: 0; }
+    .grupo td { border: 0; padding: 2px 0; }
+    td.extenso:empty { display: none; }
+  }
+</style>
 </head>
 <body>
 <main class="wrap">
   <section class="capa">
     <h1>Glossário</h1>
-    <p class="lead">Os termos que aparecem no fluxo, nas specs, nos documentos e no plugin.</p>
+    <p class="lead">Siglas e termos do fluxo, das specs, dos documentos e do plugin, com o nome por extenso e o que cada um significa.</p>
+    <input class="busca" id="busca" type="search" placeholder="Buscar sigla ou termo" aria-label="Buscar no glossário">
+    <p class="vazio" id="vazio">Nenhum termo encontrado.</p>
   </section>
-  <div class="tabela"><table>
-    <thead><tr><th>Termo</th><th>Significado</th></tr></thead>
-    <tbody id="g"></tbody>
-  </table></div>
+  <div id="g"></div>
 </main>
 <script src="assets/dados.js"></script>
 <script src="assets/site.js"></script>
 <script>
-  document.getElementById("g").innerHTML = ALTIS.glossario.map(function (t) {
-    return "<tr><td><b>" + esc(t[0]) + "</b></td><td>" + esc(t[1]) + "</td></tr>";
+  var grupos = [], porGrupo = {};
+  ALTIS.glossario.forEach(function (t) {
+    if (!porGrupo[t[0]]) { porGrupo[t[0]] = []; grupos.push(t[0]); }
+    porGrupo[t[0]].push(t);
+  });
+  document.getElementById("g").innerHTML = grupos.map(function (g) {
+    return '<section class="grupo"><h2>' + esc(g) + '</h2><div class="tabela"><table>' +
+      '<thead><tr><th>Sigla ou termo</th><th>Por extenso</th><th>Significado</th></tr></thead><tbody>' +
+      porGrupo[g].map(function (t) {
+        return '<tr><td class="sigla"><b>' + esc(t[1]) + '</b></td><td class="extenso">' + esc(t[2]) + '</td><td>' + esc(t[3]) + '</td></tr>';
+      }).join("") + '</tbody></table></div></section>';
   }).join("");
+
+  document.getElementById("busca").addEventListener("input", function () {
+    var q = this.value.trim().toLowerCase(), achou = false;
+    document.querySelectorAll(".grupo").forEach(function (sec) {
+      var visiveis = 0;
+      sec.querySelectorAll("tbody tr").forEach(function (tr) {
+        var ok = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+        tr.style.display = ok ? "" : "none";
+        if (ok) visiveis++;
+      });
+      sec.style.display = visiveis ? "" : "none";
+      if (visiveis) achou = true;
+    });
+    document.getElementById("vazio").style.display = achou ? "none" : "block";
+  });
 </script>
 </body>
 </html>

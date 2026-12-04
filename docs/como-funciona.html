@@ -4,44 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Como funciona</title>
-<meta name="description" content="O ciclo de um requisito no processo SDD da Altis, da conversa com o cliente à homologação.">
+<meta name="description" content="Por que o processo SDD da Altis existe, quem faz o quê e como um requisito real percorre o ciclo.">
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body>
 <main class="wrap">
   <section class="capa">
     <h1>Como funciona</h1>
-    <p class="lead">O processo segue o ciclo de vida de um requisito. Abaixo, o caminho de <code>M02-RF-005 — Compartilhar vídeos com as crianças</code> (exemplo do projeto TUTUBE) da conversa com o cliente até a homologação.</p>
+    <p class="lead">O processo em uma página: que problema ele resolve, quem faz o quê e como um requisito real percorre o ciclo. Para o detalhe de cada etapa, veja o <a href="fluxo.html">Fluxo</a>.</p>
   </section>
 
-  <h2>O ciclo de um requisito</h2>
-  <ol class="passos">
-    <li><b>Conversa com o cliente.</b> <code>altis-ata</code> transforma a transcrição em ata, decisões e dúvidas. Cada pedido é classificado em esclarecimento, mudança ou dúvida. Mudança gera um documento MUD e fica parada até a autorização.</li>
-    <li><b>Spec com o elefante.</b> <code>altis-especificar</code> abre a sessão do elefante com o contexto do projeto (<code>egm-draft</code>). A spec nasce em <code>specs/M02-RF-005/spec.md</code> com problema, regras (<code>RN-nnn</code>), critérios de aceite, alternativas e o plano de implementação com os arquivos a mudar.</li>
-    <li><b>Revisão pelos peixinhos.</b> <code>altis-revisar-spec</code> chama três peixinhos sem contexto (<code>egm-review</code>): compreensão, crítica antagônica e prontidão para implementação. O elefante resolve os achados (<code>egm-resolve</code>).</li>
-    <li><b>Gate do tech lead.</b> A spec vai num MR próprio no GitLab. O tech lead aprova. A partir daqui o item está "suficientemente claro" e entra no planejamento.</li>
-    <li><b>Documentos atualizados.</b> <code>altis-requisitos</code> regenera o documento de requisitos (REQ) e <code>altis-qa-caderno</code> gera os casos <code>CT-nnn</code> a partir dos critérios de aceite. O cliente revisa os dois (5 dias úteis).</li>
-    <li><b>Desenvolvimento.</b> <code>altis-desenvolver</code> implementa o plano da spec com testes primeiro e checagens a cada passo. O MR leva a spec, o caminho de leitura e as evidências.</li>
-    <li><b>Revisão e integração.</b> Um revisor sem contexto compara o código com a spec. Um segundo desenvolvedor aprova o MR. O pipeline do GitLab CI/CD atualiza DEV.</li>
-    <li><b>QA interno.</b> O caderno roda na homologação interna, com evidências no registro de execução. O QA faz o exploratório e aprova.</li>
-    <li><b>Pacote e homologação do cliente.</b> <code>altis-pacote</code> cria a tag e o documento ENT. Com a autorização do gerente, <code>altis-homologar</code> publica na homologação do cliente. O retorno é classificado em BUG, MUDANÇA ou DÚVIDA.</li>
-  </ol>
+  <h2>Por que o processo existe</h2>
+  <p>A Altis já tem um fluxo de projetos. O SDD não o troca: ele acrescenta, dentro das mesmas fases, o que costuma dar errado quando agentes de IA entram no desenvolvimento.</p>
+  <div class="tabela"><table>
+    <thead><tr><th>O que costuma dar errado</th><th>O que o processo faz</th><th>Onde aparece</th></tr></thead>
+    <tbody>
+      <tr><td>Cada pessoa e cada agente entende o requisito de um jeito, e o erro só aparece no código</td><td>A spec é escrita num modelo único e revisada por agentes que não viram a conversa, antes de qualquer código</td><td><a href="fluxo.html">Refinar requisitos</a> e a seção abaixo</td></tr>
+      <tr><td>O agente preenche com suposição o que o cliente não disse</td><td>O que falta vira pendência para o cliente. A spec com pendência bloqueante não é aprovada</td><td>Princípio "Não deduzir regras ausentes"</td></tr>
+      <tr><td>Pedido de mudança entra sem registro e muda prazo e custo sem ninguém decidir</td><td>Todo pedido do cliente é classificado. Mudança só avança com o documento MUD aprovado</td><td><a href="gates.html">Gates</a></td></tr>
+      <tr><td>Os documentos do cliente ficam diferentes do sistema</td><td>Os 13 documentos são markdown no repositório e o PDF é gerado das specs aprovadas</td><td><a href="documentos.html">Documentos</a></td></tr>
+      <tr><td>O agente faz sozinho o que só uma pessoa devia decidir</td><td>20 gates com responsável definido. Agente nunca aprova gate de pessoa</td><td><a href="gates.html">Gates</a> e <a href="papeis.html">Papéis e agentes</a></td></tr>
+      <tr><td>Ninguém sabe em que etapa o projeto está nem o que está parado</td><td>A skill <code>altis</code> responde "onde estou?" com a etapa, os itens parados em gate e o próximo passo</td><td><a href="ferramentas.html">Ferramentas e MCPs</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Três figuras</h2>
+  <p>Em todo requisito entram os mesmos três atores. A diferença entre eles é o que enxergam.</p>
+  <div class="grade trio">
+    <div class="cartao el"><span class="tag elefante">Elefante</span><h3 style="margin-top:12px">Sabe tudo do projeto</h3><p>Escreve a spec lendo documento de contratação, atas e código. Pode errar por excesso de contexto: dar como óbvio o que só ele sabe.</p></div>
+    <div class="cartao px"><span class="tag peixinho">Peixinhos</span><h3 style="margin-top:12px">Não sabem nada</h3><p>Leem só a spec. O que eles não entendem, ou não conseguem implementar, volta para o elefante antes de virar código.</p></div>
+    <div class="cartao pe"><span class="tag pessoa">Pessoa</span><h3 style="margin-top:12px">Decide</h3><p>Aprova a spec, o MR, a versão e o que muda o compromisso com o cliente. O agente propõe, a pessoa decide.</p></div>
+  </div>
+
+  <h2>Um requisito, do início ao fim</h2>
+  <p>O exemplo é real. <code>M07-RF-001 — Histórico de alterações da cotação expressa</code> é o requisito do piloto no projeto NSALES, da NOVUS (reconstrução de um CRM). A última coluna mostra até onde o ensaio chegou.</p>
+  <div class="tabela"><table>
+    <thead><tr><th>Etapa</th><th>O que acontece</th><th>Quem</th><th>Sai daqui</th><th>No piloto</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Conversa com o cliente</b></td><td>A transcrição vira ata. Cada pedido é classificado em esclarecimento, mudança ou dúvida (<code>altis-ata</code>)</td><td>Agente, e gerente se houver mudança</td><td>Ata, pendências</td><td><span class="tag pendente">Sem reunião</span> A PTEC fez o papel da conversa</td></tr>
+      <tr><td><b>2. Spec</b></td><td>O elefante escreve a spec lendo o código legado e cita arquivo e linha (<code>altis-especificar</code>)</td><td>Agente</td><td><code>specs/M07-RF-001/spec.md</code></td><td><span class="tag ativo">Feito</span> 6 regras e 8 critérios</td></tr>
+      <tr><td><b>3. Revisão</b></td><td>Seis peixinhos revisam; o elefante trata cada achado (<code>altis-revisar-spec</code>)</td><td>Agentes</td><td>Relatórios e spec revisada</td><td><span class="tag ativo">Feito</span> 19 achados na 1ª rodada, 7 na 2ª</td></tr>
+      <tr><td><b>4. Aprovação da spec</b></td><td>A spec vai num MR e o tech lead aprova. Pendência bloqueante impede a aprovação</td><td>Tech lead</td><td>Spec aprovada</td><td><span class="tag pendente">Pendente</span> 2 respostas da NOVUS</td></tr>
+      <tr><td><b>5. Documentos</b></td><td>O documento de requisitos é compilado das specs aprovadas. O caderno de testes sai dos critérios de aceite (<code>altis-requisitos</code>, <code>altis-qa-caderno</code>)</td><td>Agente; cliente revisa em 5 dias úteis</td><td>REQ e CT em PDF e DOCX</td><td><span class="tag ativo">Testado</span> compilação com a spec</td></tr>
+      <tr><td><b>6. Desenvolvimento</b></td><td>O agente implementa o plano da spec com testes primeiro (<code>altis-desenvolver</code>)</td><td>Agente</td><td>Código e testes</td><td><span class="tag pendente">Próximo</span> exige o repositório CI4</td></tr>
+      <tr><td><b>7. Revisão e integração</b></td><td>Um revisor sem contexto compara o código com a spec; outro desenvolvedor aprova o MR (<code>altis-mr</code>)</td><td>Agente e segundo desenvolvedor</td><td>MR aprovado, DEV atualizado</td><td><span class="tag pendente">Próximo</span></td></tr>
+      <tr><td><b>8. QA interno</b></td><td>O caderno roda na homologação interna; o QA faz o exploratório (<code>altis-qa-executar</code>)</td><td>Agente e QA</td><td>Registro de execução</td><td><span class="tag pendente">Próximo</span> com teste de caracterização</td></tr>
+      <tr><td><b>9. Pacote e homologação</b></td><td>A versão é fechada, o gerente autoriza o deploy e o retorno do cliente é classificado (<code>altis-pacote</code>, <code>altis-homologar</code>)</td><td>Gerente e cliente</td><td>ENT, tag, versão no ambiente do cliente</td><td><span class="tag pendente">Próximo</span></td></tr>
+    </tbody>
+  </table></div>
 
   <h2>A spec de um requisito</h2>
-  <p>A spec é o contrato entre quem decide e quem implementa. Ela segue a estrutura do documento de requisitos da Altis e acrescenta o que o agente precisa para implementar.</p>
-<pre>specs/M02-RF-005/spec.md
+  <p>A spec é o contrato entre quem decide e quem implementa. As três primeiras seções vão para o cliente no documento de requisitos. As demais ficam no repositório.</p>
+<pre>specs/M07-RF-001/spec.md
 
-# M02-RF-005 — Compartilhar vídeos com as crianças
-Módulo: M02 — Catálogo e permissões · Status: em revisão
+# M07-RF-001 — Histórico de alterações da cotação expressa
+Módulo · Status · Origem · Tipo · Fonte no legado (só em reconstrução)
 
-## Descrição            (vai para o documento de requisitos)
-## Regras e condições   RN-nnn (vão para o documento de requisitos)
-## Critérios de aceite  (viram casos CT-nnn no caderno de testes)
-## Decisões e origem    atas e decisões que sustentam o requisito
-## Alternativas consideradas
-## Plano de implementação
-   arquivos a mudar, estruturas de dados, assinaturas, pontos de teste
-## Pendências           o que falta do cliente; nunca preenchido por dedução</pre>
+## Descrição              vai para o documento de requisitos
+## Comportamento do legado só em reconstrução: o que o sistema atual faz, com arquivo e linha
+## Regras e condições     RN-nnn, vão para o documento de requisitos
+## Critérios de aceite    vão para o documento e viram casos CT-nnn
+## Fora do escopo
+## Decisões e alternativas
+## Pendências             o que falta do cliente; nunca preenchido por dedução
+## Plano de implementação arquivos a mudar, dados, assinaturas, testes e ordem dos passos</pre>
 
   <h2>Duas trilhas de cerimônia</h2>
   <div class="tabela"><table>
@@ -62,6 +88,8 @@ Módulo: M02 — Catálogo e permissões · Status: em revisão
       <tr><td><code>docs/decisoes/</code> — decisões técnicas</td><td>Link para cada spec e documento</td></tr>
     </tbody>
   </table></div>
+
+  <p style="margin-top:24px; color:var(--muted)">Siglas sem explicação? Veja o <a href="glossario.html">Glossário</a>.</p>
 </main>
 <script src="assets/dados.js"></script>
 <script src="assets/site.js"></script>
