@@ -8,6 +8,7 @@ Criado por `altis-iniciar`. As skills leem este arquivo antes de qualquer coisa.
 {
   "projeto": "TUTUBE",
   "nome": "TuTube",
+  "tipo": "novo | reconstrucao",
   "cliente": "#EmpresaDoCliente",
   "contratacao": { "tipo": "PTEC | PECOM | plano de trabalho", "arquivo": "docs/origem/<arquivo>" },
   "gitlab": { "projeto": "altis/tutube", "branchBase": "main" },
@@ -19,6 +20,13 @@ Criado por `altis-iniciar`. As skills leem este arquivo antes de qualquer coisa.
   },
   "papeis": { "gerente": "", "arquiteto": "", "techLead": "", "qa": "", "design": "" }
 }
+```
+
+`tipo` é `reconstrucao` quando o projeto reconstrói um sistema existente com paridade de comportamento; nesse caso
+`legado` aponta para o código e a base de referência:
+
+```json
+"legado": { "repositorio": "<projeto no GitLab ou caminho>", "banco": "<cópia higienizada, só leitura>", "stack": "<tecnologias>" }
 ```
 
 Campos vazios são permitidos. Uma skill que precisa de um campo vazio pergunta à pessoa e grava a resposta.

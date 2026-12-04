@@ -23,11 +23,17 @@ description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefa
 4. **Rascunho com o EGM.** Chame `egm-draft` (`/egm:egm-draft` no Claude Code; selecione no Codex) pedindo que o
    documento siga **exatamente** as seções do modelo em `referencias/spec.md` e seja gravado em
    `specs/<RF>/spec.md`. O plano de implementação deve citar os arquivos reais do repositório.
+   Em projeto de **reconstrução** (`tipo: reconstrucao` em `altis.json`), antes do rascunho leia no legado o código,
+   as triggers, as procedures e as consultas do RF. Preencha **Fonte no legado** e **Comportamento do legado** com
+   citações (arquivo e linha). O que o código não deixa claro vira pergunta em **Pendências** para a referência
+   técnica do cliente, nunca suposição.
 5. **Conferência da Altis**, antes de entregar:
    - todo critério de aceite é falsificável;
    - toda regra tem ID `RN-nnn` novo ou reutilizado;
    - nada foi deduzido: o que falta está em **Pendências**;
-   - o campo **Origem** aponta para atas ou decisões reais.
+   - o campo **Origem** aponta para atas ou decisões reais;
+   - em reconstrução, toda regra cita o trecho do legado e todo critério pode ser verificado comparando legado e
+     sistema novo com a mesma entrada.
 6. Atualize `specs/indice.md` (status `em revisão`, RNs e pendências) e crie a branch `rf/<RF>-<resumo>`.
 7. **Próximo passo.** `altis-revisar-spec` com o caminho da spec.
 

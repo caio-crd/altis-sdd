@@ -51,15 +51,37 @@ def ler_spec(caminho: Path):
     }
 
 
+INTERNAS = {"fonte no legado"}
+
+
+def sem_colunas_internas(texto):
+    """Remove de tabelas markdown as colunas que não vão para o cliente (ex.: "Fonte no legado")."""
+    saida, cortar = [], None
+    for linha in texto.splitlines():
+        if not linha.strip().startswith("|"):
+            cortar = None
+            saida.append(linha)
+            continue
+        celulas = [c.strip() for c in linha.strip().strip("|").split("|")]
+        if cortar is None:
+            cortar = {i for i, c in enumerate(celulas) if c.lower() in INTERNAS}
+        if cortar:
+            celulas = [c for i, c in enumerate(celulas) if i not in cortar]
+            linha = "| " + " | ".join(celulas) + " |"
+        saida.append(linha)
+    return "\n".join(saida)
+
+
 def bloco_rf(spec, nivel="####"):
     linhas = [f"{nivel} {spec['id']} — {spec['titulo']}", "", spec["descricao"], ""]
     if spec["regras"]:
         linhas += ["**Regras e condições de funcionamento**", "",
-                   "As regras e condições a seguir orientam o funcionamento deste requisito.", "", spec["regras"], ""]
+                   "As regras e condições a seguir orientam o funcionamento deste requisito.", "",
+                   sem_colunas_internas(spec["regras"]), ""]
     if spec["criterios"]:
         linhas += ["**Critérios de aceite**", "",
                    "O requisito será considerado atendido quando as condições abaixo forem verificadas.", "",
-                   spec["criterios"], ""]
+                   sem_colunas_internas(spec["criterios"]), ""]
     return "\n".join(linhas)
 
 

@@ -131,6 +131,48 @@ def bordas(tabela):
     tblPr.append(b)
 
 
+def larguras(tabela, total_cm=16.6):
+    """Distribui a largura útil da página: cada coluna recebe o mínimo para a maior palavra numa linha, e o resto vai
+    para as colunas de texto longo, na proporção do texto que excede esse mínimo."""
+    linhas = [[c.text.strip() for c in r.cells] for r in tabela.rows]
+    n = max(len(l) for l in linhas)
+    minimo, pesos = [], []
+    for j in range(n):
+        textos = [l[j] for l in linhas if j < len(l)]
+        palavra = max([len(p) for t in textos for p in t.split()] + [3])
+        corpo = [len(t) for t in textos[1:]] or [0]
+        media = sum(corpo) / len(corpo)
+        minimo.append(palavra * 0.19 + 0.5)  # Arial 8,5 pt ≈ 0,19 cm por caractere, mais as margens da célula
+        pesos.append(max(media - palavra, 0) + 1)
+    if sum(minimo) > total_cm:  # não cabe: só as colunas de palavras longas cedem, as curtas mantêm o mínimo
+        teto_baixo, teto_alto = 0.0, max(minimo)
+        for _ in range(40):
+            teto = (teto_baixo + teto_alto) / 2
+            teto_baixo, teto_alto = (teto, teto_alto) if sum(min(m, teto) for m in minimo) < total_cm else (teto_baixo, teto)
+        minimo = [min(m, teto_baixo) for m in minimo]
+    livre = max(total_cm - sum(minimo), 0)
+    cm = [minimo[j] + livre * pesos[j] / sum(pesos) for j in range(n)]
+    dxa = [int(c * total_cm / sum(cm) * 567) for c in cm]
+    tblPr = tabela._tbl.tblPr
+    for tag in ("w:tblW", "w:tblLayout"):
+        for e in tblPr.findall(qn(tag)):
+            tblPr.remove(e)
+    w = OxmlElement("w:tblW"); w.set(qn("w:w"), str(sum(dxa))); w.set(qn("w:type"), "dxa"); tblPr.append(w)
+    lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
+    grid = tabela._tbl.tblGrid
+    for g in list(grid):
+        grid.remove(g)
+    for d in dxa:
+        g = OxmlElement("w:gridCol"); g.set(qn("w:w"), str(d)); grid.append(g)
+    for r in tabela.rows:
+        for j, c in enumerate(r.cells[:n]):
+            tcPr = c._tc.get_or_add_tcPr()
+            for e in tcPr.findall(qn("w:tcW")):
+                tcPr.remove(e)
+            tw = OxmlElement("w:tcW"); tw.set(qn("w:w"), str(dxa[j])); tw.set(qn("w:type"), "dxa")
+            tcPr.insert(0, tw)
+
+
 def fonte(run, tamanho=None, negrito=None, cor=None):
     run.font.name = FONTE
     run._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), FONTE)
@@ -172,6 +214,7 @@ def estilizar(caminho_docx: Path, meta):
     for t in doc.tables:
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         bordas(t)
+        larguras(t)
         for i, linha in enumerate(t.rows):
             for c in linha.cells:
                 if i == 0:
