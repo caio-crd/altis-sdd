@@ -17,7 +17,7 @@ window.ALTIS = {
       nota: "A saída é uma base suficiente, não um backlog completo. Depois que as sprints começam, o detalhamento continua no ciclo de desenvolvimento, sem voltar à iniciação.",
       trilhas: [
         { id: "abertura", titulo: "Abertura e descoberta", etapas: ["aprovado", "kickoff", "analise", "poc", "saidas", "base-inicial"] },
-        { id: "preparacao", titulo: "Preparação em paralelo", etapas: ["refinar-primeiros", "prototipos", "preparacao-tecnica", "base-suficiente"] }
+        { id: "preparacao", titulo: "Preparação em paralelo", paralelo: 3, etapas: ["refinar-primeiros", "prototipos", "preparacao-tecnica", "base-suficiente"] }
       ]
     },
     {

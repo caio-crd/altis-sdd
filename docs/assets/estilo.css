@@ -159,3 +159,7 @@ pre { background: var(--soft); padding: 16px; border-radius: var(--r); overflow-
 
 footer.rodape { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
 section { margin-bottom: 16px; }
+
+.paralelo { border: 2px dashed var(--brand); border-radius: var(--r); padding: 12px 14px 4px; margin-bottom: 8px; }
+.paralelo .rotulo { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.juncao { font-size: 13px; font-weight: 600; color: var(--brand); margin: 6px 0 4px 6px; }
