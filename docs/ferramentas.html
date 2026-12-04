@@ -26,6 +26,13 @@
     <li><b>Templates</b> dos 13 documentos da Altis em markdown.</li>
     <li><b><code>mcp.json</code></b> com GitLab e Notion.</li>
   </ul>
+  <h2>Instalação</h2>
+  <p>O plugin depende do plugin do Elephant-Goldfish Model. No Claude Code:</p>
+<pre>claude plugin marketplace add google/elephant-goldfish-model
+claude plugin install egm@egm
+claude plugin marketplace add caio-crd/altis-sdd
+claude plugin install altis@altis</pre>
+  <p>Depois, numa sessão nova, rode <code>/mcp</code> e autorize o GitLab e o Notion no navegador. Instruções para o Codex em <a href="https://github.com/caio-crd/altis-sdd/blob/main/plugin/README.md">plugin/README.md</a>.</p>
   <div class="aviso">Ações que mudam ambiente (deploy na homologação do cliente, merge) passam sempre por um gate. O MCP do GitLab é usado livremente para leitura de pipelines, MRs e issues.</div>
 </main>
 <script src="assets/dados.js"></script>

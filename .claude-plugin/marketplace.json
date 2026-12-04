@@ -1,0 +1,15 @@
+{
+  "name": "altis",
+  "owner": {
+    "name": "Altis Lab+"
+  },
+  "description": "Plugins do processo SDD da Altis Lab+.",
+  "plugins": [
+    {
+      "name": "altis",
+      "source": "./plugin",
+      "description": "Processo SDD da Altis Lab+: specs com o Elephant-Goldfish Model, gates, GitLab e Notion.",
+      "category": "development"
+    }
+  ]
+}

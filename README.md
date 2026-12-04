@@ -12,8 +12,8 @@ pessoa antes de virar código.
 | Pasta | O que tem | Situação |
 | --- | --- | --- |
 | `docs/` | Site do processo (GitHub Pages) | Proposta v0.1.0 |
-| `plugin/` | Plugin para Claude Code e Codex: skills `altis-*`, agentes, `mcp.json` | A fazer |
-| `templates/` | Os 13 documentos da Altis em markdown | A fazer |
+| `plugin/` | Plugin para Claude Code e Codex: skills `altis-*`, agentes, MCPs do GitLab e do Notion | v0.1.0, núcleo do processo |
+| `plugin/templates/` | Os 13 documentos da Altis em markdown | A fazer |
 
 ## Ver o site localmente
 
@@ -21,3 +21,14 @@ Abra `docs/index.html` no navegador. Não há build: o conteúdo vem de `docs/as
 fases, etapas, gates, papéis, agentes, documentos e ferramentas.
 
 Para publicar, ative o GitHub Pages em *Settings → Pages* com a pasta `/docs` da branch `main`.
+
+## Instalar o plugin
+
+Veja [plugin/README.md](plugin/README.md). Resumo para o Claude Code:
+
+```sh
+claude plugin marketplace add google/elephant-goldfish-model
+claude plugin install egm@egm
+claude plugin marketplace add caio-crd/altis-sdd
+claude plugin install altis@altis
+```
