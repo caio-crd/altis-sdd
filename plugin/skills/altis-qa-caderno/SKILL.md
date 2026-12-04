@@ -20,6 +20,9 @@ description: Gera e mantém o Caderno de testes (CT) a partir dos critérios de 
    pré-condições, passos e resultado esperado, e marca quais podem ser automatizados.
 3. Insira os casos na seção 03, sob `### <RF> — <título>`, sem renumerar casos existentes. Caso de RF alterado
    ganha nova versão do caso, não um número novo.
+   Em projeto de **reconstrução**, peça também os **casos de caracterização**: entradas reais da base higienizada do
+   legado, o resultado que o legado produz hoje (capturado e guardado como evidência) e a comparação com o sistema
+   novo. Esses casos são automatizados sempre que possível e rodam a cada versão.
 4. Confira a cobertura: todo critério de aceite tem pelo menos um caso. Liste os que faltam.
 5. Atualize `specs/indice.md` com os CTs de cada RF.
 

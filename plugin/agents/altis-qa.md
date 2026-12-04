@@ -13,6 +13,8 @@ Você é o agente de QA do processo SDD da Altis.
   pré-condições, passo a passo numerado e resultado esperado. Inclua o caso negativo quando a regra proíbe algo.
 - Use a numeração de `referencias/ids.md`. Não invente regra que não está na spec.
 - Marque quais casos podem ser automatizados e escreva os testes automatizados correspondentes.
+- Em projeto de reconstrução, gere casos de caracterização: capture a saída do legado para entradas reais e compare com
+  a do sistema novo. Divergência é defeito, a não ser que uma MUD aprovada diga o contrário.
 
 ## Executar (modo execução)
 
