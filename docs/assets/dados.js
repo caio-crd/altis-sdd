@@ -3,7 +3,7 @@
 // Base: fluxo de projetos v0.4 (reunião de 25/11/2026) + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
 
 window.ALTIS = {
-  versao: "0.1.0",
+  versao: "0.2.0",
   atualizado: "04/12/2026",
 
   fases: [
@@ -65,8 +65,8 @@ window.ALTIS = {
     "kickoff": {
       titulo: "Abertura com o cliente", tipo: "etapa",
       descricao: "Apresentar escopo macro e calendário, ajustar os alinhamentos considerando o prazo contratado e formalizar a abertura.",
-      skill: "altis-kickoff", egm: null, agentes: ["elefante"],
-      faz: "Rascunha a apresentação de kickoff, a ata, o calendário inicial, o TAP e o plano de execução a partir do documento aprovado.",
+      skill: "altis-documento", egm: null, agentes: ["elefante"],
+      faz: "Rascunha o TAP, o plano de execução e o plano de risco a partir do documento aprovado e da ata do kickoff (altis-ata), e gera os PDFs no layout da Altis.",
       entradas: "Documento aprovado com escopo e prazo contratados.",
       saidas: "TAP oficializado, apresentação, ata, calendário inicial, plano de execução e plano de risco iniciais.",
       artefatos: ["TAP", "PE", "PR"],
@@ -87,8 +87,8 @@ window.ALTIS = {
     "poc": {
       titulo: "POC, quando necessária", tipo: "opcional",
       descricao: "Investigar uma dúvida ou hipótese técnica apontada na análise e devolver resultados, limitações e novas dúvidas.",
-      skill: "altis-poc", egm: null, agentes: ["desenvolvedor"],
-      faz: "Executa a hipótese num branch descartável (poc/*) e registra evidência. Quando o projeto exige pesquisa, alimenta o documento de estado da arte.",
+      skill: "altis-desenvolver", egm: null, agentes: ["desenvolvedor"],
+      faz: "Executa a hipótese num branch descartável (poc/*) e registra evidência. Quando o projeto exige pesquisa, altis-documento escreve o estado da arte.",
       entradas: "Dúvida ou hipótese técnica identificada na análise.",
       saidas: "Evidências, conclusões, limitações e novas informações para a análise.",
       artefatos: ["Relatório da POC", "EA"],
@@ -129,8 +129,8 @@ window.ALTIS = {
     "prototipos": {
       titulo: "Protótipos", tipo: "etapa",
       descricao: "Criar e validar telas a partir das informações disponíveis. Os protótipos continuam evoluindo durante as sprints.",
-      skill: "altis-prototipo", egm: null, agentes: ["elefante"],
-      faz: "Gera fluxos e telas a partir das specs e mantém o documento de UX/UI. O design valida.",
+      skill: "altis-documento", egm: null, agentes: ["elefante"],
+      faz: "Os protótipos são feitos pelo design. A skill mantém o documento de UX/UI a partir deles e das specs. O design valida.",
       entradas: "Requisitos, necessidades de interface e fluxos discutidos com o cliente.",
       saidas: "Protótipos e decisões de interface.",
       artefatos: ["UX"],
@@ -140,8 +140,8 @@ window.ALTIS = {
     "preparacao-tecnica": {
       titulo: "Preparação técnica", tipo: "etapa",
       descricao: "Definir arquitetura e preparar repositórios, estrutura inicial, ambientes e CI/CD.",
-      skill: "altis-arquitetura", egm: "egm-draft + egm-review", agentes: ["elefante", "peixinhos-revisores"],
-      faz: "O elefante escreve o design de arquitetura; os peixinhos revisam. Depois, altis-scaffold cria o repositório, a estrutura inicial e o pipeline do GitLab CI/CD, e o guia de deploy começa.",
+      skill: "altis-documento", egm: "egm-draft + egm-review", agentes: ["elefante", "peixinhos-revisores"],
+      faz: "O elefante escreve o design de arquitetura com egm-draft e os peixinhos revisam com egm-review. altis-documento gera o documento de arquitetura e começa o guia de deploy. Repositório, estrutura inicial e pipeline do GitLab CI/CD ficam com o time nesta versão.",
       entradas: "Direção arquitetural, componentes, tecnologias e necessidades do projeto.",
       saidas: "Documento de arquitetura, repositório, código-base e pipeline configurado.",
       artefatos: ["ARQ", "DEP"],
@@ -207,8 +207,8 @@ window.ALTIS = {
     "planejar": {
       titulo: "Planejar a sprint", tipo: "etapa",
       descricao: "Selecionar itens com informação suficiente, planejar a sprint e registrar as atividades no Notion.",
-      skill: "altis-sprint", egm: null, agentes: [],
-      faz: "Propõe os itens com spec aprovada que cabem na capacidade do time e registra a sprint no Notion.",
+      skill: "altis-status", egm: null, agentes: [],
+      faz: "Lista os itens com spec aprovada e o que falta nos demais. A seleção é do time; o registro no Notion entra quando o processo do Notion estiver documentado.",
       entradas: "Itens com spec aprovada, prioridades, dependências e capacidade.",
       saidas: "Atividades selecionadas e registradas no Notion.",
       artefatos: ["Sprint planejada"],
@@ -281,8 +281,8 @@ window.ALTIS = {
     "review": {
       titulo: "Review com o cliente", tipo: "etapa",
       descricao: "Ao final da sprint, mostrar entregas e pendências e consultar prioridades para a próxima sprint.",
-      skill: "altis-review", egm: null, agentes: [],
-      faz: "Monta a pauta com entregas, pendências e decisões a tomar, e registra o resultado.",
+      skill: "altis-status", egm: null, agentes: [],
+      faz: "Monta a pauta com entregas, pendências e decisões a tomar. O resultado da conversa vira ata com altis-ata.",
       entradas: "Entregas, resultados da validação interna e pendências.",
       saidas: "Feedback, prioridades e decisões para o próximo planejamento.",
       artefatos: ["Pauta e registro da review"],
@@ -369,7 +369,7 @@ window.ALTIS = {
     "repasse": {
       titulo: "Repasse e encerramento", tipo: "fora",
       descricao: "Entregar o repasse técnico, o código no repositório do cliente, o documento de requisitos e o manual do usuário.",
-      skill: "altis-repasse", egm: null, agentes: [], faz: "Candidato a automação futura: consolida requisitos, manual e repasse técnico e gera o termo de aceite geral.",
+      skill: "altis-documento", egm: null, agentes: [], faz: "Fora da automação do fluxo. altis-documento gera o manual do usuário e o termo de aceite geral; o repasse técnico fica com o time.",
       entradas: "Código, documentação e informações técnicas consolidados.", saidas: "Repasse entregue e aceite formal.",
       artefatos: ["MAN", "REQ", "TAG"], onde: "Repositório do cliente", gate: { nome: "Aceite geral", hoje: "Cliente", alvo: "pessoa" }
     }
@@ -397,17 +397,17 @@ window.ALTIS = {
   ],
 
   documentos: [
-    { n: "01", sigla: "TAP", titulo: "Termo de abertura do projeto", quando: "Abertura", skill: "altis-kickoff", fonte: "Documento aprovado + ata do kickoff" },
-    { n: "02", sigla: "PE", titulo: "Plano de execução", quando: "Abertura, revisado nas sprints", skill: "altis-plano-execucao", fonte: "TAP, calendário, equipe" },
-    { n: "03", sigla: "EA", titulo: "Estado da arte", quando: "Descoberta, quando houver pesquisa", skill: "altis-pesquisa", fonte: "POC, referências" },
-    { n: "04", sigla: "PR", titulo: "Plano de risco", quando: "Abertura, vivo", skill: "altis-riscos", fonte: "TAP, PE, atas" },
+    { n: "01", sigla: "TAP", titulo: "Termo de abertura do projeto", quando: "Abertura", skill: "altis-documento", fonte: "Documento aprovado + ata do kickoff" },
+    { n: "02", sigla: "PE", titulo: "Plano de execução", quando: "Abertura, revisado nas sprints", skill: "altis-documento", fonte: "TAP, calendário, equipe" },
+    { n: "03", sigla: "EA", titulo: "Estado da arte", quando: "Descoberta, quando houver pesquisa", skill: "altis-documento", fonte: "POC, referências" },
+    { n: "04", sigla: "PR", titulo: "Plano de risco", quando: "Abertura, vivo", skill: "altis-documento", fonte: "TAP, PE, atas" },
     { n: "05", sigla: "REQ", titulo: "Documento de requisitos", quando: "Refinamento, vivo", skill: "altis-requisitos", fonte: "Specs aprovadas (RF, RN, RNF)" },
-    { n: "06", sigla: "UX", titulo: "Documento de UX/UI", quando: "Preparação e sprints", skill: "altis-prototipo", fonte: "Protótipos + requisitos" },
-    { n: "07", sigla: "ARQ", titulo: "Documento de arquitetura", quando: "Preparação técnica", skill: "altis-arquitetura", fonte: "Design do EGM + repositório" },
+    { n: "06", sigla: "UX", titulo: "Documento de UX/UI", quando: "Preparação e sprints", skill: "altis-documento", fonte: "Protótipos + requisitos" },
+    { n: "07", sigla: "ARQ", titulo: "Documento de arquitetura", quando: "Preparação técnica", skill: "altis-documento", fonte: "Design do EGM + repositório" },
     { n: "08", sigla: "CT", titulo: "Caderno de testes", quando: "Sprints, antes da versão", skill: "altis-qa-caderno", fonte: "Critérios de aceite dos RF" },
-    { n: "09", sigla: "MAN", titulo: "Manual do usuário", quando: "Sprints e repasse", skill: "altis-manual", fonte: "Requisitos + telas" },
-    { n: "10", sigla: "DEP", titulo: "Guia de deploy", quando: "Preparação e versão", skill: "altis-deploy", fonte: "Pipeline do GitLab CI/CD + arquitetura" },
-    { n: "11", sigla: "TAG", titulo: "Termo de aceite geral", quando: "Encerramento", skill: "altis-repasse", fonte: "Entregas e repasses registrados" },
+    { n: "09", sigla: "MAN", titulo: "Manual do usuário", quando: "Sprints e repasse", skill: "altis-documento", fonte: "Requisitos + telas" },
+    { n: "10", sigla: "DEP", titulo: "Guia de deploy", quando: "Preparação e versão", skill: "altis-documento", fonte: "Pipeline do GitLab CI/CD + arquitetura" },
+    { n: "11", sigla: "TAG", titulo: "Termo de aceite geral", quando: "Encerramento", skill: "altis-documento", fonte: "Entregas e repasses registrados" },
     { n: "12", sigla: "MUD", titulo: "Formalização de mudanças", quando: "Quando houver mudança", skill: "altis-mudanca", fonte: "Pedido do cliente + análise de impacto" },
     { n: "13", sigla: "ENT", titulo: "Entregas, versões e testes", quando: "A cada pacote", skill: "altis-pacote", fonte: "Tag, changelog, execução dos testes" }
   ],

@@ -1,0 +1,12 @@
+{
+  "name": "altis",
+  "interface": { "displayName": "Altis SDD" },
+  "plugins": [
+    {
+      "name": "altis",
+      "source": "./plugin",
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

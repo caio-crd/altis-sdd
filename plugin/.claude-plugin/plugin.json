@@ -1,0 +1,16 @@
+{
+  "name": "altis",
+  "displayName": "Altis SDD",
+  "version": "0.2.0",
+  "description": "Processo SDD da Altis Lab+: do projeto aprovado à homologação do cliente, com specs revisadas pelo Elephant-Goldfish Model e gates humanos.",
+  "author": { "name": "Altis Lab+" },
+  "repository": "https://github.com/caio-crd/altis-sdd",
+  "homepage": "https://caio-crd.github.io/altis-sdd/",
+  "keywords": ["spec-driven-development", "sdd", "gitlab", "notion"],
+  "agents": [
+    "./agents/altis-desenvolvedor.md",
+    "./agents/altis-revisor-codigo.md",
+    "./agents/altis-qa.md",
+    "./agents/altis-prontidao.md"
+  ]
+}

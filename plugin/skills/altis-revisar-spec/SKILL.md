@@ -1,0 +1,33 @@
+---
+name: altis-revisar-spec
+description: Revisa a spec de um requisito com peixinhos sem contexto (egm-review e egm-resolve) e abre o MR da spec para o tech lead aprovar. Use quando a pessoa disser "revisar a spec", "o item está claro?", "passar pelos peixinhos" ou depois de altis-especificar.
+---
+
+# altis-revisar-spec — revisão pelos peixinhos
+
+## Antes de começar
+
+1. Leia `principios.md`, `gates.md` e `projeto.md` em `referencias/` na raiz do plugin
+   (Claude Code: `${CLAUDE_PLUGIN_ROOT}/referencias/`; Codex: `../../referencias/` a partir desta skill).
+2. Leia `altis.json` na raiz do projeto. Se não existir, pare e sugira `altis-iniciar`.
+
+## Passos
+
+1. **Spec.** Confirme o caminho `specs/<RF>/spec.md` e que o status é `em revisão`. Se a spec tiver pendência que
+   bloqueia, pare: o item não está "suficientemente claro" e volta para o refinamento.
+2. **Revisão EGM.** Chame `egm-review` (`/egm:egm-review` no Claude Code) com:
+   - `TargetFile`: a spec;
+   - `GoldfishContext`: `referencias/spec.md` do plugin, `docs/projeto/` (requisitos e arquitetura) e os arquivos
+     citados no plano de implementação;
+   - divisão: a seção `## Plano de implementação` é o início do `DetailedRange` (informe a linha ao egm-review);
+   - modo: interativo, com os cinco estágios.
+   Os relatórios vão para `specs/<RF>/revisao/`. Use `egm-resolve` para tratar os achados, aplicando só as correções
+   que a pessoa aprovar.
+3. **Sem subagente, sem revisão.** Se o ambiente não criar subagentes de contexto novo, pare e avise. Revisão no mesmo
+   contexto não substitui os peixinhos.
+4. **MR da spec.** Faça commit de `specs/<RF>/` e de `specs/indice.md` e abra um MR em rascunho pelo MCP `gitlab`:
+   título `spec: <RF> — <título>`, descrição com o resumo da revisão e os achados resolvidos e contestados.
+5. **Gate: aprovar a spec do item** (tech lead). Peça a revisão do tech lead definido em `altis.json`. A skill nunca
+   aprova nem faz merge. Depois da aprovação, marque o RF como `aprovada` em `specs/indice.md`.
+6. **Próximo passo.** RF aprovado entra no planejamento da sprint e na atualização do documento de requisitos e do
+   caderno de testes.
