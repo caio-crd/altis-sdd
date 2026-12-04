@@ -56,10 +56,28 @@ Num projeto novo, peça "iniciar projeto" (`altis-iniciar`). Num projeto em anda
 | `altis-qa-executar` | Validação interna / QA | Agente para o automatizado; QA para o exploratório |
 | `altis-homologar` | Disponibilizar ao cliente | Autorizar deploy (gerente) |
 | `altis-retorno` | Cliente testa a versão | — |
-| `altis-status` | Status no Notion (provisória) | — |
+| `altis-status` | Status no Notion (provisória), planejar e review | — |
+| `altis-documento` | Abertura, preparação técnica, repasse | Revisão documental (cliente) |
+| `altis-requisitos` | Requisitos vivos | Revisão documental (cliente) |
+| `altis-qa-caderno` | Preparação do QA | Cliente aprova os casos de teste |
+| `altis-mudanca` | Mudança de escopo | Mudança de escopo (cliente) |
+| `altis-pacote` | Pacote da versão | Fechar o pacote (gerente) |
 
-As skills que geram os 13 documentos da Altis (TAP, plano de execução, requisitos, caderno de testes e os demais)
-entram na próxima versão do plugin, junto com os templates.
+## Documentos da Altis
+
+Os 13 documentos entregues ao cliente são markdown em `docs/projeto/` do projeto, criados a partir de
+[`templates/`](templates). O PDF e o DOCX no layout da Altis (capa, cabeçalho, controle de versões, sumário e aprovação)
+saem de [`scripts/gerar_documento.py`](scripts/gerar_documento.py):
+
+```sh
+python3 scripts/gerar_documento.py docs/projeto/01-tap.md   # gera dist/documentos/TAP-PROJETO-001_v0.1.pdf e .docx
+```
+
+Precisa de `pandoc`, LibreOffice, `python3-yaml`, `python3-docx` e `poppler-utils`. No GitLab, inclua
+[`ci/documentos.gitlab-ci.yml`](ci/documentos.gitlab-ci.yml) no `.gitlab-ci.yml` do projeto para gerar os documentos a
+cada push. O documento de requisitos é compilado das specs aprovadas por
+[`scripts/compilar_requisitos.py`](scripts/compilar_requisitos.py). Catálogo e regras em
+[`referencias/documentos.md`](referencias/documentos.md).
 
 ## Agentes
 
@@ -75,4 +93,4 @@ Os peixinhos que revisam specs (compreensão, crítico, prontidão para implemen
 ## Referências
 
 Regras que todas as skills seguem, em [`referencias/`](referencias): princípios, gates, IDs, modelo de spec,
-estrutura do projeto (`altis.json`), GitLab e Notion. Ferramentas e MCPs em [mcp-ferramentas.md](mcp-ferramentas.md).
+estrutura do projeto (`altis.json`), documentos, GitLab e Notion. Ferramentas e MCPs em [mcp-ferramentas.md](mcp-ferramentas.md).

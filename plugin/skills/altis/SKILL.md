@@ -36,6 +36,11 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
 | Executar o caderno e registrar evidências | `altis-qa-executar` |
 | Publicar na homologação do cliente | `altis-homologar` |
 | Classificar o retorno do cliente | `altis-retorno` |
-| Status no Notion (provisório) | `altis-status` |
+| Status no Notion (provisório), planejar e review da sprint | `altis-status` |
+| Documentos do cliente (TAP, PE, EA, PR, UX, ARQ, MAN, DEP, TAG) | `altis-documento` |
+| Compilar o documento de requisitos | `altis-requisitos` |
+| Caderno de testes | `altis-qa-caderno` |
+| Formalizar uma mudança de escopo | `altis-mudanca` |
+| Fechar o pacote da versão | `altis-pacote` |
 
 O site do processo, com o fluxo completo, está em https://caio-crd.github.io/altis-sdd/.

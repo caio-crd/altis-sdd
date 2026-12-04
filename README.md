@@ -11,9 +11,11 @@ pessoa antes de virar código.
 
 | Pasta | O que tem | Situação |
 | --- | --- | --- |
-| `docs/` | Site do processo (GitHub Pages) | Proposta v0.1.0 |
-| `plugin/` | Plugin para Claude Code e Codex: skills `altis-*`, agentes, MCPs do GitLab e do Notion | v0.1.0, núcleo do processo |
-| `plugin/templates/` | Os 13 documentos da Altis em markdown | A fazer |
+| `docs/` | Site do processo (GitHub Pages) | Proposta v0.2.0 |
+| `plugin/` | Plugin para Claude Code e Codex: skills `altis-*`, agentes, MCPs do GitLab e do Notion | v0.2.0 |
+| `plugin/templates/` | Os 13 documentos da Altis em markdown | v0.2.0 |
+| `plugin/scripts/` | Geração de PDF e DOCX no layout da Altis e compilação do documento de requisitos | v0.2.0 |
+| `plugin/ci/` | Job do GitLab CI que gera os documentos | v0.2.0 |
 
 ## Ver o site localmente
 

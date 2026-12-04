@@ -29,4 +29,4 @@ Um gate é um ponto em que o fluxo só avança com uma decisão. Skills nunca ap
 
 - No GitLab: aprovação do MR ou comentário do responsável no MR.
 - No Notion: propriedade do item ou da página do projeto (formato a definir quando o processo no Notion for documentado).
-- Em `docs/projeto/historico.md` quando a decisão não cabe nos dois acima: data, gate, quem decidiu, decisão, link.
+- Em `docs/historico.md` quando a decisão não cabe nos dois acima: data, gate, quem decidiu, decisão, link.
