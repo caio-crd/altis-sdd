@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como funciona</title>
+<meta name="description" content="O ciclo de um requisito no processo SDD da Altis, da conversa com o cliente à homologação.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa">
+    <h1>Como funciona</h1>
+    <p class="lead">O processo segue o ciclo de vida de um requisito. Abaixo, o caminho de <code>M02-RF-005 — Compartilhar vídeos com as crianças</code> (exemplo do projeto TUTUBE) da conversa com o cliente até a homologação.</p>
+  </section>
+
+  <h2>O ciclo de um requisito</h2>
+  <ol class="passos">
+    <li><b>Conversa com o cliente.</b> <code>altis-ata</code> transforma a transcrição em ata, decisões e dúvidas. Cada pedido é classificado em esclarecimento, mudança ou dúvida. Mudança gera um documento MUD e fica parada até a autorização.</li>
+    <li><b>Spec com o elefante.</b> <code>altis-especificar</code> abre a sessão do elefante com o contexto do projeto (<code>egm-draft</code>). A spec nasce em <code>specs/M02-RF-005/spec.md</code> com problema, regras (<code>RN-nnn</code>), critérios de aceite, alternativas e o plano de implementação com os arquivos a mudar.</li>
+    <li><b>Revisão pelos peixinhos.</b> <code>altis-revisar-spec</code> chama três peixinhos sem contexto (<code>egm-review</code>): compreensão, crítica antagônica e prontidão para implementação. O elefante resolve os achados (<code>egm-resolve</code>).</li>
+    <li><b>Gate do tech lead.</b> A spec vai num MR próprio no GitLab. O tech lead aprova. A partir daqui o item está "suficientemente claro" e entra no planejamento.</li>
+    <li><b>Documentos atualizados.</b> <code>altis-requisitos</code> regenera o documento de requisitos (REQ) e <code>altis-qa-caderno</code> gera os casos <code>CT-nnn</code> a partir dos critérios de aceite. O cliente revisa os dois (5 dias úteis).</li>
+    <li><b>Desenvolvimento.</b> <code>altis-desenvolver</code> implementa o plano da spec com testes primeiro e checagens a cada passo. O MR leva a spec, o caminho de leitura e as evidências.</li>
+    <li><b>Revisão e integração.</b> Um revisor sem contexto compara o código com a spec. Um segundo desenvolvedor aprova o MR. O pipeline do GitLab CI/CD atualiza DEV.</li>
+    <li><b>QA interno.</b> O caderno roda na homologação interna, com evidências no registro de execução. O QA faz o exploratório e aprova.</li>
+    <li><b>Pacote e homologação do cliente.</b> <code>altis-pacote</code> cria a tag e o documento ENT. Com a autorização do gerente, <code>altis-homologar</code> publica na homologação do cliente. O retorno é classificado em BUG, MUDANÇA ou DÚVIDA.</li>
+  </ol>
+
+  <h2>A spec de um requisito</h2>
+  <p>A spec é o contrato entre quem decide e quem implementa. Ela segue a estrutura do documento de requisitos da Altis e acrescenta o que o agente precisa para implementar.</p>
+<pre>specs/M02-RF-005/spec.md
+
+# M02-RF-005 — Compartilhar vídeos com as crianças
+Módulo: M02 — Catálogo e permissões · Status: em revisão
+
+## Descrição            (vai para o documento de requisitos)
+## Regras e condições   RN-nnn (vão para o documento de requisitos)
+## Critérios de aceite  (viram casos CT-nnn no caderno de testes)
+## Decisões e origem    atas e decisões que sustentam o requisito
+## Alternativas consideradas
+## Plano de implementação
+   arquivos a mudar, estruturas de dados, assinaturas, pontos de teste
+## Pendências           o que falta do cliente; nunca preenchido por dedução</pre>
+
+  <h2>Duas trilhas de cerimônia</h2>
+  <div class="tabela"><table>
+    <thead><tr><th>Trilha</th><th>Quando usar</th><th>Caminho</th></tr></thead>
+    <tbody>
+      <tr><td><b>Completa</b></td><td>Requisito novo, mudança aprovada, decisão de arquitetura</td><td><code>egm-brainstorm</code> (quando houver dúvida de abordagem) → <code>egm-draft</code> → <code>egm-review</code> → <code>egm-resolve</code> → aprovação do tech lead</td></tr>
+      <tr><td><b>Leve</b></td><td>Bug, ajuste pequeno, refactor</td><td><code>egm-lite</code>: checklist, execução, revisão por um peixinho. O MR segue com o mesmo gate.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Onde cada coisa vive</h2>
+  <div class="tabela"><table>
+    <thead><tr><th>No repositório GitLab</th><th>No Notion</th></tr></thead>
+    <tbody>
+      <tr><td><code>specs/</code> — spec de cada requisito (fonte oficial)</td><td>Backlog, sprints e status (fonte oficial)</td></tr>
+      <tr><td><code>docs/projeto/</code> — os 13 documentos da Altis em markdown</td><td>Atas, registros de reunião e acervo do projeto</td></tr>
+      <tr><td><code>docs/origem/</code> — cópia somente leitura do documento de contratação</td><td>Documento de contratação original</td></tr>
+      <tr><td><code>docs/decisoes/</code> — decisões técnicas</td><td>Link para cada spec e documento</td></tr>
+    </tbody>
+  </table></div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

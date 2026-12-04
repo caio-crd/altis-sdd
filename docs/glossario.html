@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossário</title>
+<meta name="description" content="Termos usados no processo SDD da Altis.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa">
+    <h1>Glossário</h1>
+    <p class="lead">Os termos que aparecem no fluxo, nas specs, nos documentos e no plugin.</p>
+  </section>
+  <div class="tabela"><table>
+    <thead><tr><th>Termo</th><th>Significado</th></tr></thead>
+    <tbody id="g"></tbody>
+  </table></div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  document.getElementById("g").innerHTML = ALTIS.glossario.map(function (t) {
+    return "<tr><td><b>" + esc(t[0]) + "</b></td><td>" + esc(t[1]) + "</td></tr>";
+  }).join("");
+</script>
+</body>
+</html>

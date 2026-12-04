@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altis SDD</title>
+<meta name="description" content="Processo de desenvolvimento orientado a especificação da Altis Lab+, do projeto aprovado à homologação do cliente.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa">
+    <span class="selo">Proposta para revisão</span>
+    <h1>Do projeto aprovado à homologação do cliente, com a spec antes do código.</h1>
+    <p class="lead">O processo SDD da Altis mantém as três fases do fluxo de projetos e coloca o Elephant-Goldfish Model dentro delas: cada requisito é especificado por um agente com contexto, revisado por agentes sem contexto e aprovado por uma pessoa antes de virar código.</p>
+  </section>
+
+  <section class="grade trio">
+    <div class="cartao el">
+      <span class="tag elefante">Elefante</span>
+      <h3 style="margin-top:12px">Desenha com contexto</h3>
+      <p>Uma sessão longa guarda o documento aprovado, as atas e as decisões. Entrevista, debate alternativas e escreve a spec. Não escreve código.</p>
+    </div>
+    <div class="cartao px">
+      <span class="tag peixinho">Peixinhos</span>
+      <h3 style="margin-top:12px">Revisam sem contexto</h3>
+      <p>Subagentes que nunca viram a conversa leem só a spec. Se não conseguem explicá-la, implementá-la ou quebrá-la, ela volta para o elefante.</p>
+    </div>
+    <div class="cartao pe">
+      <span class="tag pessoa">Pessoa</span>
+      <h3 style="margin-top:12px">Decide nos gates</h3>
+      <p>Gerente, arquiteto, tech lead, QA e cliente aprovam o que só uma pessoa pode aprovar. O resto avança com evidência.</p>
+    </div>
+  </section>
+
+  <h2>As três fases</h2>
+  <div class="grade" id="fases"></div>
+
+  <h2>Princípios</h2>
+  <ol class="passos">
+    <li><b>Elefante desenha, peixinho revisa.</b> Quem escreveu a spec não é quem a aprova.</li>
+    <li><b>Não deduzir regras ausentes.</b> Falta de informação vira pendência para o cliente, nunca suposição do agente.</li>
+    <li><b>Backlog e requisitos vivos.</b> O refinamento continua nas sprints. PTEC, PECOM e plano de trabalho nunca são reescritos.</li>
+    <li><b>Mudança de escopo só formalizada.</b> Esclarecimento segue o fluxo; mudança espera o documento MUD aprovado.</li>
+    <li><b>Cerimônia do tamanho do trabalho.</b> Requisito novo usa o EGM completo; bug e ajuste pequeno usam o <code>egm-lite</code>.</li>
+    <li><b>Evidência em vez de afirmação.</b> Testes, pipeline do GitLab CI/CD e caderno de testes provam que o item está pronto.</li>
+    <li><b>Spec no repositório, gestão no Notion.</b> O que o agente lê para implementar vive no GitLab; o que a gestão acompanha vive no Notion.</li>
+    <li><b>Documentos gerados, não redigitados.</b> Os 13 documentos da Altis são markdown no repositório, gerados a partir das specs e do código.</li>
+  </ol>
+
+  <h2>Explore</h2>
+  <div class="grade">
+    <a class="cartao" href="como-funciona.html"><h3>Como funciona</h3><p>O ciclo de um requisito, da conversa com o cliente à homologação.</p></a>
+    <a class="cartao" href="fluxo.html"><h3>Fluxo</h3><p>Cada etapa, com skill, agente, artefato e gate.</p></a>
+    <a class="cartao" href="gates.html"><h3>Gates</h3><p>Onde uma pessoa decide hoje e onde um agente decide amanhã.</p></a>
+    <a class="cartao" href="documentos.html"><h3>Documentos</h3><p>Os 13 documentos da Altis e a rastreabilidade RF → RN → CT.</p></a>
+    <a class="cartao" href="ferramentas.html"><h3>Ferramentas e MCPs</h3><p>GitLab.com, GitLab CI/CD e Notion.</p></a>
+    <a class="cartao" href="evolucao.html"><h3>Fábrica semiautônoma</h3><p>Agentes na nuvem e pessoas só nos gates.</p></a>
+  </div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  document.getElementById("fases").innerHTML = ALTIS.fases.map(function (f) {
+    var n = f.trilhas.reduce(function (s, t) { return s + t.etapas.length; }, 0);
+    return '<a class="cartao" href="fluxo.html#' + f.id + '"><span class="num">Fase ' + f.numero + ' · ' + n + ' etapas</span>' +
+      '<h3 style="margin-top:6px">' + esc(f.titulo) + '</h3><p>' + esc(f.resumo) + '</p></a>';
+  }).join("");
+</script>
+</body>
+</html>

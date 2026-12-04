@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxo do processo</title>
+<meta name="description" content="Mapa das etapas do processo SDD da Altis, com skill, agente, artefato e gate de cada uma.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa" style="padding-bottom:0">
+    <h1>Fluxo</h1>
+    <p class="lead">Escolha uma fase e clique numa etapa para ver o que a skill faz, quais agentes participam, o que entra, o que sai e quem decide.</p>
+  </section>
+
+  <div class="fases-tabs" role="group" aria-label="Fases" id="tabs"></div>
+  <p class="fase-intro" id="intro"></p>
+  <div class="legenda">
+    <span><span class="tag pessoa">Pessoa</span> gate humano</span>
+    <span><span class="tag agente">Agente</span> gate com evidência</span>
+    <span><span class="tag elefante">EGM</span> etapa com Elephant-Goldfish</span>
+    <span>◇ decisão · ● marco · ◌ opcional</span>
+  </div>
+
+  <div class="mapa">
+    <div id="trilhas"></div>
+    <aside class="ficha" id="ficha" aria-live="polite"></aside>
+  </div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var faseAtual, ordem = [], etapaAtual;
+  var tipos = { etapa: "Etapa", decisao: "Decisão", marco: "Marco", opcional: "Etapa opcional", fora: "Fora do escopo inicial" };
+
+  function nomeAgente(id) {
+    var a = ALTIS.agentes.find(function (x) { return x.id === id; });
+    return a ? '<span class="tag ' + a.tipo + '">' + esc(a.nome) + "</span>" : esc(id);
+  }
+
+  function marcas(e) {
+    var m = "";
+    if (e.egm) m += '<span class="tag elefante">EGM</span>';
+    if (e.gate) m += '<span class="tag ' + e.gate.alvo + '">' + (e.gate.alvo === "pessoa" ? "Pessoa" : "Agente") + "</span>";
+    return m;
+  }
+
+  function desenharFase(id) {
+    var f = ALTIS.fases.find(function (x) { return x.id === id; }) || ALTIS.fases[0];
+    faseAtual = f;
+    document.querySelectorAll("#tabs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === f.id); });
+    document.getElementById("intro").innerHTML = esc(f.intro) + "<br><small>" + esc(f.nota) + "</small>";
+    ordem = [];
+    document.getElementById("trilhas").innerHTML = f.trilhas.map(function (t) {
+      return '<div class="trilha"><h3>' + esc(t.titulo) + '</h3><ol class="linha' + (t.id === "fora" ? " fora" : "") + '">' +
+        t.etapas.map(function (eid) {
+          ordem.push(eid);
+          var e = ALTIS.etapas[eid];
+          return '<li><button class="estacao ' + e.tipo + '" data-id="' + eid + '"><span class="pino"><i></i></span>' +
+            '<span><span class="nome">' + esc(e.titulo) + '</span><span class="sub">' + (e.skill ? "<code>" + esc(e.skill) + "</code>" : "&nbsp;") + "</span></span>" +
+            '<span class="marcas">' + marcas(e) + "</span></button></li>";
+        }).join("") + "</ol></div>";
+    }).join("");
+    document.querySelectorAll(".estacao").forEach(function (b) {
+      b.addEventListener("click", function () { mostrar(b.dataset.id); });
+    });
+    mostrar(ordem[0], true);
+  }
+
+  function mostrar(id, semRolar) {
+    etapaAtual = id;
+    var e = ALTIS.etapas[id];
+    document.querySelectorAll(".estacao").forEach(function (b) { b.setAttribute("aria-current", b.dataset.id === id); });
+    var i = ordem.indexOf(id);
+    var html = '<div class="tipo">' + tipos[e.tipo] + " · Fase " + faseAtual.numero + "</div><h3>" + esc(e.titulo) + "</h3><p>" + esc(e.descricao) + "</p><dl>";
+    if (e.skill) html += "<div><dt>Skill</dt><dd><code>" + esc(e.skill) + "</code>" + (e.egm ? " com <code>" + esc(e.egm) + "</code>" : "") + "</dd></div>";
+    html += "<div><dt>O que acontece</dt><dd>" + esc(e.faz) + "</dd></div>";
+    if (e.agentes.length) html += "<div><dt>Agentes</dt><dd>" + e.agentes.map(nomeAgente).join(" ") + "</dd></div>";
+    html += "<div><dt>Entradas</dt><dd>" + esc(e.entradas) + "</dd></div>";
+    html += "<div><dt>Saídas</dt><dd>" + esc(e.saidas) + "</dd></div>";
+    if (e.artefatos.length) html += "<div><dt>Artefatos</dt><dd>" + e.artefatos.map(esc).join(" · ") + "</dd></div>";
+    if (e.onde) html += "<div><dt>Onde fica</dt><dd>" + esc(e.onde) + "</dd></div>";
+    html += "</dl>";
+    html += e.gate
+      ? '<div class="gate"><b>Gate:</b> ' + esc(e.gate.nome) + "<br>Hoje: " + esc(e.gate.hoje) + ' · Na fábrica: <span class="tag ' + e.gate.alvo + '">' + (e.gate.alvo === "pessoa" ? "Pessoa" : "Agente com evidência") + "</span></div>"
+      : '<div class="gate vazio">Sem gate: o agente avança sozinho.</div>';
+    html += '<div class="nav"><button type="button" data-d="-1"' + (i <= 0 ? " disabled" : "") + '>← Anterior</button><button type="button" data-d="1"' + (i >= ordem.length - 1 ? " disabled" : "") + ">Próxima →</button></div>";
+    var ficha = document.getElementById("ficha");
+    ficha.innerHTML = html;
+    ficha.querySelectorAll(".nav button").forEach(function (b) {
+      b.addEventListener("click", function () { mostrar(ordem[i + Number(b.dataset.d)]); });
+    });
+    if (!semRolar && matchMedia("(max-width: 959px)").matches) ficha.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.getElementById("tabs").innerHTML = ALTIS.fases.map(function (f) {
+    return '<button type="button" data-id="' + f.id + '">' + f.numero + ". " + esc(f.titulo) + "</button>";
+  }).join("");
+  document.querySelectorAll("#tabs button").forEach(function (b) {
+    b.addEventListener("click", function () { history.replaceState(null, "", "#" + b.dataset.id); desenharFase(b.dataset.id); });
+  });
+  desenharFase(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

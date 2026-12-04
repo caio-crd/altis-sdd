@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas e MCPs</title>
+<meta name="description" content="Ferramentas da Altis no processo SDD e os servidores MCP que o plugin declara.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa">
+    <h1>Ferramentas e MCPs</h1>
+    <p class="lead">O plugin declara no <code>mcp.json</code> todas as ferramentas usadas no processo desde o primeiro dia. O que muda com o tempo é quanto as skills usam de cada uma.</p>
+  </section>
+  <div class="tabela"><table>
+    <thead><tr><th>Ferramenta</th><th>Uso no processo</th><th>MCP</th><th>Situação</th></tr></thead>
+    <tbody id="ferr"></tbody>
+  </table></div>
+
+  <h2>O plugin</h2>
+  <p>O plugin roda no Claude Code e no Codex, seguindo o mesmo formato do Elephant-Goldfish Model, e reúne:</p>
+  <ul>
+    <li><b>Skills <code>altis-*</code></b>, uma por etapa do fluxo, que chamam as skills do EGM onde há especificação e revisão.</li>
+    <li><b>Agentes</b>: elefante, peixinhos de compreensão, crítico e de prontidão, desenvolvedor, revisor de código e QA.</li>
+    <li><b>Templates</b> dos 13 documentos da Altis em markdown.</li>
+    <li><b><code>mcp.json</code></b> com GitLab e Notion.</li>
+  </ul>
+  <div class="aviso">Ações que mudam ambiente (deploy na homologação do cliente, merge) passam sempre por um gate. O MCP do GitLab é usado livremente para leitura de pipelines, MRs e issues.</div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  var rot = { ativo: "Ativo", declarado: "Declarado", pendente: "A definir" };
+  document.getElementById("ferr").innerHTML = ALTIS.ferramentas.map(function (f) {
+    return "<tr><td><b>" + esc(f.nome) + "</b></td><td>" + esc(f.uso) + "</td><td>" +
+      (f.link ? '<a href="' + f.link + '">' + esc(f.mcp) + "</a>" : esc(f.mcp)) + '</td><td><span class="tag ' + f.situacao + '">' + rot[f.situacao] + "</span>" +
+      (f.nota ? '<br><small style="color:var(--muted)">' + esc(f.nota) + "</small>" : "") + "</td></tr>";
+  }).join("");
+</script>
+</body>
+</html>

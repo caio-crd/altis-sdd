@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papéis e agentes</title>
+<meta name="description" content="Papéis humanos e agentes do processo SDD da Altis.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa">
+    <h1>Papéis e agentes</h1>
+    <p class="lead">Pessoas decidem nos gates. Agentes fazem o trabalho entre eles: o elefante escreve, os peixinhos revisam e os executores implementam e testam.</p>
+  </section>
+  <h2>Papéis humanos</h2>
+  <div class="grade" id="papeis"></div>
+  <h2>Agentes</h2>
+  <div class="grade" id="agentes"></div>
+  <h2>Quem participa de cada etapa</h2>
+  <div class="tabela"><table>
+    <thead><tr><th>Etapa</th><th>Skill</th><th>Agentes</th><th>Gate</th></tr></thead>
+    <tbody id="matriz"></tbody>
+  </table></div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  var rotulo = { elefante: "Elefante", peixinho: "Peixinho", executor: "Executor" };
+  document.getElementById("papeis").innerHTML = ALTIS.papeis.map(function (p) {
+    return '<div class="cartao"><h3>' + esc(p.nome) + "</h3><p>" + esc(p.faz) + "</p></div>";
+  }).join("");
+  document.getElementById("agentes").innerHTML = ALTIS.agentes.map(function (a) {
+    return '<div class="cartao"><span class="tag ' + a.tipo + '">' + rotulo[a.tipo] + '</span><h3 style="margin-top:10px">' + esc(a.nome) + "</h3><p>" + esc(a.faz) + "</p></div>";
+  }).join("");
+  var nome = function (id) { var a = ALTIS.agentes.find(function (x) { return x.id === id; }); return a ? a.nome : id; };
+  var linhas = [];
+  ALTIS.fases.forEach(function (f) { f.trilhas.forEach(function (t) { t.etapas.forEach(function (id) {
+    var e = ALTIS.etapas[id];
+    if (e.tipo === "fora") return;
+    linhas.push("<tr><td>" + esc(e.titulo) + "</td><td>" + (e.skill ? "<code>" + esc(e.skill) + "</code>" : "—") + "</td><td>" +
+      (e.agentes.length ? e.agentes.map(nome).map(esc).join(", ") : "—") + "</td><td>" + (e.gate ? esc(e.gate.hoje) : "—") + "</td></tr>");
+  }); }); });
+  document.getElementById("matriz").innerHTML = linhas.join("");
+</script>
+</body>
+</html>

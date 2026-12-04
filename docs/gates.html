@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gates do processo</title>
+<meta name="description" content="Pontos de decisão do processo SDD da Altis: quem decide hoje e quem decide na fábrica semiautônoma.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa">
+    <h1>Gates</h1>
+    <p class="lead" id="lead"></p>
+  </section>
+  <div class="aviso">Um gate de agente não dispensa a pessoa: o agente só avança com evidência (pipeline verde, caderno aprovado, checklist completa) e chama a pessoa quando a checagem falha.</div>
+  <div class="tabela"><table>
+    <thead><tr><th>Fase</th><th>Gate</th><th>Etapa</th><th>Quem decide hoje</th><th>Na fábrica semiautônoma</th></tr></thead>
+    <tbody id="linhas"></tbody>
+  </table></div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  var g = todosGates();
+  var dentro = g.filter(function (x) { return x.etapa.tipo !== "fora"; });
+  var agentes = dentro.filter(function (x) { return x.etapa.gate.alvo === "agente"; }).length;
+  document.getElementById("lead").textContent = "Do projeto aprovado até a homologação do cliente há " + dentro.length +
+    " gates. Na fábrica semiautônoma, " + (dentro.length - agentes) + " continuam com uma pessoa e " + agentes +
+    " passam a ser decididos por agentes com evidência.";
+  document.getElementById("linhas").innerHTML = g.map(function (x) {
+    var e = x.etapa;
+    return "<tr><td>" + x.fase.numero + "</td><td><b>" + esc(e.gate.nome) + '</b></td><td><a href="fluxo.html#' + x.fase.id + '">' + esc(e.titulo) +
+      "</a></td><td>" + esc(e.gate.hoje) + '</td><td><span class="tag ' + e.gate.alvo + '">' +
+      (e.tipo === "fora" ? "Fora do escopo inicial" : e.gate.alvo === "pessoa" ? "Pessoa" : "Agente com evidência") + "</span></td></tr>";
+  }).join("");
+</script>
+</body>
+</html>

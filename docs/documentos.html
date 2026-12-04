@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentos da Altis</title>
+<meta name="description" content="Os 13 documentos da Altis, quem os gera e como os IDs ligam requisito, regra e caso de teste.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa">
+    <h1>Documentos</h1>
+    <p class="lead">Os 13 documentos da Altis são escritos em markdown no repositório, ao lado das specs, e gerados em PDF e DOCX no layout da Altis pelo pipeline. Cada skill atualiza o documento no mesmo MR em que a spec ou o código muda.</p>
+  </section>
+
+  <div class="tabela"><table>
+    <thead><tr><th>#</th><th>Documento</th><th>ID</th><th>Quando</th><th>Skill</th><th>Fonte</th></tr></thead>
+    <tbody id="docs"></tbody>
+  </table></div>
+  <p style="margin-top:12px;color:var(--muted);font-size:14px">O plano de execução cita também o registro de execução dos testes (resultados, evidências, defeitos e retestes), ainda sem modelo.</p>
+
+  <h2>Regras comuns a todos os documentos</h2>
+  <ul>
+    <li>Identificador no formato <code>SIGLA-PROJETO-001</code>, por exemplo <code>REQ-TUTUBE-001</code>.</li>
+    <li>Controle de versões com data e resumo das alterações, referências e anexos, e aprovação da versão pelo cliente.</li>
+    <li>Revisão do cliente em 5 dias úteis a partir do primeiro dia útil após o envio. Aprovação por falta de resposta só vale com acordo expresso.</li>
+    <li>Aprovação documental não autoriza mudança de escopo, custo ou prazo, nem substitui o aceite da solução.</li>
+  </ul>
+
+  <h2>Rastreabilidade</h2>
+  <p>Os IDs dos modelos da Altis ligam o que o cliente aprovou ao que foi testado. A spec de cada requisito usa os mesmos IDs, então os documentos podem ser gerados sem redigitação.</p>
+  <div class="tabela"><table>
+    <thead><tr><th>ID</th><th>O que é</th><th>Nasce em</th><th>Aparece em</th></tr></thead>
+    <tbody>
+      <tr><td><code>M01</code></td><td>Módulo</td><td>Análise inicial</td><td>REQ, CT, MAN</td></tr>
+      <tr><td><code>M01-RF-001</code></td><td>Requisito funcional</td><td>Spec do requisito</td><td>REQ, CT, ENT, MUD</td></tr>
+      <tr><td><code>RN-003</code></td><td>Regra ou condição</td><td>Spec do requisito</td><td>REQ</td></tr>
+      <tr><td><code>RNF-001</code></td><td>Requisito não funcional</td><td>Spec de arquitetura</td><td>REQ, ARQ</td></tr>
+      <tr><td><code>CT-001</code></td><td>Caso de teste</td><td>Critérios de aceite da spec</td><td>CT, registro de execução, ENT</td></tr>
+    </tbody>
+  </table></div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  document.getElementById("docs").innerHTML = ALTIS.documentos.map(function (d) {
+    return "<tr><td>" + d.n + "</td><td><b>" + esc(d.titulo) + "</b></td><td><code>" + d.sigla + "</code></td><td>" + esc(d.quando) +
+      "</td><td><code>" + esc(d.skill) + "</code></td><td>" + esc(d.fonte) + "</td></tr>";
+  }).join("");
+</script>
+</body>
+</html>

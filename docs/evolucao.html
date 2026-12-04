@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica semiautônoma</title>
+<meta name="description" content="Como o processo SDD da Altis evolui de agentes no computador do desenvolvedor para agentes na nuvem com pessoas só nos gates.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa">
+    <h1>Fábrica semiautônoma</h1>
+    <p class="lead">O mesmo processo roda em dois estágios. Primeiro os agentes rodam no Claude Code ou no Codex de cada pessoa. Depois rodam na nuvem, disparados por eventos, e as pessoas entram só nos gates.</p>
+  </section>
+
+  <div class="compara">
+    <div class="cartao">
+      <span class="tag executor">Estágio 1 · agora</span>
+      <h3 style="margin-top:10px">Agentes no ambiente do desenvolvedor</h3>
+      <ul>
+        <li>Cada pessoa instala o plugin no Claude Code ou no Codex.</li>
+        <li>A pessoa chama a skill da etapa (<code>altis-especificar</code>, <code>altis-desenvolver</code>…).</li>
+        <li>Gates são aprovações no MR do GitLab ou no Notion.</li>
+        <li>Objetivo: validar as skills, os gates e os documentos num piloto.</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <span class="tag agente">Estágio 2 · depois do piloto</span>
+      <h3 style="margin-top:10px">Agentes na nuvem, pessoas nos gates</h3>
+      <ul>
+        <li>Eventos disparam os agentes: item pronto no Notion, MR aprovado, pipeline verde, ata nova.</li>
+        <li>Os gates de agente passam a decidir sozinhos, com evidência.</li>
+        <li>Os gates de pessoa viram notificações com o material para decidir.</li>
+        <li>Toda ação deixa rastro no GitLab e no Notion.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Gatilhos previstos para o estágio 2</h2>
+  <div class="tabela"><table>
+    <thead><tr><th>Evento</th><th>Agente disparado</th><th>Até qual gate</th></tr></thead>
+    <tbody>
+      <tr><td>Ata nova no Notion</td><td><code>altis-ata</code> → <code>altis-especificar</code></td><td>Aprovar a spec do item (tech lead)</td></tr>
+      <tr><td>Spec aprovada (MR da spec mergeado)</td><td><code>altis-requisitos</code>, <code>altis-qa-caderno</code></td><td>Revisão documental do cliente</td></tr>
+      <tr><td>Item puxado para a sprint no Notion</td><td><code>altis-desenvolver</code> → <code>altis-mr</code></td><td>Aprovar o MR (segundo desenvolvedor)</td></tr>
+      <tr><td>MR mergeado e pipeline verde</td><td><code>altis-liberar</code> → <code>altis-qa-executar</code></td><td>Aprovação exploratória do QA</td></tr>
+      <tr><td>Pacote fechado</td><td><code>altis-pacote</code></td><td>Autorizar deploy na homologação do cliente (gerente)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="aviso">Princípio do fluxo atual: primeiro alinhar o fluxo, depois definir as automações. O estágio 2 só começa depois que o piloto validar os gates do estágio 1.</div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
