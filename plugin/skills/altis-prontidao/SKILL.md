@@ -14,8 +14,8 @@ description: Verifica se o projeto pode avançar nos gates de início ("saídas 
 ## Modos
 
 - `base-inicial`: gate "Saídas iniciais suficientes?". Decisão de **pessoa** (gerente e arquiteto).
-- `primeira-sprint`: gate "Base suficiente para começar". Decisão de **agente com evidência**: se a checklist passar
-  inteira, a skill registra a liberação; se faltar algo, chama o gerente.
+- `primeira-sprint`: gate "Base suficiente para começar". Decisão do **gerente**. A skill confere a checklist e recomenda
+  (candidato a agente com evidência na fábrica semiautônoma); só registra a liberação depois da confirmação do gerente.
 
 Pergunte o modo se a pessoa não disser.
 

@@ -23,8 +23,8 @@ description: Transforma a transcrição ou as notas de uma conversa com o client
      - **dúvida**: falta informação → fica pendente com responsável;
    - **pendências** com responsável e prazo, quando ditos na reunião.
 3. Só registre o que foi dito. Onde a transcrição for ambígua, marque "a confirmar" em vez de interpretar.
-4. **Gate: validar ata** (agente com evidência). Se não houver nenhum pedido classificado como **mudança**, a ata está
-   pronta para publicação. Se houver, chame o gerente antes de publicar.
+4. **Gate: validar ata** (decisão do gerente; a skill recomenda). Se não houver nenhum pedido classificado como
+   **mudança**, recomende a publicação. Se houver, destaque isso ao gerente. Publique só após a confirmação dele.
 5. Mostre o texto da ata para a pessoa levar ao Notion (ver `notion.md`).
 6. **Próximo passo.** Para cada esclarecimento, sugira `altis-especificar` no RF afetado. Para cada mudança, sugira a
    formalização (documento MUD).
