@@ -53,15 +53,21 @@
     document.querySelectorAll("#tabs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === f.id); });
     document.getElementById("intro").innerHTML = esc(f.intro) + "<br><small>" + esc(f.nota) + "</small>";
     ordem = [];
+    function estacao(eid) {
+      ordem.push(eid);
+      var e = ALTIS.etapas[eid];
+      return '<li><button class="estacao ' + e.tipo + '" data-id="' + eid + '"><span class="pino"><i></i></span>' +
+        '<span><span class="nome">' + esc(e.titulo) + '</span><span class="sub">' + (e.skill ? "<code>" + esc(e.skill) + "</code>" : "&nbsp;") + "</span></span>" +
+        '<span class="marcas">' + marcas(e) + "</span></button></li>";
+    }
     document.getElementById("trilhas").innerHTML = f.trilhas.map(function (t) {
-      return '<div class="trilha"><h3>' + esc(t.titulo) + '</h3><ol class="linha' + (t.id === "fora" ? " fora" : "") + '">' +
-        t.etapas.map(function (eid) {
-          ordem.push(eid);
-          var e = ALTIS.etapas[eid];
-          return '<li><button class="estacao ' + e.tipo + '" data-id="' + eid + '"><span class="pino"><i></i></span>' +
-            '<span><span class="nome">' + esc(e.titulo) + '</span><span class="sub">' + (e.skill ? "<code>" + esc(e.skill) + "</code>" : "&nbsp;") + "</span></span>" +
-            '<span class="marcas">' + marcas(e) + "</span></button></li>";
-        }).join("") + "</ol></div>";
+      var n = t.paralelo || 0, cls = "linha" + (t.id === "fora" ? " fora" : "");
+      if (!n) return '<div class="trilha"><h3>' + esc(t.titulo) + '</h3><ol class="' + cls + '">' + t.etapas.map(estacao).join("") + "</ol></div>";
+      return '<div class="trilha"><h3>' + esc(t.titulo) + '</h3>' +
+        '<div class="paralelo"><p class="rotulo">Ao mesmo tempo: as ' + n + ' etapas começam juntas, quando a base inicial é entregue, e não têm uma ordem entre si</p>' +
+        '<ol class="' + cls + '">' + t.etapas.slice(0, n).map(estacao).join("") + "</ol></div>" +
+        '<p class="juncao">↓ Só segue quando as ' + n + ' terminarem</p>' +
+        '<ol class="' + cls + '">' + t.etapas.slice(n).map(estacao).join("") + "</ol></div>";
     }).join("");
     document.querySelectorAll(".estacao").forEach(function (b) {
       b.addEventListener("click", function () { mostrar(b.dataset.id); });
