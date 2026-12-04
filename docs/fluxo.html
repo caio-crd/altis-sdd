@@ -85,7 +85,7 @@
     html += "</dl>";
     html += e.gate
       ? '<div class="gate"><b>Gate:</b> ' + esc(e.gate.nome) + "<br>Hoje: " + esc(e.gate.hoje) + ' · Na fábrica: <span class="tag ' + e.gate.alvo + '">' + (e.gate.alvo === "pessoa" ? "Pessoa" : "Agente com evidência") + "</span></div>"
-      : '<div class="gate vazio">Sem gate: o agente avança sozinho.</div>';
+      : '<div class="gate vazio">Sem gate nesta etapa: segue para a próxima.</div>';
     html += '<div class="nav"><button type="button" data-d="-1"' + (i <= 0 ? " disabled" : "") + '>← Anterior</button><button type="button" data-d="1"' + (i >= ordem.length - 1 ? " disabled" : "") + ">Próxima →</button></div>";
     var ficha = document.getElementById("ficha");
     ficha.innerHTML = html;

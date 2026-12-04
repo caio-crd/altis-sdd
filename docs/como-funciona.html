@@ -14,17 +14,17 @@
     <p class="lead">O processo em uma página: que problema ele resolve, quem faz o quê e como um requisito real percorre o ciclo. Para o detalhe de cada etapa, veja o <a href="fluxo.html">Fluxo</a>.</p>
   </section>
 
-  <h2>Por que o processo existe</h2>
-  <p>A Altis já tem um fluxo de projetos. O SDD não o troca: ele acrescenta, dentro das mesmas fases, o que costuma dar errado quando agentes de IA entram no desenvolvimento.</p>
+  <h2>O que o processo precisa garantir</h2>
+  <p>Hoje a Altis não desenvolve com agentes de IA. Este processo define como isso passa a acontecer, mantendo o fluxo de projetos atual e as pessoas nas decisões. Entregar trabalho a agentes traz riscos conhecidos, e cada etapa do processo existe para controlar um deles.</p>
   <div class="tabela"><table>
-    <thead><tr><th>O que costuma dar errado</th><th>O que o processo faz</th><th>Onde aparece</th></tr></thead>
+    <thead><tr><th>Risco ao desenvolver com agentes</th><th>O que o processo define</th><th>Onde ver</th></tr></thead>
     <tbody>
-      <tr><td>Cada pessoa e cada agente entende o requisito de um jeito, e o erro só aparece no código</td><td>A spec é escrita num modelo único e revisada por agentes que não viram a conversa, antes de qualquer código</td><td><a href="fluxo.html">Refinar requisitos</a> e a seção abaixo</td></tr>
-      <tr><td>O agente preenche com suposição o que o cliente não disse</td><td>O que falta vira pendência para o cliente. A spec com pendência bloqueante não é aprovada</td><td>Princípio "Não deduzir regras ausentes"</td></tr>
-      <tr><td>Pedido de mudança entra sem registro e muda prazo e custo sem ninguém decidir</td><td>Todo pedido do cliente é classificado. Mudança só avança com o documento MUD aprovado</td><td><a href="gates.html">Gates</a></td></tr>
-      <tr><td>Os documentos do cliente ficam diferentes do sistema</td><td>Os 13 documentos são markdown no repositório e o PDF é gerado das specs aprovadas</td><td><a href="documentos.html">Documentos</a></td></tr>
-      <tr><td>O agente faz sozinho o que só uma pessoa devia decidir</td><td>20 gates com responsável definido. Agente nunca aprova gate de pessoa</td><td><a href="gates.html">Gates</a> e <a href="papeis.html">Papéis e agentes</a></td></tr>
-      <tr><td>Ninguém sabe em que etapa o projeto está nem o que está parado</td><td>A skill <code>altis</code> responde "onde estou?" com a etapa, os itens parados em gate e o próximo passo</td><td><a href="ferramentas.html">Ferramentas e MCPs</a></td></tr>
+      <tr><td>O agente implementa algo diferente do que se quis, porque o requisito estava vago</td><td>A spec é escrita num modelo único e revisada por agentes que não viram a conversa, antes de qualquer código</td><td><a href="fluxo.html">Refinar requisitos</a> e a seção abaixo</td></tr>
+      <tr><td>O agente preenche com suposição o que o cliente não disse</td><td>O que falta vira pendência para o cliente, e a spec com pendência bloqueante não é aprovada</td><td>Princípio "Não deduzir regras ausentes"</td></tr>
+      <tr><td>O agente atende um pedido que muda escopo, prazo ou custo sem ninguém decidir</td><td>Todo pedido do cliente é classificado, e mudança só avança com o documento MUD aprovado</td><td><a href="gates.html">Gates</a></td></tr>
+      <tr><td>Os documentos entregues ao cliente se afastam do que o agente construiu</td><td>Os 13 documentos são markdown no repositório e o PDF é gerado das specs aprovadas</td><td><a href="documentos.html">Documentos</a></td></tr>
+      <tr><td>O agente decide sozinho o que só uma pessoa deveria decidir</td><td>20 gates com responsável definido. Quatro deles poderão passar a um agente com evidência na fábrica semiautônoma</td><td><a href="gates.html">Gates</a> e <a href="papeis.html">Papéis e agentes</a></td></tr>
+      <tr><td>Com várias sessões de agentes em paralelo, ninguém sabe a etapa do projeto nem o que está parado</td><td>A skill <code>altis</code> responde "onde estou?" com a etapa, os itens parados em gate e o próximo passo</td><td><a href="ferramentas.html">Ferramentas e MCPs</a></td></tr>
     </tbody>
   </table></div>
 

@@ -197,7 +197,7 @@ window.ALTIS = {
       titulo: "Item suficientemente claro?", tipo: "decisao",
       descricao: "Encaminhar ao planejamento somente itens com informação suficiente. Os demais continuam no refinamento; não deduzir regras ausentes.",
       skill: "altis-revisar-spec", egm: "egm-review + egm-resolve", agentes: ["peixinho-compreensao", "peixinho-critico", "peixinho-prontidao"],
-      faz: "Três peixinhos sem contexto revisam a spec: compreensão (consegue explicar de volta?), crítica antagônica (casos de borda, dependências ocultas) e prontidão para implementação (arquivos, estruturas e assinaturas presentes). O elefante resolve os achados.",
+      faz: "Peixinhos sem contexto revisam a spec em estágios: compreensão (consegue explicar de volta?), crítica antagônica (design, estrutura e estilo, com casos de borda e dependências ocultas) e prontidão para implementação (arquivos, estruturas e assinaturas presentes). No piloto foram sete peixinhos em duas rodadas. O elefante resolve os achados.",
       entradas: "Spec atualizada, regras conhecidas e pendências.",
       saidas: "Spec aprovada, ou pendências devolvidas ao refinamento.",
       artefatos: ["Parecer de revisão", "Spec aprovada"],
@@ -390,7 +390,7 @@ window.ALTIS = {
     { id: "peixinho-compreensao", nome: "Peixinho de compreensão", tipo: "peixinho", faz: "Lê só o documento, sem a conversa anterior, e explica de volta a arquitetura e a intenção. Se não consegue, o documento está ambíguo." },
     { id: "peixinho-critico", nome: "Peixinho crítico", tipo: "peixinho", faz: "Revisor antagônico: procura casos de borda, dependências ocultas e lacunas lógicas." },
     { id: "peixinho-prontidao", nome: "Peixinho de prontidão", tipo: "peixinho", faz: "Decide se a spec pode ser transcrita em código: arquivos, estruturas de dados e assinaturas presentes e sem ambiguidade." },
-    { id: "peixinhos-revisores", nome: "Peixinhos revisores", tipo: "peixinho", faz: "O conjunto dos três peixinhos acima, usado em designs maiores, como a arquitetura." },
+    { id: "peixinhos-revisores", nome: "Peixinhos revisores", tipo: "peixinho", faz: "O conjunto dos peixinhos acima (compreensão, crítico e prontidão), usado em designs maiores, como a arquitetura." },
     { id: "desenvolvedor", nome: "Desenvolvedor", tipo: "executor", faz: "Implementa a spec aprovada com testes primeiro e checagens a cada passo (compilar, lint, testes)." },
     { id: "revisor", nome: "Revisor de código", tipo: "peixinho", faz: "Revisa o MR em contexto isolado, contra a spec, sem ter participado da implementação." },
     { id: "qa", nome: "QA", tipo: "executor", faz: "Gera casos de teste a partir dos critérios de aceite, automatiza e executa, registrando evidências." }

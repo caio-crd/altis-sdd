@@ -18,7 +18,7 @@ description: Executa o caderno de testes na homologação interna com o agente d
 3. Grave o registro de execução em `docs/projeto/execucao-testes/<versao>.md`: por caso, data, resultado, evidência e
    defeito.
 4. Para cada caso reprovado, abra uma issue no GitLab (rótulo `bug`, RF no título) pelo MCP `gitlab`.
-5. **Gate: QA aprovou** (agente com evidência para o automatizado). Se todos os casos automatizados passaram, registre
-   isso. Os casos manuais e o teste exploratório continuam com o QA: peça a aprovação dele.
+5. **Gate: QA aprovou** (decisão do QA; candidato a agente para o automatizado). Registre o resultado do automatizado como evidência.
+   Peça a aprovação do QA, que também cobre os casos manuais e o exploratório.
 6. **Próximo passo.** Reprovado: `altis-desenvolver` com a issue. Aprovado: o item está concluído internamente e pode
    entrar num pacote.

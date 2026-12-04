@@ -1,6 +1,6 @@
 # Gates
 
-Um gate é um ponto em que o fluxo só avança com uma decisão. Skills nunca aprovam gates de pessoa.
+Um gate é um ponto em que o fluxo só avança com uma decisão. Hoje toda decisão de gate é de uma pessoa: as skills conferem a evidência e recomendam, nunca decidem. Os gates marcados como Agente na fábrica semiautônoma só passam a ser decididos por agente depois de um piloto bem-sucedido e de uma decisão da gestão.
 
 | Gate | Etapa | Decide hoje | Na fábrica semiautônoma | Como a skill trata |
 | --- | --- | --- | --- | --- |
@@ -10,16 +10,16 @@ Um gate é um ponto em que o fluxo só avança com uma decisão. Skills nunca ap
 | Saídas iniciais suficientes | Análise inicial | Gerente e arquiteto | Pessoa | `altis-prontidao` escreve o parecer e para |
 | Validar protótipos | Protótipos | Design e cliente | Pessoa | — |
 | Aprovar arquitetura | Preparação técnica | Arquiteto | Pessoa | MR do documento de arquitetura |
-| Liberar a primeira sprint | Base suficiente | Gerente | **Agente** | `altis-prontidao` libera se a checklist passar; senão chama o gerente |
-| Validar ata | Conversar com o cliente | Gerente | **Agente** | `altis-ata` publica; chama o gerente só se houver mudança de escopo |
+| Liberar a primeira sprint | Base suficiente | Gerente | **Agente** | `altis-prontidao` verifica a checklist e recomenda; o gerente decide |
+| Validar ata | Conversar com o cliente | Gerente | **Agente** | `altis-ata` recomenda; o gerente decide, com atenção a mudança de escopo |
 | Mudança de escopo | Refinamento | Cliente | Pessoa | Documento MUD; o item fica bloqueado até a autorização |
 | Revisão documental | Requisitos vivos | Cliente | Pessoa | 5 dias úteis; aprovação tácita só com acordo expresso |
 | Aprovar a spec do item | Item claro? | Tech lead | Pessoa | MR da spec; `altis-revisar-spec` nunca faz merge |
 | Fechar a sprint | Planejar | Gerente e time | Pessoa | — |
 | Cliente aprova os casos de teste | Preparação do QA | QA e cliente | Pessoa | Caderno enviado para revisão |
 | Aprovar o MR | Integrar | Segundo desenvolvedor | Pessoa | `altis-mr` abre o MR e pede revisor diferente do autor |
-| Liberar para homologação interna | Liberar | Gerente e QA | **Agente** | `altis-liberar` promove se pipeline verde e caderno aprovado |
-| QA aprovou | Validação interna | QA | **Agente** | Agente roda o automatizado; QA aprova o exploratório |
+| Liberar para homologação interna | Liberar | Gerente e QA | **Agente** | `altis-liberar` confere a evidência; promove só com a confirmação da pessoa |
+| QA aprovou | Validação interna | QA | **Agente** | Agente roda o automatizado e registra evidência; o QA aprova |
 | Review da sprint | Review | Cliente | Pessoa | — |
 | Fechar o pacote | Pacote | Gerente | Pessoa | — |
 | Autorizar deploy na homologação do cliente | Disponibilizar | Gerente | Pessoa | `altis-homologar` só dispara com a autorização registrada |
