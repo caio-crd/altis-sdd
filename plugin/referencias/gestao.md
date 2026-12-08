@@ -23,7 +23,7 @@ fonte oficial do conteúdo; a issue é a fonte do andamento.
 
 - Ler issues, rótulos, milestones e quadros é livre.
 - Criar ou alterar issues em lote (backlog inicial, planejamento) pede a confirmação da pessoa uma vez por lote.
-- Se o MCP `gitlab` não tiver a ferramenta, mostre o texto da issue e peça que a pessoa o crie.
+- Se nem o `glab` estiver disponível, mostre o texto da issue e peça que a pessoa o crie.
 - Registre no repositório (`specs/indice.md`, `docs/historico.md`) o que a decisão de gate exige, como antes.
 
 ## Itens a validar na prática

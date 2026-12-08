@@ -22,7 +22,7 @@ Pergunte o modo se a pessoa não disser.
 ## Passos
 
 1. Monte a lista de arquivos: `docs/origem/`, TAP, `specs/indice.md`, `docs/decisoes/`, relatório da POC e, no modo
-   `primeira-sprint`, as specs aprovadas, o documento de arquitetura e o último pipeline da branch base (MCP `gitlab`).
+   `primeira-sprint`, as specs aprovadas, o documento de arquitetura e o último pipeline da branch base (`glab ci status`).
 2. Chame o agente `altis-prontidao` em **contexto novo** (subagente) com a lista de arquivos e o modo. Se o ambiente não
    permitir subagente, pare: a checagem precisa de um leitor sem contexto. Fora do Claude Code, crie o subagente com o
    conteúdo de `agents/altis-prontidao.md` (na raiz do plugin) como instrução.

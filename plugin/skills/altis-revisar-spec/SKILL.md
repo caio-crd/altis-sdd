@@ -26,7 +26,7 @@ description: Revisa a spec de um requisito com peixinhos sem contexto (egm-revie
    que a pessoa aprovar.
 3. **Sem subagente, sem revisão.** Se o ambiente não criar subagentes de contexto novo, pare e avise. Revisão no mesmo
    contexto não substitui os peixinhos.
-4. **MR da spec.** Faça commit de `specs/<RF>/` e de `specs/indice.md` e abra um MR em rascunho pelo MCP `gitlab`:
+4. **MR da spec.** Faça commit de `specs/<RF>/` e de `specs/indice.md` e faça o push da branch com `git` e abra o MR pelo MCP `gitlabpr` (`gitlab_criar_mr`, título com o prefixo `Draft:` até a pessoa confirmar):
    título `spec: <RF> — <título>`, descrição com o resumo da revisão e os achados resolvidos e contestados.
 5. **Gate: aprovar a spec do item** (arquiteto). Com pendência bloqueante aberta, o MR fica em rascunho e o item volta
    para o refinamento até a resposta. Peça a revisão do arquiteto definido em `altis.json`. A skill nunca

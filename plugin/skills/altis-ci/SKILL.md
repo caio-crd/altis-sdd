@@ -28,7 +28,7 @@ nomes e as tags dos runners e grave a resposta.** Nunca invente um nome de runne
    e o último só depois da autorização do gerente. A skill nunca dispara o deploy.
 5. **Mostre o `.gitlab-ci.yml`** antes de gravar e grave só com a confirmação da pessoa. Abra o MR do pipeline em
    rascunho; mudanças de configuração do projeto pedem confirmação.
-6. **Verificação.** Peça que o pipeline rode no MR e confira o resultado (MCP `gitlab`). Pipeline verde é a evidência.
+6. **Verificação.** Peça que o pipeline rode no MR e confira o resultado (`glab ci status`). Pipeline verde é a evidência.
 
 ## Próximo passo
 

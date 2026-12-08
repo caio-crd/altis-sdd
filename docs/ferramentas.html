@@ -24,7 +24,7 @@
     <li><b>Skills <code>altis-*</code></b>, uma por etapa do fluxo, que chamam as skills do EGM onde há especificação e revisão.</li>
     <li><b>Agentes</b>: elefante, peixinhos de compreensão, crítico e de prontidão, desenvolvedor, revisor de código e QA.</li>
     <li><b>Templates</b> dos 13 documentos da Altis em markdown, o gerador de PDF e DOCX no layout da Altis e o job do GitLab CI que gera os documentos a cada push.</li>
-    <li><b><code>.mcp.json</code></b> com o GitLab, que cobre repositório, issues e pipelines.</li>
+    <li><b><code>.mcp.json</code></b> com o servidor <code>gitlabpr</code>, que cuida dos merge requests. Issues e pipelines passam pelo <code>glab</code>.</li>
   </ul>
   <h2>Instalação</h2>
   <p>O plugin depende do plugin do Elephant-Goldfish Model. No Claude Code:</p>
@@ -32,8 +32,8 @@
 claude plugin install egm@egm
 claude plugin marketplace add caio-crd/altis-sdd
 claude plugin install altis@altis</pre>
-  <p>Depois, numa sessão nova, rode <code>/mcp</code> e autorize o GitLab no navegador. Instruções para o Codex em <a href="https://github.com/caio-crd/altis-sdd/blob/main/plugin/README.md">plugin/README.md</a>.</p>
-  <div class="aviso">Ações que mudam ambiente (deploy na homologação do cliente, merge) passam sempre por um gate. O MCP do GitLab é usado livremente para leitura de pipelines, MRs e issues.</div>
+  <p>Depois, instale <code>uv</code> e <code>glab</code>, crie um token pessoal do GitLab com o escopo <code>api</code> e defina <code>GITLAB_API_URL</code> e <code>GITLAB_API_TOKEN</code> no terminal de onde abre o <code>claude</code>. O token nunca vai para o repositório. Instruções para o Codex em <a href="https://github.com/caio-crd/altis-sdd/blob/main/plugin/README.md">plugin/README.md</a>.</p>
+  <div class="aviso">Ações que mudam ambiente (deploy na homologação do cliente, merge) passam sempre por um gate. A leitura de pipelines, MRs e issues é livre.</div>
 </main>
 <script src="assets/dados.js"></script>
 <script src="assets/site.js"></script>

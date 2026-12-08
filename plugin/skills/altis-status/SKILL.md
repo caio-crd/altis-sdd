@@ -21,7 +21,7 @@ Pergunte o modo se a pessoa não disser.
 
 ## Passos
 
-1. Junte o estado: issues, rótulos, milestones e quadro (MCP `gitlab`), `specs/indice.md`, MRs abertos, pipelines e
+1. Junte o estado: issues, rótulos, milestones e quadro (`glab issue list`), `specs/indice.md`, MRs abertos, pipelines e
    `docs/historico.md`.
 2. **planejar.** Liste os itens com spec aprovada e pontos de complexidade, a capacidade (pontos por sprint) e as
    dependências. Proponha a seleção sem passar da capacidade e mostre o que falta nos demais itens. Itens sem spec

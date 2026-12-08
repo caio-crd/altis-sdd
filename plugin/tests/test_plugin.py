@@ -74,7 +74,7 @@ def test_fluxo_cita_so_skills_que_existem():
 
 def test_nao_ha_notion_no_mcp():
     cfg = json.loads((RAIZ / ".mcp.json").read_text(encoding="utf-8"))
-    assert set(cfg["mcpServers"]) == {"gitlab"}
+    assert set(cfg["mcpServers"]) == {"gitlabpr"}
 
 
 def test_versoes_dos_manifestos_iguais():
@@ -123,3 +123,10 @@ def test_larguras_somam_a_largura_util():
     g.larguras(t, total_cm=16.6)
     total = sum(int(c.get(qn("w:w"))) for c in t._tbl.tblGrid)
     assert abs(total - int(16.6 * 567)) < 20
+
+
+def test_mcp_gitlabpr_sem_segredo():
+    cfg = json.loads((RAIZ / ".mcp.json").read_text(encoding="utf-8"))
+    srv = cfg["mcpServers"]["gitlabpr"]
+    assert srv["command"] == "uvx" and srv["args"] == ["mcp-gitlabpr@latest"]
+    assert srv["env"]["GITLAB_API_TOKEN"] == "${GITLAB_API_TOKEN}"
