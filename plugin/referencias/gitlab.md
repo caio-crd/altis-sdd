@@ -10,6 +10,8 @@ O MCP só aceita OAuth com escopo `mcp`. Um token pessoal não serve para ele, m
 
 1. Instale e autentique: `brew install glab`, depois `glab auth login --hostname gitlab.com` com um token pessoal de
    escopos `api` e `write_repository`. O `glab auth setup-git` configura o `git` para fazer push com o mesmo token.
+   O `glab` vem com `git_protocol` em `ssh`. Sem chave SSH, rode `glab config set git_protocol https --host gitlab.com`
+   antes do `glab auth setup-git`, senão o push falha.
 2. Confira com `glab auth status` e `glab repo view <grupo/projeto>`.
 3. Operações equivalentes:
 
@@ -51,3 +53,11 @@ Ler projetos, arquivos, MRs, issues, pipelines e jobs; criar branch; abrir MR em
 ## O que exige gate ou confirmação
 
 Merge, aprovação de MR, disparo de job de deploy, criação de tag e qualquer mudança de configuração do projeto.
+
+## Se o OAuth do MCP for recusado
+
+Mensagem típica: "Got new credentials, but plugin:altis:gitlab rejected them on reconnect". Causa provável: cadastros
+duplicados do cliente no GitLab. Em Preferências, Aplicativos, revogue todas as entradas
+"[Unverified Dynamic Application] Claude Code (plugin:altis:gitlab)". Depois rode `claude mcp remove gitlab` se
+existir uma entrada local com o mesmo nome, reinicie o Claude Code e reautentique em `/mcp`. O GitLab limita o cadastro
+a 10 por hora por IP, então evite repetir a tentativa em sequência. Se continuar recusando, use o `glab`.
