@@ -14,12 +14,18 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
 ## O que fazer
 
 1. Leia `specs/indice.md` e liste os RFs por status: rascunho, em revisão, aprovada, implementada.
-2. Verifique no GitLab (MCP `gitlab`) os MRs abertos do projeto e o estado do último pipeline de cada ambiente.
-3. Responda em até 12 linhas:
-   - a fase atual (Início e preparação, Ciclo da sprint ou Versão);
-   - os itens parados num gate e quem precisa decidir (ver `gates.md`);
-   - a próxima ação recomendada, com a skill que a executa.
-4. Use as transições de `fluxo.md`: diga o que pode rodar agora, lembrando que cada requisito segue a sua linha e que um gate pendente bloqueia só o item dele.
+2. Verifique no GitLab (MCP `gitlab`) os MRs abertos, o estado do último pipeline de cada ambiente e as issues do
+   projeto (rótulos de status, sprint, milestone e pontos; ver `gestao.md`). Se o MCP não responder, use só o
+   repositório e diga que o andamento das issues ficou de fora.
+3. Para cada item, use as transições de `fluxo.md` e descubra **o que pode rodar agora**. Cada requisito segue a sua
+   linha, e um gate pendente bloqueia só o item dele.
+4. Responda em até 15 linhas:
+   - a fase atual (Início e preparação, Sprint ou Entrega) e, na sprint, a sprint e a release em andamento;
+   - os itens parados num gate, quem precisa decidir (ver `gates.md`) e o que está bloqueado por mudança de escopo
+     ou por pendência do cliente;
+   - o que pode rodar agora, por item, com a skill que executa;
+   - o que está em paralelo: refinamento de um lado e execução do outro.
+5. Se `fluxo.md` não cobrir a situação, diga isso e pergunte, sem inventar a próxima etapa.
 
 ## Mapa das skills
 
@@ -38,10 +44,12 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
 | Publicar na homologação do cliente | `altis-homologar` |
 | Classificar o retorno do cliente | `altis-retorno` |
 | Planejar a sprint, status e review (issues do GitLab) | `altis-status` |
-| Documentos do cliente (TAP, PE, EA, PR, UX, ARQ, MAN, DEP, TAG) | `altis-documento` |
+| Preparação técnica: arquitetura, repositório | `altis-arquitetura` |
+| Pipeline e runners do GitLab CI/CD | `altis-ci` |
+| Documentos do cliente (TAP, PE, EA, PR, UX, MAN, DEP, TAG) | `altis-documento` |
 | Compilar o documento de requisitos | `altis-requisitos` |
 | Caderno de testes | `altis-qa-caderno` |
 | Formalizar uma mudança de escopo | `altis-mudanca` |
-| Fechar o pacote da versão | `altis-pacote` |
+| Fechar a release (versão testável) | `altis-pacote` |
 
 O site do processo, com o fluxo completo, está em https://caio-crd.github.io/altis-sdd/.

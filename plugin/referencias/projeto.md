@@ -13,6 +13,7 @@ Criado por `altis-iniciar`. As skills leem este arquivo antes de qualquer coisa.
   "contratacao": { "tipo": "PTEC | PECOM | plano de trabalho", "arquivo": "docs/origem/<arquivo>" },
   "gitlab": { "projeto": "altis/tutube", "branchBase": "main" },
   "gestao": { "ferramenta": "gitlab-issues", "quadro": "<url do quadro de issues>" },
+  "ci": { "runners": { "build": [], "dev": [], "homologacaoInterna": [], "homologacaoCliente": [] } },
   "ambientes": {
     "dev": { "branch": "develop" },
     "homologacaoInterna": { "branch": "homolog" },
@@ -30,6 +31,8 @@ Criado por `altis-iniciar`. As skills leem este arquivo antes de qualquer coisa.
 ```
 
 O arquiteto acumula o que antes era do tech lead. `po` é o PO ou Scrum Master que conduz o refinamento.
+
+`ci.runners` guarda as tags dos GitLab Runners por ambiente; `altis-ci` pergunta quando estiverem vazias.
 
 Campos vazios são permitidos. Uma skill que precisa de um campo vazio pergunta à pessoa e grava a resposta.
 
