@@ -5,35 +5,38 @@ declarada (o MCP está configurado, mas as skills ainda não dependem dele) ou p
 
 | Ferramenta | Situação | MCP | Uso |
 | --- | --- | --- | --- |
-| GitLab.com | Ativo | `gitlabpr` (`mcp-gitlabpr`, stdio via `uvx`) para MRs; `git` e `glab` para o resto | Repositório, MRs |
-| GitLab CI/CD | Ativo | `glab ci` | Pipelines, jobs, deploy com gate |
-| GitLab Issues | Ativo, em teste | `glab issue`, `glab label`, `glab api` | Backlog, sprint, releases (milestones) e pontos de complexidade |
+| GitLab.com | Ativo | `gitlab` — https://gitlab.com/api/v4/mcp (oficial, GA, todos os planos) | Repositório, MRs, issues |
+| GitLab CI/CD | Ativo | o mesmo `gitlab` (toolset `ci`) | Pipelines, jobs, deploy com gate |
+| GitLab Issues | Ativo, em teste | o mesmo `gitlab` | Backlog, sprint, releases (milestones) e pontos de complexidade |
 | Ferramenta de design | Pendente | — | Protótipos |
 | Transcrição de reuniões | Pendente | — | Atas |
 
-O `mcp-gitlabpr` cobre só merge requests (listar, obter, criar e mesclar) e usa um token pessoal com o escopo `api`.
-Issues, rótulos, milestones e pipelines passam pelo `glab`. A configuração está em
-[gitlab.md](referencias/gitlab.md#configuração).
+O servidor usa OAuth no navegador na primeira conexão. Tokens de acesso pessoal do GitLab não funcionam com o
+MCP oficial: a autorização precisa do escopo `mcp`, concedido pelo próprio fluxo OAuth.
 
 ## Claude Code
 
-O plugin traz `.mcp.json` com o servidor `gitlabpr`. Defina `GITLAB_API_TOKEN` (e `GITLAB_API_URL`, se não for o
-gitlab.com) no ambiente do terminal de onde abre o `claude`. Nunca grave o token no repositório.
+O plugin já traz `.mcp.json` com o servidor do GitLab. Depois de instalar o plugin, rode `/mcp`, escolha `gitlab` e
+autorize no navegador.
 
 ## Codex
 
-O manifesto do plugin para o Codex registra só as skills. Configure o MCP em `~/.codex/config.toml`:
+O manifesto do plugin para o Codex registra só as skills. Configure os MCPs em `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.gitlabpr]
-command = "uvx"
-args = ["mcp-gitlabpr@latest"]
-env_vars = ["GITLAB_API_URL", "GITLAB_API_TOKEN", "UV_SYSTEM_CERTS"]
+[features]
+"rmcp_client" = true
+
+[mcp_servers.gitlab]
+url = "https://gitlab.com/api/v4/mcp"
 ```
+
+Depois rode `codex mcp login gitlab`.
 
 ## Limites a considerar
 
-O `mcp-gitlabpr` só trabalha no projeto do remote `origin` da pasta informada. O `glab` usa os limites normais da API
-do GitLab.com.
+O GitLab.com limita o MCP a 60 chamadas por minuto por usuário e 3.600 por hora no plano Free (5.000 no Premium e
+Ultimate). Skills que varrem muitos MRs, issues ou pipelines devem preferir uma consulta por lista a várias por item.
 
-Fontes: [mcp-gitlabpr](https://github.com/dxaraujo/mcp-gitlabpr)
+Fontes: [MCP do GitLab](https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/)
+

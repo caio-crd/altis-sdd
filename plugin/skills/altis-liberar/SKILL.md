@@ -16,7 +16,7 @@ description: Promove uma versão para a homologação interna quando o pipeline 
 Hoje a decisão é do gerente e do QA; este gate é candidato a agente na fábrica semiautônoma. A skill recomenda a
 promoção só se **todas** as condições forem verdadeiras; se alguma falhar, ela para e chama o gerente e o QA:
 
-- [ ] último pipeline da branch base verde (`glab ci status`);
+- [ ] último pipeline da branch base verde (MCP `gitlab`);
 - [ ] todos os RFs incluídos estão `implementada` em `specs/indice.md`;
 - [ ] o caderno de testes desses RFs foi aprovado pelo cliente (registro em `docs/historico.md` ou no documento CT);
 - [ ] nenhum MR dos RFs incluídos está aberto.

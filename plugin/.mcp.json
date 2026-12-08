@@ -1,16 +1,8 @@
 {
   "mcpServers": {
-    "gitlabpr": {
-      "type": "stdio",
-      "command": "uvx",
-      "args": [
-        "mcp-gitlabpr@latest"
-      ],
-      "env": {
-        "UV_SYSTEM_CERTS": "true",
-        "GITLAB_API_URL": "${GITLAB_API_URL:-https://gitlab.com}",
-        "GITLAB_API_TOKEN": "${GITLAB_API_TOKEN}"
-      }
+    "gitlab": {
+      "type": "http",
+      "url": "https://gitlab.com/api/v4/mcp"
     }
   }
 }

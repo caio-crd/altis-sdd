@@ -14,8 +14,8 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
 ## O que fazer
 
 1. Leia `specs/indice.md` e liste os RFs por status: rascunho, em revisão, aprovada, implementada.
-2. Verifique no GitLab (MCP `gitlabpr` para MRs, `glab` para pipelines e issues) os MRs abertos, o estado do último pipeline de cada ambiente e as issues do
-   projeto (rótulos de status, sprint, milestone e pontos; ver `gestao.md`). Se o GitLab não responder, use só o
+2. Verifique no GitLab (MCP `gitlab`) os MRs abertos, o estado do último pipeline de cada ambiente e as issues do
+   projeto (rótulos de status, sprint, milestone e pontos; ver `gestao.md`). Se o MCP não responder, use só o
    repositório e diga que o andamento das issues ficou de fora.
 3. Para cada item, use as transições de `fluxo.md` e descubra **o que pode rodar agora**. Cada requisito segue a sua
    linha, e um gate pendente bloqueia só o item dele.

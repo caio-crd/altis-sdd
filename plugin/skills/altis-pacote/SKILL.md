@@ -16,7 +16,7 @@ description: Monta a release (versão testável)  para o cliente, com o document
 0. A entrega ao cliente é por **release**, não por tarefa nem por sprint: um item isolado pode não ser testável sozinho. Agrupe itens que formem algo que o cliente consiga testar.
 1. Pergunte a versão (ex.: `1.2.0`) se não foi dita. Confira que `altis-qa-executar` já rodou para ela e que o
    caderno de testes cobrindo a versão foi aprovado pelo cliente. Se faltar algo, pare e diga o quê.
-2. Liste o que entra: MRs integrados desde a última tag (`gitlab_listar_mrs` com `estado=merged` ou `git log <tag-anterior>..HEAD`), RFs e
+2. Liste o que entra: MRs integrados desde a última tag (MCP do GitLab ou `git log <tag-anterior>..HEAD`), RFs e
    correções ligados a cada MR, MUDs aprovadas incluídas.
 3. Crie `docs/projeto/13-entregas/<versao>.md` a partir do template, com `identificador: ENT-<PROJETO>-nnn`
    (sequencial por release) e preencha:

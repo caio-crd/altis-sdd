@@ -22,17 +22,7 @@ claude plugin marketplace add caio-crd/altis-sdd
 claude plugin install altis@altis
 ```
 
-Antes de abrir a sessão, instale `uv` e `glab` (`brew install uv glab`), crie um token pessoal do GitLab com o escopo `api` e
-defina as variáveis no terminal de onde abrir o `claude`:
-
-```sh
-export GITLAB_API_URL=https://gitlab.com
-export GITLAB_API_TOKEN=<seu token>
-glab auth login --hostname gitlab.com
-```
-
-O plugin sobe o MCP `gitlabpr` com essas variáveis, e o `glab` cuida de issues e pipelines. Detalhes e escopos em
-[gitlab.md](referencias/gitlab.md#configuração).
+Abra uma sessão nova e rode `/mcp` para autorizar o GitLab no navegador. Se o OAuth recusar a credencial, use o `glab` com token pessoal, como em [gitlab.md](referencias/gitlab.md#acesso-sem-o-mcp-glab).
 
 ### Codex
 
@@ -43,7 +33,7 @@ codex plugin marketplace add caio-crd/altis-sdd
 codex plugin add altis@altis
 ```
 
-Configure o MCP conforme [mcp-ferramentas.md](mcp-ferramentas.md#codex).
+Configure os MCPs conforme [mcp-ferramentas.md](mcp-ferramentas.md#codex).
 
 ## Começando
 

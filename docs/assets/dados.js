@@ -432,9 +432,9 @@ window.ALTIS = {
   ],
 
   ferramentas: [
-    { nome: "GitLab.com", uso: "Repositório, specs, documentos, MRs, issues de defeito", mcp: "MCP gitlabpr (MRs), git e glab", situacao: "ativo", link: "https://github.com/dxaraujo/mcp-gitlabpr" },
-    { nome: "GitLab CI/CD", uso: "Pipeline, deploy em DEV, homologação interna e homologação do cliente, geração dos documentos em PDF/DOCX", mcp: "glab ci (pipelines e jobs)", situacao: "ativo", nota: "Leitura livre; disparo de deploy só com gate.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
-    { nome: "GitLab Issues", uso: "Backlog, sprint (rótulos e quadro), releases (milestones) e pontos de complexidade (peso no Premium, rótulo pontos::N no Free)", mcp: "glab issue, label e api (issues)", situacao: "ativo", nota: "Em teste. A equipe decidiu tirar a gestão do Notion; se outra ferramenta de código aberto for escolhida, só esta linha e a skill altis-status mudam.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
+    { nome: "GitLab.com", uso: "Repositório, specs, documentos, MRs, issues de defeito", mcp: "MCP oficial do GitLab", situacao: "ativo", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
+    { nome: "GitLab CI/CD", uso: "Pipeline, deploy em DEV, homologação interna e homologação do cliente, geração dos documentos em PDF/DOCX", mcp: "MCP do GitLab (pipelines e jobs)", situacao: "ativo", nota: "Leitura livre; disparo de deploy só com gate.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
+    { nome: "GitLab Issues", uso: "Backlog, sprint (rótulos e quadro), releases (milestones) e pontos de complexidade (peso no Premium, rótulo pontos::N no Free)", mcp: "MCP do GitLab (issues)", situacao: "ativo", nota: "Em teste. A equipe decidiu tirar a gestão do Notion; se outra ferramenta de código aberto for escolhida, só esta linha e a skill altis-status mudam.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
     { nome: "Ferramenta de design", uso: "Protótipos", mcp: "A definir", situacao: "pendente" },
     { nome: "Transcrição de reuniões", uso: "Atas com o cliente", mcp: "A definir", situacao: "pendente" }
   ],
@@ -456,7 +456,7 @@ window.ALTIS = {
     ["Plugin e ferramentas", "Plugin", "", "Pacote instalado no Claude Code ou no Codex com as skills altis-*, os agentes, os templates dos documentos e a ligação com o GitLab."],
     ["Plugin e ferramentas", "Skill", "", "Instrução que o agente segue numa etapa. Por exemplo, altis-especificar escreve a spec de um requisito."],
     ["Plugin e ferramentas", "Agente e subagente", "", "Agente é a sessão de IA que executa uma skill. Subagente é um agente aberto por outro, sem a conversa anterior."],
-    ["Plugin e ferramentas", "MCP", "Model Context Protocol", "Conexão padrão entre o agente e uma ferramenta. O plugin declara o MCP gitlabpr, para merge requests."],
+    ["Plugin e ferramentas", "MCP", "Model Context Protocol", "Conexão padrão entre o agente e uma ferramenta. O plugin declara o MCP do GitLab."],
     ["Plugin e ferramentas", "CI/CD", "Integração e entrega contínuas", "Pipeline automático do GitLab que roda testes, gera os documentos e atualiza os ambientes a cada alteração."],
     ["Plugin e ferramentas", "Pipeline", "", "Sequência de jobs do GitLab CI/CD que roda a cada push ou MR."],
     ["Plugin e ferramentas", "MR", "Merge request", "Pedido de integração de uma branch no GitLab. É onde acontecem a revisão e a aprovação do código e da spec."],
