@@ -22,7 +22,7 @@ plugin. O PDF e o DOCX no layout da Altis são gerados por `scripts/gerar_docume
 | 12 | `12-formalizacao-de-mudancas/MUD-nnn.md` | Formalização de mudanças (MUD) | `altis-mudanca` | Pedido do cliente + análise de impacto |
 | 13 | `13-entregas/<versao>.md` | Entregas, versões e testes (ENT) | `altis-pacote` | Tag, changelog, CT, registro de execução |
 
-MUD e ENT têm um arquivo por mudança e por pacote.
+MUD e ENT têm um arquivo por mudança e por release.
 
 ## Regras comuns
 

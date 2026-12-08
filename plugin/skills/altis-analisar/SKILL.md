@@ -27,7 +27,7 @@ description: Conduz a análise inicial do projeto com o elefante (egm-brainstorm
    - hipóteses técnicas que pedem POC.
 4. **Decisões.** Cada decisão técnica tomada vira um arquivo em `docs/decisoes/AAAA-MM-DD-titulo.md` com contexto,
    decisão, alternativas e consequências.
-5. **Notion.** Mostre o texto do backlog para a pessoa levar ao Notion (ver `notion.md`; não escreva lá sem pedido).
+5. **Issues do GitLab.** Proponha uma issue por RF conhecido, conforme `gestao.md`. Crie as issues só depois da confirmação da pessoa, uma vez para o lote.
 6. **Próximo passo.** Se houver hipótese técnica, sugira a POC. Senão, `altis-prontidao` no modo `base-inicial`.
 
 ## Não fazer

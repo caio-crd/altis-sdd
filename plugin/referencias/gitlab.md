@@ -10,7 +10,8 @@ não estiver disponível, pelo `glab` na linha de comando, se instalado.
 - MR do código: título `feat: M02-RF-005 — Compartilhar vídeos`; descrição com link da spec, caminho de leitura,
   evidências (testes, pipeline) e critérios de aceite marcados.
 - Defeitos do QA e do cliente: issues com rótulo `bug` e o RF afetado no título.
-- Pacotes: tag `vX.Y.Z` na branch da homologação do cliente.
+- Releases: milestone `vX.Y.Z` no GitLab e tag `vX.Y.Z` na branch da homologação do cliente.
+- Backlog, sprint e pontos: issues, rótulos e peso, conforme `gestao.md`.
 
 ## O que as skills podem fazer sem gate
 

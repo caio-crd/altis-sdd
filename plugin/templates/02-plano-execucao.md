@@ -108,7 +108,7 @@ Os acordos de comunicação definem o que será comunicado, por quais canais, po
 | Andamento e impedimentos | | | |
 | Decisões e solicitações de mudança | | | |
 | Disponibilização e retorno | | | |
-| Acervo e evidências | Pasta documental e espaço do projeto no Notion | | |
+| Acervo e evidências | Repositório Git do projeto e issues do GitLab | | |
 
 ## 09. Definição de pronto e limites de conclusão
 

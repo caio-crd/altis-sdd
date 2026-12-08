@@ -25,7 +25,7 @@ Apresentar o que pode ajudar ou prejudicar o projeto, como essas situações ser
 
 Esta metodologia descreve o tratamento de situações que podem afetar o projeto positiva ou negativamente. A Altis Lab+ reúne os riscos conhecidos no planejamento e revisa a lista com os envolvidos durante a execução, incluindo novos riscos quando necessário.
 
-A Altis Lab+ identifica as áreas afetadas e registra, com os envolvidos, o responsável e as ações previstas para cada risco. O responsável acompanha a situação, aciona os envolvidos para realizar a resposta e verifica o resultado. O histórico detalhado fica no Notion ou no registro do projeto.
+A Altis Lab+ identifica as áreas afetadas e registra, com os envolvidos, o responsável e as ações previstas para cada risco. O responsável acompanha a situação, aciona os envolvidos para realizar a resposta e verifica o resultado. O histórico detalhado fica nas issues do GitLab ou no registro do projeto.
 
 | Termo | O que significa na prática |
 | --- | --- |

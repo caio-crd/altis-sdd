@@ -28,6 +28,19 @@
     <li>Aprovação documental não autoriza mudança de escopo, custo ou prazo, nem substitui o aceite da solução.</li>
   </ul>
 
+  <h2>Entradas e saídas: exemplo da abertura de um projeto</h2>
+  <p>Cada documento nasce de arquivos de entrada e deixa arquivos de saída no repositório. O exemplo segue o piloto do NSALES, em que a PTEC deu origem aos três documentos de abertura.</p>
+  <div class="tabela"><table>
+    <thead><tr><th>Passo</th><th>Entrada</th><th>Saída</th></tr></thead>
+    <tbody>
+      <tr><td>Abrir o projeto (<code>altis-iniciar</code>)</td><td><code>docs/origem/PTec_….pdf</code></td><td><code>altis.json</code>, <code>specs/indice.md</code>, <code>docs/historico.md</code></td></tr>
+      <tr><td>TAP, plano de execução e plano de risco (<code>altis-documento</code>)</td><td>A PTEC e os modelos em <code>plugin/templates/</code></td><td><code>docs/projeto/01-tap.md</code>, <code>02-plano-execucao.md</code>, <code>04-plano-de-risco.md</code>, e <code>dist/TAP-&lt;SIGLA&gt;-001_v0.1.pdf</code> e <code>.docx</code></td></tr>
+      <tr><td>Spec de um requisito (<code>altis-especificar</code>)</td><td>Backlog, atas, decisões e, em reconstrução, o código legado</td><td><code>specs/M07-RF-001/spec.md</code></td></tr>
+      <tr><td>Revisão (<code>altis-revisar-spec</code>)</td><td>A spec e o material de base</td><td>Relatórios dos peixinhos em <code>specs/M07-RF-001/revisao/</code></td></tr>
+      <tr><td>Documento de requisitos (<code>altis-requisitos</code>)</td><td>Specs aprovadas</td><td><code>docs/projeto/05-requisitos.md</code>, gerado entre marcadores</td></tr>
+    </tbody>
+  </table></div>
+
   <h2>Rastreabilidade</h2>
   <p>Os IDs dos modelos da Altis ligam o que o cliente aprovou ao que foi testado. A spec de cada requisito usa os mesmos IDs, então os documentos podem ser gerados sem redigitação.</p>
   <div class="tabela"><table>

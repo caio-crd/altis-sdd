@@ -12,7 +12,7 @@
   <section class="capa">
     <span class="selo">Processo em piloto</span>
     <h1>Do projeto aprovado à homologação do cliente, com a spec antes do código.</h1>
-    <p class="lead">O processo SDD da Altis mantém as três fases do fluxo de projetos e coloca o Elephant-Goldfish Model dentro delas: cada requisito é especificado por um agente com contexto, revisado por agentes sem contexto e aprovado por uma pessoa antes de virar código.</p>
+    <p class="lead">O processo SDD da Altis mantém as fases do fluxo de projetos (início, sprint e entrega, mais uma quarta, futura, para projetos existentes) e coloca o Elephant-Goldfish Model dentro delas: cada requisito é especificado por um agente com contexto, revisado por agentes sem contexto e aprovado por uma pessoa antes de virar código.</p>
   </section>
 
   <section class="grade trio">
@@ -33,7 +33,7 @@
     </div>
   </section>
 
-  <h2>As três fases</h2>
+  <h2>As fases</h2>
   <div class="grade" id="fases"></div>
 
   <h2>Princípios</h2>
@@ -44,7 +44,8 @@
     <li><b>Mudança de escopo só formalizada.</b> Esclarecimento segue o fluxo; mudança espera o documento MUD aprovado.</li>
     <li><b>Cerimônia do tamanho do trabalho.</b> Requisito novo usa o EGM completo; bug e ajuste pequeno usam o <code>egm-lite</code>.</li>
     <li><b>Evidência em vez de afirmação.</b> Testes, pipeline do GitLab CI/CD e caderno de testes provam que o item está pronto.</li>
-    <li><b>Spec no repositório, gestão no Notion.</b> O que o agente lê para implementar vive no GitLab; o que a gestão acompanha vive no Notion.</li>
+    <li><b>Tudo no repositório, andamento nas issues.</b> Spec, documentos e atas vivem no Git, que dá ao agente o contexto completo. Backlog, sprint e release vivem nas issues do GitLab.</li>
+    <li><b>Estimar em pontos de complexidade.</b> A IA propõe os pontos, o time ajusta, e a sprint puxa itens refinados e pontuados. Entrega ao cliente é por release testável.</li>
     <li><b>Documentos gerados, não redigitados.</b> Os 13 documentos da Altis são markdown no repositório, gerados a partir das specs e do código.</li>
   </ol>
 
@@ -61,7 +62,7 @@
     <a class="cartao" href="fluxo.html"><h3>Fluxo</h3><p>Cada etapa, com skill, agente, artefato e gate.</p></a>
     <a class="cartao" href="gates.html"><h3>Gates</h3><p>Onde uma pessoa decide hoje e onde um agente decide amanhã.</p></a>
     <a class="cartao" href="documentos.html"><h3>Documentos</h3><p>Os 13 documentos da Altis e a rastreabilidade RF → RN → CT.</p></a>
-    <a class="cartao" href="ferramentas.html"><h3>Ferramentas e MCPs</h3><p>GitLab.com, GitLab CI/CD e Notion.</p></a>
+    <a class="cartao" href="ferramentas.html"><h3>Ferramentas e MCPs</h3><p>GitLab.com, GitLab Issues e GitLab CI/CD.</p></a>
     <a class="cartao" href="evolucao.html"><h3>Fábrica semiautônoma</h3><p>Agentes na nuvem e pessoas só nos gates.</p></a>
   </div>
 </main>

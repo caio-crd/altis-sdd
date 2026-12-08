@@ -22,7 +22,7 @@ claude plugin marketplace add caio-crd/altis-sdd
 claude plugin install altis@altis
 ```
 
-Abra uma sessão nova e rode `/mcp` para autorizar o GitLab e o Notion no navegador.
+Abra uma sessão nova e rode `/mcp` para autorizar o GitLab no navegador.
 
 ### Codex
 
@@ -52,11 +52,11 @@ Num projeto novo, peça "iniciar projeto" (`altis-iniciar`). Num projeto em anda
 | `altis-revisar-spec` | Item suficientemente claro?, com `egm-review` e `egm-resolve` | Aprovar a spec (tech lead) |
 | `altis-desenvolver` | Desenvolvimento | — |
 | `altis-mr` | Integrar em desenvolvimento | Aprovar o MR (segundo desenvolvedor) |
-| `altis-liberar` | Liberar para homologação interna | Agente com evidência |
-| `altis-qa-executar` | Validação interna / QA | Agente para o automatizado; QA para o exploratório |
+| `altis-liberar` | Liberar para homologação interna | Gerente e QA; a skill confere a evidência |
+| `altis-qa-executar` | Validação interna / QA | QA aprova; o agente roda o automatizado |
 | `altis-homologar` | Disponibilizar ao cliente | Autorizar deploy (gerente) |
 | `altis-retorno` | Cliente testa a versão | — |
-| `altis-status` | Status no Notion (provisória), planejar e review | — |
+| `altis-status` | Planejar a sprint, status e review, nas issues do GitLab | Fechar a sprint (gerente e time) |
 | `altis-documento` | Abertura, preparação técnica, repasse | Revisão documental (cliente) |
 | `altis-requisitos` | Requisitos vivos | Revisão documental (cliente) |
 | `altis-qa-caderno` | Preparação do QA | Cliente aprova os casos de teste |
@@ -93,4 +93,4 @@ Os peixinhos que revisam specs (compreensão, crítico, prontidão para implemen
 ## Referências
 
 Regras que todas as skills seguem, em [`referencias/`](referencias): princípios, gates, IDs, modelo de spec,
-estrutura do projeto (`altis.json`), documentos, GitLab e Notion. Ferramentas e MCPs em [mcp-ferramentas.md](mcp-ferramentas.md).
+estrutura do projeto (`altis.json`), documentos e GitLab (código, issues e pipelines). Ferramentas e MCPs em [mcp-ferramentas.md](mcp-ferramentas.md).

@@ -21,4 +21,4 @@ description: Executa o caderno de testes na homologação interna com o agente d
 5. **Gate: QA aprovou** (decisão do QA; candidato a agente para o automatizado). Registre o resultado do automatizado como evidência.
    Peça a aprovação do QA, que também cobre os casos manuais e o exploratório.
 6. **Próximo passo.** Reprovado: `altis-desenvolver` com a issue. Aprovado: o item está concluído internamente e pode
-   entrar num pacote.
+   entrar numa release.
