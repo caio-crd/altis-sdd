@@ -33,3 +33,7 @@ Pergunte o modo se a pessoa não disser.
 4. **review.** Monte a pauta com as entregas da release em andamento, as pendências e as decisões a tomar. O resultado da
    conversa vira ata com `altis-ata`.
 5. Mostre o resultado. Escrita nas issues só com a confirmação da pessoa.
+
+## Próximo passo
+
+Consulte `fluxo.md` em `referencias/`. Modo `planejar` com a sprint fechada: `altis-desenvolver`. Modo `review`: o resultado da conversa com o cliente vai para `altis-ata`, e o feedback volta ao refinamento.

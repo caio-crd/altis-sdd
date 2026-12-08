@@ -29,3 +29,7 @@ description: Organiza o retorno do cliente sobre uma versão e classifica cada o
    - DÚVIDA → resposta proposta para o gerente enviar.
 4. Classificações discutíveis ficam marcadas "a confirmar com o gerente".
 5. Respeite os prazos acordados: o envio de nova versão não reinicia o prazo de avaliação já iniciado.
+
+## Próximo passo
+
+Consulte `fluxo.md` em `referencias/`. BUG: `altis-desenvolver` na trilha leve, depois `altis-mr` e nova release em `altis-pacote`. MUDANÇA: `altis-mudanca`. DÚVIDA: `altis-ata`. Cliente aprovou: registre o aceite da versão.

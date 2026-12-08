@@ -7,7 +7,7 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
 
 ## Antes de começar
 
-1. Leia `principios.md`, `gates.md` e `projeto.md` em `referencias/` na raiz do plugin
+1. Leia `principios.md`, `gates.md`, `projeto.md` e `fluxo.md` em `referencias/` na raiz do plugin
    (Claude Code: `${CLAUDE_PLUGIN_ROOT}/referencias/`; Codex: `../../referencias/` a partir desta skill).
 2. Leia `altis.json` na raiz do projeto. Se não existir, pare e sugira `altis-iniciar`.
 
@@ -19,6 +19,7 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
    - a fase atual (Início e preparação, Ciclo da sprint ou Versão);
    - os itens parados num gate e quem precisa decidir (ver `gates.md`);
    - a próxima ação recomendada, com a skill que a executa.
+4. Use as transições de `fluxo.md`: diga o que pode rodar agora, lembrando que cada requisito segue a sua linha e que um gate pendente bloqueia só o item dele.
 
 ## Mapa das skills
 

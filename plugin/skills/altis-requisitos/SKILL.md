@@ -47,3 +47,7 @@ não instale nada: diga que o job `altis-documentos` do GitLab CI gera os arquiv
 
 Mesmo envio e gate de `altis-documento`: o gerente confirma, e a **Revisão documental** do cliente tem 5 dias úteis, registrados em `docs/historico.md`.
 Pedido de mudança que chegar na revisão vai para `altis-mudanca`; esclarecimento volta para `altis-especificar`.
+
+## Próximo passo
+
+Consulte `fluxo.md` em `referencias/`. Se o cliente comentar o documento, trate o comentário em `altis-ata` e depois em `altis-especificar`. Sem comentário, o documento segue a revisão documental de 5 dias úteis.

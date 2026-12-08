@@ -40,3 +40,7 @@ não instale nada: diga que o job `altis-documentos` do GitLab CI gera os arquiv
 
 **Gate: Cliente aprova os casos de teste** (QA e cliente) antes do envio da versão que ele cobre. Registre o envio e o prazo em
 `docs/historico.md` como em `altis-documento`. A execução dos casos fica com `altis-qa-executar`.
+
+## Próximo passo
+
+Consulte `fluxo.md` em `referencias/`. Caderno aprovado pelo cliente: está pronto para `altis-qa-executar` quando a versão chegar à homologação interna. Se o cliente pedir ajuste nos casos, volte a esta skill.

@@ -33,3 +33,7 @@ Pergunte o modo se a pessoa não disser.
    - `primeira-sprint`: se todos os itens passaram, registre "primeira sprint liberada por checagem" em
      `docs/historico.md` com o link do parecer. Se algum falhou, liste o que falta e peça a decisão do gerente.
 5. Grave o parecer em `docs/projeto/` (ou `docs/historico.md`) e mostre o texto para a pessoa.
+
+## Próximo passo
+
+Consulte `fluxo.md` em `referencias/`. Modo `base-inicial` aceito: as três frentes em paralelo (specs, protótipos, arquitetura e pipeline). Não aceito: volte a `altis-analisar`. Modo `primeira-sprint` liberado: `altis-status` modo `planejar`. Se faltar algo, indique a frente que falta.

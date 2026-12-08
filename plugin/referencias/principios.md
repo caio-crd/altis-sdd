@@ -22,3 +22,4 @@ Toda skill `altis-*` segue estas regras. Em caso de conflito, a regra do process
 9. **Ações que mudam ambiente pedem confirmação.** Merge, deploy e qualquer escrita fora do repositório local exigem o
    gate da etapa ou a confirmação explícita da pessoa.
 10. **Português do Brasil** em specs, documentos, MRs e mensagens ao cliente, com frases curtas e sem adjetivos vazios.
+11. **O próximo passo vem de `fluxo.md`.** A ordem entre as skills e os laços possíveis estão em `fluxo.md`. Se nenhuma linha cobrir a situação, pare e pergunte.

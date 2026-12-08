@@ -214,7 +214,7 @@ window.ALTIS = {
       saidas: "Spec aprovada, ou pendências devolvidas ao refinamento.",
       artefatos: ["Parecer de revisão", "Spec aprovada"],
       onde: "MR da spec no GitLab",
-      gate: { nome: "Aprovar a spec do item", hoje: "Tech lead", alvo: "pessoa" }
+      gate: { nome: "Aprovar a spec do item", hoje: "Arquiteto", alvo: "pessoa" }
     },
     "planejar": {
       titulo: "Planejar a sprint", tipo: "etapa",
@@ -396,9 +396,8 @@ window.ALTIS = {
 
   papeis: [
     { nome: "Gerente", faz: "Planeja, acompanha dependências, comunica o andamento e encaminha decisões. Oficializa o TAP, fecha releases e autoriza o deploy na homologação do cliente." },
-    { nome: "Arquiteto", faz: "Define e aprova a arquitetura, aceita conclusões de POC e decide, com o gerente, se a base inicial é suficiente." },
+    { nome: "Arquiteto", faz: "Papel único que reúne o antigo tech lead. Define e aprova a arquitetura, aceita conclusões de POC, decide com o gerente se a base inicial é suficiente e aprova a spec de cada requisito antes do desenvolvimento." },
     { nome: "PO / Scrum Master", faz: "Conduz o refinamento contínuo do backlog, em paralelo à execução: prioriza, esclarece com o cliente e leva à sprint só itens refinados e pontuados." },
-    { nome: "Tech lead", faz: "Aprova a spec de cada requisito antes de ela ir para o desenvolvimento. Como a IA assume parte da gestão técnica da equipe, o papel pode ser acumulado pelo arquiteto." },
     { nome: "Desenvolvedor", faz: "Puxa o item, conduz o agente desenvolvedor e responde pelo MR. Um segundo desenvolvedor aprova o MR." },
     { nome: "QA", faz: "Revisa o caderno de testes, faz o teste exploratório e aprova a validação interna." },
     { nome: "Design", faz: "Valida protótipos e decisões de interface." },
@@ -497,6 +496,6 @@ window.ALTIS = {
     ["Etapas e ambientes", "Homologação interna", "", "Ambiente da Altis onde o QA roda o caderno de testes antes de enviar ao cliente."],
     ["Etapas e ambientes", "Homologação do cliente", "", "Ambiente onde o cliente avalia a versão. O deploy exige autorização do gerente."],
     ["Etapas e ambientes", "BUG, MUDANÇA e DÚVIDA", "", "Classificação do retorno do cliente: divergência do acordado, alteração do compromisso ou pedido de esclarecimento."],
-    ["Papéis", "Gerente, arquiteto, PO ou Scrum Master, tech lead, QA, design, cliente", "", "Os papéis que decidem nos gates. O PO ou Scrum Master conduz o refinamento contínuo; o tech lead pode ser acumulado pelo arquiteto. A página Papéis e agentes mostra o que cada um decide."]
+    ["Papéis", "Gerente, arquiteto, PO ou Scrum Master, QA, design, cliente", "", "Os papéis que decidem nos gates. O PO ou Scrum Master conduz o refinamento contínuo; o arquiteto também aprova as specs. A página Papéis e agentes mostra o que cada um decide."]
   ]
 };
