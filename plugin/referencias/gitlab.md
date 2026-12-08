@@ -1,7 +1,29 @@
 # GitLab.com no processo
 
 A Altis usa GitLab.com e GitLab CI/CD. As skills acessam o GitLab pelo MCP `gitlab` declarado no plugin e, quando ele
-não estiver disponível, pelo `glab` na linha de comando, se instalado.
+não estiver disponível ou a autenticação OAuth falhar, pelo `glab` na linha de comando. Onde uma skill diz "MCP `gitlab`",
+leia "MCP ou `glab`".
+
+## Acesso sem o MCP (`glab`)
+
+O MCP só aceita OAuth com escopo `mcp`. Um token pessoal não serve para ele, mas serve para o `glab` e para o `git`.
+
+1. Instale e autentique: `brew install glab`, depois `glab auth login --hostname gitlab.com` com um token pessoal de
+   escopos `api` e `write_repository`. O `glab auth setup-git` configura o `git` para fazer push com o mesmo token.
+2. Confira com `glab auth status` e `glab repo view <grupo/projeto>`.
+3. Operações equivalentes:
+
+| Operação | Comando |
+| --- | --- |
+| Criar issue | `glab issue create -t "<título>" -l "<rótulos>" -m "<milestone>"` |
+| Rótulo e milestone | `glab label create`, `glab api projects/:id/milestones -f title=vX.Y.Z` |
+| Branch e push | `git switch -c rf/<RF>` e `git push -u origin rf/<RF>` |
+| MR em rascunho | `glab mr create --draft -t "<título>" -d "<descrição>"` |
+| Pipeline e jobs | `glab ci status`, `glab ci view`, `glab ci run` |
+| Issues e MRs abertos | `glab issue list -l "status::*"`, `glab mr list` |
+
+4. Mesmas regras de gate: `glab mr merge`, `glab mr approve`, tags e jobs de deploy só com a decisão da pessoa.
+5. Peso de issue é recurso Premium. No plano Free, registre os pontos com o rótulo `pontos::N`.
 
 ## Convenções
 
