@@ -14,7 +14,7 @@ Um gate é um ponto em que o fluxo só avança com uma decisão. Hoje toda decis
 | Validar ata | Conversar com o cliente | Gerente | **Agente** | `altis-ata` recomenda; o gerente decide, com atenção a mudança de escopo |
 | Mudança de escopo | Refinamento | Cliente | Pessoa | Documento MUD; o item fica bloqueado até a autorização |
 | Revisão documental | Requisitos vivos | Cliente | Pessoa | 5 dias úteis; aprovação tácita só com acordo expresso |
-| Aprovar a spec do item | Item claro? | Tech lead | Pessoa | MR da spec; `altis-revisar-spec` nunca faz merge |
+| Aprovar a spec do item | Item claro? | Arquiteto | Pessoa | MR da spec; `altis-revisar-spec` nunca faz merge |
 | Fechar a sprint | Planejar | Gerente e time | Pessoa | — |
 | Cliente aprova os casos de teste | Preparação do QA | QA e cliente | Pessoa | Caderno enviado para revisão |
 | Aprovar o MR | Integrar | Segundo desenvolvedor | Pessoa | `altis-mr` abre o MR e pede revisor diferente do autor |

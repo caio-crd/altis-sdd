@@ -44,7 +44,7 @@
       <tr><td><b>1. Conversa com o cliente</b></td><td>A transcrição vira ata. Cada pedido é classificado em esclarecimento, mudança ou dúvida (<code>altis-ata</code>)</td><td>Agente, e gerente se houver mudança</td><td>Ata, pendências</td><td><span class="tag pendente">Sem reunião</span> A PTEC fez o papel da conversa</td></tr>
       <tr><td><b>2. Spec</b></td><td>O elefante escreve a spec lendo o código legado e cita arquivo e linha (<code>altis-especificar</code>)</td><td>Agente</td><td><code>specs/M07-RF-001/spec.md</code></td><td><span class="tag ativo">Feito</span> 6 regras e 8 critérios</td></tr>
       <tr><td><b>3. Revisão</b></td><td>Seis peixinhos revisam; o elefante trata cada achado (<code>altis-revisar-spec</code>)</td><td>Agentes</td><td>Relatórios e spec revisada</td><td><span class="tag ativo">Feito</span> 19 achados na 1ª rodada, 7 na 2ª</td></tr>
-      <tr><td><b>4. Aprovação da spec</b></td><td>A spec vai num MR e o tech lead aprova. Pendência bloqueante impede a aprovação</td><td>Tech lead</td><td>Spec aprovada</td><td><span class="tag pendente">Pendente</span> 2 respostas da NOVUS</td></tr>
+      <tr><td><b>4. Aprovação da spec</b></td><td>A spec vai num MR e o arquiteto aprova. Pendência bloqueante impede a aprovação</td><td>Tech lead</td><td>Spec aprovada</td><td><span class="tag pendente">Pendente</span> 2 respostas da NOVUS</td></tr>
       <tr><td><b>5. Documentos</b></td><td>O documento de requisitos é compilado das specs aprovadas. O caderno de testes sai dos critérios de aceite (<code>altis-requisitos</code>, <code>altis-qa-caderno</code>)</td><td>Agente; cliente revisa em 5 dias úteis</td><td>REQ e CT em PDF e DOCX</td><td><span class="tag ativo">Testado</span> compilação com a spec</td></tr>
       <tr><td><b>6. Desenvolvimento</b></td><td>O agente implementa o plano da spec com testes primeiro (<code>altis-desenvolver</code>)</td><td>Agente</td><td>Código e testes</td><td><span class="tag pendente">Próximo</span> exige o repositório CI4</td></tr>
       <tr><td><b>7. Revisão e integração</b></td><td>Um revisor sem contexto compara o código com a spec; outro desenvolvedor aprova o MR (<code>altis-mr</code>)</td><td>Agente e segundo desenvolvedor</td><td>MR aprovado, DEV atualizado</td><td><span class="tag pendente">Próximo</span></td></tr>
@@ -73,7 +73,7 @@ Módulo · Status · Origem · Tipo · Fonte no legado (só em reconstrução)
   <div class="tabela"><table>
     <thead><tr><th>Trilha</th><th>Quando usar</th><th>Caminho</th></tr></thead>
     <tbody>
-      <tr><td><b>Completa</b></td><td>Requisito novo, mudança aprovada, decisão de arquitetura</td><td><code>egm-brainstorm</code> (quando houver dúvida de abordagem) → <code>egm-draft</code> → <code>egm-review</code> → <code>egm-resolve</code> → aprovação do tech lead</td></tr>
+      <tr><td><b>Completa</b></td><td>Requisito novo, mudança aprovada, decisão de arquitetura</td><td><code>egm-brainstorm</code> (quando houver dúvida de abordagem) → <code>egm-draft</code> → <code>egm-review</code> → <code>egm-resolve</code> → aprovação do arquiteto</td></tr>
       <tr><td><b>Leve</b></td><td>Bug, ajuste pequeno, refactor</td><td><code>egm-lite</code>: checklist, execução, revisão por um peixinho. O MR segue com o mesmo gate.</td></tr>
     </tbody>
   </table></div>

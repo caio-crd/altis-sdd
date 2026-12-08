@@ -18,7 +18,7 @@ Criado por `altis-iniciar`. As skills leem este arquivo antes de qualquer coisa.
     "homologacaoInterna": { "branch": "homolog" },
     "homologacaoCliente": { "branch": "release", "responsavel": "cliente" }
   },
-  "papeis": { "gerente": "", "arquiteto": "", "po": "", "techLead": "", "qa": "", "design": "" }
+  "papeis": { "gerente": "", "arquiteto": "", "po": "", "qa": "", "design": "" }
 }
 ```
 
@@ -29,7 +29,7 @@ Criado por `altis-iniciar`. As skills leem este arquivo antes de qualquer coisa.
 "legado": { "repositorio": "<projeto no GitLab ou caminho>", "banco": "<cópia higienizada, só leitura>", "stack": "<tecnologias>" }
 ```
 
-`techLead` pode ficar vazio quando o arquiteto acumula o papel. `po` é o PO ou Scrum Master que conduz o refinamento.
+O arquiteto acumula o que antes era do tech lead. `po` é o PO ou Scrum Master que conduz o refinamento.
 
 Campos vazios são permitidos. Uma skill que precisa de um campo vazio pergunta à pessoa e grava a resposta.
 

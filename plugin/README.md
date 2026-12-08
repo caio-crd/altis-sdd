@@ -49,7 +49,7 @@ Num projeto novo, peça "iniciar projeto" (`altis-iniciar`). Num projeto em anda
 | `altis-prontidao` | Saídas iniciais suficientes · base para a primeira sprint | Gerente e arquiteto · agente com evidência |
 | `altis-ata` | Conversar com o cliente | Validar ata (agente; gerente se houver mudança) |
 | `altis-especificar` | Refinar requisitos, com `egm-draft` | Mudança de escopo (cliente) |
-| `altis-revisar-spec` | Item suficientemente claro?, com `egm-review` e `egm-resolve` | Aprovar a spec (tech lead) |
+| `altis-revisar-spec` | Item suficientemente claro?, com `egm-review` e `egm-resolve` | Aprovar a spec (arquiteto) |
 | `altis-desenvolver` | Desenvolvimento | — |
 | `altis-mr` | Integrar em desenvolvimento | Aprovar o MR (segundo desenvolvedor) |
 | `altis-liberar` | Liberar para homologação interna | Gerente e QA; a skill confere a evidência |

@@ -43,3 +43,7 @@ não instale nada: diga que o job `altis-documentos` do GitLab CI gera os arquiv
 2. **Gate: Mudança de escopo** (cliente): aprova ou recusa. Registre a decisão, quem decidiu e a data no documento e em `docs/historico.md`.
 3. Aprovada, sugira `altis-especificar` para cada RF afetado e `altis-documento` para os documentos que mudam.
    Recusada, encerre sem tocar nas specs.
+
+## Próximo passo
+
+Consulte `fluxo.md` em `referencias/`. MUD autorizada pelo patrocinador: `altis-especificar` no RF afetado. Recusada ou pendente: o RF fica bloqueado em `specs/indice.md` e nada é executado.
