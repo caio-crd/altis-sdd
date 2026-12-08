@@ -56,10 +56,10 @@ Refinamento e execução andam em paralelo. A ponte entre os dois é o **item pr
 | --- | --- | --- |
 | `altis-pacote` | gerente fecha a release | `altis-homologar` |
 | `altis-homologar` | gerente autoriza o deploy | `altis-retorno` |
-| `altis-retorno` | ocorrência é BUG | `altis-desenvolver` (trilha leve), `altis-mr`, nova release; **volta** para `altis-pacote` |
+| `altis-retorno` | ocorrência é BUG | `altis-desenvolver` (trilha leve), `altis-mr`, `altis-qa-executar`, nova release; **volta** para `altis-pacote` |
 | `altis-retorno` | ocorrência é MUDANÇA | `altis-mudanca` |
 | `altis-retorno` | ocorrência é DÚVIDA | `altis-ata` |
-| `altis-retorno` | cliente aprova | aceite da versão |
+| `altis-retorno` | cliente aprova | aceite da versão; produção, correção em produção e repasse ficam com o time e o cliente, fora da automação inicial |
 
 ## O que pode rodar agora
 
