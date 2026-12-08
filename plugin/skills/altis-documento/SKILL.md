@@ -52,5 +52,5 @@ O gerente confirma o envio: mostre o PDF e o resumo do que mudou e espere. Depoi
 
 ## Próximo passo
 
-Sugira o que o fluxo pede depois do documento: kickoff → `altis-analisar`; arquitetura → `altis-prontidao`;
+Sugira o que o fluxo pede depois do documento: kickoff → `altis-analisar`; arquitetura → `altis-arquitetura` (design e revisão) e depois `altis-prontidao`;
 guia de deploy → `altis-homologar`; termo de aceite → encerramento.

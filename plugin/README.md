@@ -57,6 +57,8 @@ Num projeto novo, peça "iniciar projeto" (`altis-iniciar`). Num projeto em anda
 | `altis-homologar` | Disponibilizar ao cliente | Autorizar deploy (gerente) |
 | `altis-retorno` | Cliente testa a versão | — |
 | `altis-status` | Planejar a sprint, status e review, nas issues do GitLab | Fechar a sprint (gerente e time) |
+| `altis-arquitetura` | Preparação técnica, com `egm-draft` e `egm-review` | Aprovar arquitetura (arquiteto) |
+| `altis-ci` | Pipeline do GitLab CI/CD e runners | — |
 | `altis-documento` | Abertura, preparação técnica, repasse | Revisão documental (cliente) |
 | `altis-requisitos` | Requisitos vivos | Revisão documental (cliente) |
 | `altis-qa-caderno` | Preparação do QA | Cliente aprova os casos de teste |

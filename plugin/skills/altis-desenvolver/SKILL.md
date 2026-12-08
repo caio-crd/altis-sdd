@@ -11,6 +11,14 @@ description: Implementa uma spec aprovada com o agente desenvolvedor, testes pri
    (Claude Code: `${CLAUDE_PLUGIN_ROOT}/referencias/`; Codex: `../../referencias/` a partir desta skill).
 2. Leia `altis.json` na raiz do projeto. Se não existir, pare e sugira `altis-iniciar`.
 
+## Modos
+
+- **Item** (padrão): implementa uma spec aprovada, nos passos abaixo.
+- **POC**: valida uma hipótese técnica levantada na análise inicial. Peça a hipótese, o critério de sucesso e o limite
+  de tempo. Use branch `poc/<resumo>`, escreva só o necessário para provar ou refutar, e registre em
+  `docs/decisoes/` a hipótese, o resultado, as evidências e as limitações. O código da POC não vira produto sem spec.
+  **Gate: aceitar a conclusão da POC** (arquiteto). Depois, volte a `altis-analisar`.
+
 ## Passos
 
 1. **Spec aprovada.** Confirme em `specs/indice.md` que o RF está `aprovada`. Se não estiver, pare e indique

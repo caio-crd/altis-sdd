@@ -3,7 +3,7 @@
 // Base: fluxo de projetos v0.4 (reunião de 25/11/2026) + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
 
 window.ALTIS = {
-  versao: "0.2.2",
+  versao: "0.2.3",
   atualizado: "08/12/2026",
 
   fases: [
@@ -152,8 +152,8 @@ window.ALTIS = {
     "preparacao-tecnica": {
       titulo: "Preparação técnica", tipo: "etapa",
       descricao: "Definir arquitetura e preparar repositórios, estrutura inicial, ambientes e CI/CD.",
-      skill: "altis-documento", egm: "egm-draft + egm-review", agentes: ["elefante", "peixinhos-revisores"],
-      faz: "O elefante escreve o design de arquitetura com egm-draft e os peixinhos revisam com egm-review. altis-documento gera o documento de arquitetura e começa o guia de deploy. Repositório, estrutura inicial e pipeline do GitLab CI/CD ficam com o time nesta versão.",
+      skill: "altis-arquitetura", egm: "egm-draft + egm-review", agentes: ["elefante", "peixinhos-revisores"],
+      faz: "O elefante escreve o design de arquitetura com egm-draft e os peixinhos revisam com egm-review. altis-arquitetura conduz o design, gera o documento de arquitetura e propõe a estrutura do repositório. altis-ci monta o pipeline do GitLab CI/CD com os runners definidos em altis.json.",
       entradas: "Direção arquitetural, componentes, tecnologias e necessidades do projeto.",
       saidas: "Documento de arquitetura, repositório, código-base e pipeline configurado.",
       artefatos: ["ARQ", "DEP"],

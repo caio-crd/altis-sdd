@@ -13,6 +13,15 @@ não estiver disponível, pelo `glab` na linha de comando, se instalado.
 - Releases: milestone `vX.Y.Z` no GitLab e tag `vX.Y.Z` na branch da homologação do cliente.
 - Backlog, sprint e pontos: issues, rótulos e peso, conforme `gestao.md`.
 
+## Vários itens ao mesmo tempo
+
+- Um requisito, uma branch, um MR, uma issue. Dois RFs nunca compartilham branch.
+- `specs/indice.md` é atualizado por quem fecha o MR do RF, para evitar conflito entre itens em paralelo. Em conflito
+  no índice, resolva mantendo as linhas de todos os RFs.
+- Um gate pendente bloqueia só o RF dele. A aprovação de um item não depende da de outro, salvo dependência declarada
+  na spec.
+- Mudanças em `docs/projeto/` seguem o mesmo MR do item que as causou.
+
 ## O que as skills podem fazer sem gate
 
 Ler projetos, arquivos, MRs, issues, pipelines e jobs; criar branch; abrir MR em rascunho; comentar em MR; criar issue.

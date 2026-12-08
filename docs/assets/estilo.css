@@ -163,3 +163,25 @@ section { margin-bottom: 16px; }
 .paralelo { border: 2px dashed var(--brand); border-radius: var(--r); padding: 12px 14px 4px; margin-bottom: 8px; }
 .paralelo .rotulo { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
 .juncao { font-size: 13px; font-weight: 600; color: var(--brand); margin: 6px 0 4px 6px; }
+
+/* fluxogramas */
+.diag { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; overflow-x: auto; }
+.diag svg { display: block; width: 100%; height: auto; }
+.diag .n { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
+.diag .n.ok { stroke: var(--brand); stroke-width: 2; }
+.diag .n.warn { stroke: var(--peixinho); stroke-width: 2; }
+.diag .n.fut { stroke-dasharray: 5 4; opacity: .75; }
+.diag .d { fill: var(--soft); stroke: var(--agente); stroke-width: 2; }
+.diag .par { fill: none; stroke: var(--agente); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.diag .t { font: 600 13px var(--body); fill: var(--ink); }
+.diag .s { font: 11px var(--mono); fill: var(--muted); }
+.diag .a { stroke: var(--ink); fill: none; stroke-width: 1.5; }
+.diag .a.loop { stroke: var(--peixinho); stroke-dasharray: 5 4; }
+.diag .mk { fill: var(--ink); } .diag .mkl { fill: var(--peixinho); }
+.diag .l { font: 11px var(--body); fill: var(--muted); }
+.diag .ll { fill: var(--peixinho); font-weight: 600; }
+.diag .pl { font: 600 12px var(--body); fill: var(--agente); }
+.diag-fig { margin: 12px 0 28px; }
+.diag-fig figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
+.leg { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 8px 0 16px; }
+.leg .laco { color: var(--peixinho); font-weight: 600; }

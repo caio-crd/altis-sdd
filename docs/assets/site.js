@@ -3,7 +3,10 @@
   var paginas = [
     ["index.html", "Início"],
     ["como-funciona.html", "Como funciona"],
+    ["elephant-goldfish.html", "Elephant-Goldfish"],
+    ["fluxograma.html", "Fluxograma"],
     ["fluxo.html", "Fluxo"],
+    ["execucao.html", "Uma execução"],
     ["gates.html", "Gates"],
     ["papeis.html", "Papéis e agentes"],
     ["documentos.html", "Documentos"],

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma execução</title>
+<meta name="description" content="Uma execução completa do processo SDD da Altis: a sequência de skills, os arquivos de entrada e saída, os gates e o que o piloto do NSALES já exercitou.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="capa">
+    <h1>Uma execução</h1>
+    <p class="lead">A sequência de skills de um projeto, do documento de contratação ao aceite, com os arquivos que entram e saem e o gate de cada passo. A última coluna mostra o que o piloto do projeto NSALES já exercitou, num ensaio fora do GitLab.</p>
+  </section>
+  <div class="aviso">Em qualquer ponto, a skill <code>altis</code> diz onde o projeto está e qual skill pode rodar. Os laços, quando algo volta, estão no <a href="fluxograma.html">Fluxograma</a>.</div>
+  <div class="tabela"><table>
+    <thead><tr><th>#</th><th>Skill (agentes)</th><th>Entra</th><th>Sai</th><th>Gate</th><th>No piloto</th></tr></thead>
+    <tbody>
+      <tr><td colspan="6"><b>Fase 1 · uma vez por projeto</b></td></tr>
+      <tr><td>1</td><td><code>altis-iniciar</code></td><td>PTEC, PECOM ou plano de trabalho</td><td><code>altis.json</code>, <code>specs/indice.md</code>, <code>docs/historico.md</code></td><td>Confirmar contratação (gerente)</td><td>Executado</td></tr>
+      <tr><td>2</td><td><code>altis-documento</code></td><td>Documento de contratação e modelos</td><td>TAP, plano de execução e de risco em <code>docs/projeto/</code> e <code>dist/</code></td><td>Oficializar o TAP (gerente e cliente)</td><td>Executado, sem reunião</td></tr>
+      <tr><td>3</td><td><code>altis-analisar</code> (elefante, <code>egm-brainstorm</code>)</td><td>Contratação, TAP, ata do kickoff</td><td>Backlog inicial, <code>docs/decisoes/</code>, issues propostas</td><td>—</td><td>Não</td></tr>
+      <tr><td>4</td><td><code>altis-prontidao</code> modo base-inicial (peixinho)</td><td>Artefatos da análise e da POC</td><td>Parecer de prontidão</td><td>Saídas suficientes (gerente e arquiteto)</td><td>Não</td></tr>
+      <tr><td>5</td><td>Em paralelo: <code>altis-especificar</code> e <code>altis-revisar-spec</code>; protótipos; <code>altis-arquitetura</code> e <code>altis-ci</code></td><td>Backlog e decisões</td><td>Primeiras specs, protótipos, arquitetura, repositório e pipeline</td><td>Aprovar arquitetura (arquiteto)</td><td>Parcial: uma spec e sua revisão</td></tr>
+      <tr><td>6</td><td><code>altis-prontidao</code> modo primeira-sprint</td><td>Specs aprovadas, protótipos, pipeline verde</td><td>Checklist de prontidão</td><td>Liberar a 1ª sprint (gerente)</td><td>Não</td></tr>
+      <tr><td colspan="6"><b>Fase 2 · a cada sprint, com refinamento em paralelo</b></td></tr>
+      <tr><td>7</td><td><code>altis-ata</code> (elefante)</td><td>Transcrição da reunião com o cliente</td><td><code>docs/atas/</code> e pedidos classificados</td><td>Validar a ata (gerente)</td><td>Não</td></tr>
+      <tr><td>8</td><td><code>altis-especificar</code> (elefante, <code>egm-draft</code>)</td><td>Backlog, atas, decisões, código legado</td><td><code>specs/RF/spec.md</code> com regras, critérios e pontos</td><td>—</td><td>Executado</td></tr>
+      <tr><td>9</td><td><code>altis-revisar-spec</code> (peixinhos, <code>egm-review</code> e <code>egm-resolve</code>)</td><td>A spec</td><td>Relatórios em <code>revisao/</code> e MR da spec</td><td>Aprovar a spec (arquiteto)</td><td>Executado, 2 rodadas; aprovação pendente</td></tr>
+      <tr><td>10</td><td><code>altis-requisitos</code> e <code>altis-qa-caderno</code></td><td>Specs aprovadas</td><td>Documento de requisitos e caderno de testes</td><td>Revisão do cliente, 5 dias úteis</td><td>Só teste de compilação</td></tr>
+      <tr><td>11</td><td><code>altis-status</code> modo planejar</td><td>Itens prontos com pontos e a capacidade</td><td>Sprint nas issues, com rótulo e responsáveis</td><td>Fechar a sprint (gerente e time)</td><td>Não</td></tr>
+      <tr><td>12</td><td><code>altis-desenvolver</code> (desenvolvedor) e <code>altis-mr</code> (revisor)</td><td>Spec aprovada e protótipo</td><td>Código, testes e MR</td><td>Aprovar o MR (segundo desenvolvedor)</td><td>Não</td></tr>
+      <tr><td>13</td><td><code>altis-liberar</code> e <code>altis-qa-executar</code> (QA)</td><td>Pipeline verde e caderno aprovado</td><td>Resultados, evidências e issues de bug</td><td>Liberar (gerente e QA); QA aprovou (QA)</td><td>Não</td></tr>
+      <tr><td>14</td><td><code>altis-status</code> modo review</td><td>Entregas e pendências</td><td>Pauta; depois <code>altis-ata</code></td><td>Review da sprint (cliente)</td><td>Não</td></tr>
+      <tr><td colspan="6"><b>Fase 3 · a cada release</b></td></tr>
+      <tr><td>15</td><td><code>altis-pacote</code></td><td>Itens concluídos e resultados dos testes</td><td>Milestone, tag, ENT e changelog</td><td>Fechar a release (gerente)</td><td>Não</td></tr>
+      <tr><td>16</td><td><code>altis-homologar</code></td><td>Release aprovada e guia de deploy</td><td>Versão na homologação do cliente</td><td>Autorizar o deploy (gerente)</td><td>Não</td></tr>
+      <tr><td>17</td><td><code>altis-retorno</code></td><td>Retorno do cliente</td><td>BUG, MUDANÇA e DÚVIDA, cada um com seu destino</td><td>Aceite da versão (cliente)</td><td>Não</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Como ler</h2>
+  <ul>
+    <li>A fase 1 acontece uma vez. Os passos 7 a 14 se repetem a cada sprint, e o refinamento (7 a 10) roda em paralelo à execução (11 a 14).</li>
+    <li>Os passos 15 a 17 acontecem a cada release, que reúne itens de várias sprints.</li>
+    <li>Cada requisito segue a sua própria linha. Os passos 8 a 13 valem para um RF, e vários RFs andam ao mesmo tempo.</li>
+    <li>No Claude Code ou no Codex, a pessoa chama a skill pelo nome. A skill indica o próximo passo conforme a condição que encontrou.</li>
+  </ul>
+  <p>No piloto, as skills foram seguidas como roteiro e não pelo plugin instalado, e nenhum gate foi decidido. O próximo passo é rodar a sequência inteira no GitLab, com o plugin instalado.</p>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

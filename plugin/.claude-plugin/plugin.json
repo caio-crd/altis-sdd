@@ -1,7 +1,7 @@
 {
   "name": "altis",
   "displayName": "Altis SDD",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Processo SDD da Altis Lab+: do projeto aprovado à homologação do cliente, com specs revisadas pelo Elephant-Goldfish Model e gates humanos.",
   "author": { "name": "Altis Lab+" },
   "repository": "https://github.com/caio-crd/altis-sdd",
