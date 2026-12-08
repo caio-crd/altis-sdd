@@ -22,7 +22,7 @@ claude plugin marketplace add caio-crd/altis-sdd
 claude plugin install altis@altis
 ```
 
-Abra uma sessão nova e rode `/mcp` para autorizar o GitLab no navegador.
+Abra uma sessão nova e rode `/mcp` para autorizar o GitLab no navegador. Se o OAuth recusar a credencial, use o `glab` com token pessoal, como em [gitlab.md](referencias/gitlab.md#acesso-sem-o-mcp-glab).
 
 ### Codex
 
