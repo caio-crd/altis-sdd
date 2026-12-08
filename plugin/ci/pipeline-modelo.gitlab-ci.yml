@@ -1,0 +1,58 @@
+# Modelo de pipeline do processo SDD da Altis. A skill altis-ci adapta este arquivo à stack do projeto.
+# Os campos entre < > vêm de altis.json (ci.runners) e do documento de arquitetura. Não deixe nenhum sem valor.
+
+include:
+  - remote: "https://raw.githubusercontent.com/caio-crd/altis-sdd/main/plugin/ci/documentos.gitlab-ci.yml"
+
+stages:
+  - build
+  - teste
+  - qualidade
+  - documentos
+  - dev
+  - homologacao-interna
+  - homologacao-cliente
+
+default:
+  tags: ["<tag do runner de build>"]
+
+compilar:
+  stage: build
+  script:
+    - <comando de build da stack>  # A definir na arquitetura
+
+testes:
+  stage: teste
+  script:
+    - <comando dos testes>  # A definir na arquitetura
+
+lint:
+  stage: qualidade
+  script:
+    - <comando de lint>  # A definir na arquitetura
+
+deploy-dev:
+  stage: dev
+  tags: ["<tag do runner de dev>"]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+  script:
+    - <comando de deploy em DEV>
+
+deploy-homologacao-interna:
+  stage: homologacao-interna
+  tags: ["<tag do runner de homologação interna>"]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "homolog"
+      when: manual
+  script:
+    - <comando de deploy na homologação interna>
+
+deploy-homologacao-cliente:
+  stage: homologacao-cliente
+  tags: ["<tag do runner de homologação do cliente>"]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "release"
+      when: manual   # só depois da autorização do gerente (gate)
+  script:
+    - <comando de deploy na homologação do cliente>

@@ -9,6 +9,8 @@ A skill `altis` e as páginas de fluxo do site leem as mesmas regras. Os laços 
 | --- | --- | --- |
 | `altis-iniciar` | gate "confirmar documento de contratação" decidido | `altis-documento` (kickoff, TAP, plano de execução e de risco) |
 | `altis-documento` (TAP) | gate "oficializar o TAP" decidido | `altis-analisar` |
+| `altis-arquitetura` | arquiteto aprova a arquitetura | `altis-ci`; com as outras frentes prontas, `altis-prontidao` modo `primeira-sprint` |
+| `altis-ci` | pipeline verde | `altis-prontidao` modo `primeira-sprint` |
 | `altis-analisar` | há hipótese técnica | POC (`altis-desenvolver`, modo POC); depois **volta** para `altis-analisar` |
 | `altis-analisar` | sem hipótese técnica | `altis-prontidao` modo `base-inicial` |
 | `altis-prontidao` (base-inicial) | gerente e arquiteto aceitam | as três frentes em paralelo (abaixo) |
@@ -17,7 +19,7 @@ A skill `altis` e as páginas de fluxo do site leem as mesmas regras. Os laços 
 | `altis-prontidao` (primeira-sprint) | falta algo | **volta** para a frente que falta |
 
 **Três frentes em paralelo**, sem ordem entre si: specs dos primeiros itens (`altis-especificar` e `altis-revisar-spec`),
-protótipos (design) e arquitetura, repositório e pipeline (`altis-documento` para o documento de arquitetura). A fase só
+protótipos (design) e arquitetura, repositório e pipeline (`altis-arquitetura`, depois `altis-ci`). A fase só
 fecha em `altis-prontidao` modo `primeira-sprint`.
 
 ## Fase 2 · sprint
