@@ -32,4 +32,4 @@ description: Organiza o retorno do cliente sobre uma versão e classifica cada o
 
 ## Próximo passo
 
-Consulte `fluxo.md` em `referencias/`. BUG: `altis-desenvolver` na trilha leve, depois `altis-mr` e nova release em `altis-pacote`. MUDANÇA: `altis-mudanca`. DÚVIDA: `altis-ata`. Cliente aprovou: registre o aceite da versão.
+Consulte `fluxo.md` em `referencias/`. BUG: `altis-desenvolver` na trilha leve, depois `altis-mr`, `altis-qa-executar` e nova release em `altis-pacote`. MUDANÇA: `altis-mudanca`. DÚVIDA: `altis-ata`. Cliente aprovou: registre o aceite da versão.
