@@ -34,6 +34,7 @@ description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefa
    - o campo **Origem** aponta para atas ou decisões reais;
    - em reconstrução, toda regra cita o trecho do legado e todo critério pode ser verificado comparando legado e
      sistema novo com a mesma entrada.
+5.1 **Complexidade.** Proponha os pontos do requisito (escala em `estimativa.md`) e grave no campo **Complexidade** da spec. A equipe ajusta no planejamento. Não use créditos de IA como medida.
 6. Atualize `specs/indice.md` (status `em revisão`, RNs e pendências) e crie a branch `rf/<RF>-<resumo>`.
 7. **Próximo passo.** `altis-revisar-spec` com o caminho da spec.
 

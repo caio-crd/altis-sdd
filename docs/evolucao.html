@@ -21,7 +21,7 @@
       <ul>
         <li>Cada pessoa instala o plugin no Claude Code ou no Codex.</li>
         <li>A pessoa chama a skill da etapa (<code>altis-especificar</code>, <code>altis-desenvolver</code>…).</li>
-        <li>Gates são aprovações no MR do GitLab ou no Notion.</li>
+        <li>Gates são aprovações no MR ou na issue do GitLab.</li>
         <li>Objetivo: validar as skills, os gates e os documentos num piloto.</li>
       </ul>
     </div>
@@ -29,10 +29,10 @@
       <span class="tag agente">Estágio 2 · depois do piloto</span>
       <h3 style="margin-top:10px">Agentes na nuvem, pessoas nos gates</h3>
       <ul>
-        <li>Eventos disparam os agentes: item pronto no Notion, MR aprovado, pipeline verde, ata nova.</li>
+        <li>Eventos disparam os agentes: item pronto na issue, MR aprovado, pipeline verde, ata nova.</li>
         <li>Os gates de agente passam a decidir sozinhos, com evidência.</li>
         <li>Os gates de pessoa viram notificações com o material para decidir.</li>
-        <li>Toda ação deixa rastro no GitLab e no Notion.</li>
+        <li>Toda ação deixa rastro no GitLab.</li>
       </ul>
     </div>
   </div>
@@ -41,11 +41,11 @@
   <div class="tabela"><table>
     <thead><tr><th>Evento</th><th>Agente disparado</th><th>Até qual gate</th></tr></thead>
     <tbody>
-      <tr><td>Ata nova no Notion</td><td><code>altis-ata</code> → <code>altis-especificar</code></td><td>Aprovar a spec do item (tech lead)</td></tr>
+      <tr><td>Ata nova no repositório</td><td><code>altis-ata</code> → <code>altis-especificar</code></td><td>Aprovar a spec do item (tech lead)</td></tr>
       <tr><td>Spec aprovada (MR da spec mergeado)</td><td><code>altis-requisitos</code>, <code>altis-qa-caderno</code></td><td>Revisão documental do cliente</td></tr>
-      <tr><td>Item puxado para a sprint no Notion</td><td><code>altis-desenvolver</code> → <code>altis-mr</code></td><td>Aprovar o MR (segundo desenvolvedor)</td></tr>
+      <tr><td>Item puxado para a sprint (issue com rótulo da sprint)</td><td><code>altis-desenvolver</code> → <code>altis-mr</code></td><td>Aprovar o MR (segundo desenvolvedor)</td></tr>
       <tr><td>MR mergeado e pipeline verde</td><td><code>altis-liberar</code> → <code>altis-qa-executar</code></td><td>Aprovação exploratória do QA</td></tr>
-      <tr><td>Pacote fechado</td><td><code>altis-pacote</code></td><td>Autorizar deploy na homologação do cliente (gerente)</td></tr>
+      <tr><td>Release fechada</td><td><code>altis-pacote</code></td><td>Autorizar deploy na homologação do cliente (gerente)</td></tr>
     </tbody>
   </table></div>
 

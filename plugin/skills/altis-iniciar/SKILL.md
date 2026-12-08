@@ -13,9 +13,9 @@ Leia `principios.md` e `projeto.md` em `referencias/` na raiz do plugin
 1. **Documento de contratação.** Peça o arquivo (PTEC, PECOM ou plano de trabalho). Copie para `docs/origem/` sem editar.
    Se a pessoa só tiver um link, registre o link em `altis.json` e peça uma cópia para a pasta.
 2. **Dados do projeto.** Pergunte, numa única mensagem, o que não estiver no documento: sigla do projeto (usada nos IDs,
-   por exemplo `TUTUBE`), nome, cliente, projeto no GitLab.com, branch base, branches dos ambientes, links do Notion
-   (projeto, backlog, atas) e nomes dos papéis. Campos sem resposta ficam vazios.
-3. **Estrutura.** Crie `altis.json`, `docs/projeto/`, `docs/decisoes/`, `docs/historico.md` e `specs/indice.md`
+   por exemplo `TUTUBE`), nome, cliente, projeto no GitLab.com, branch base, branches dos ambientes e nomes dos papéis
+   (gerente, arquiteto, PO ou Scrum Master, QA, design). Campos sem resposta ficam vazios.
+3. **Estrutura.** Crie `altis.json`, `docs/projeto/`, `docs/atas/`, `docs/decisoes/`, `docs/historico.md` e `specs/indice.md`
    conforme `projeto.md`. Mostre a árvore criada antes de gravar e grave só com a confirmação.
 4. **Gate: confirmar documento de contratação.** Registre em `docs/historico.md` quem confirmou e quando. A skill não
    confirma sozinha.
@@ -23,5 +23,5 @@ Leia `principios.md` e `projeto.md` em `referencias/` na raiz do plugin
 
 ## Não fazer
 
-- Não criar páginas no Notion nem projetos no GitLab sem pedido explícito.
+- Não criar projetos nem issues no GitLab sem pedido explícito.
 - Não resumir nem reinterpretar o documento de contratação dentro de `docs/origem/`.

@@ -25,6 +25,6 @@ description: Transforma a transcrição ou as notas de uma conversa com o client
 3. Só registre o que foi dito. Onde a transcrição for ambígua, marque "a confirmar" em vez de interpretar.
 4. **Gate: validar ata** (decisão do gerente; a skill recomenda). Se não houver nenhum pedido classificado como
    **mudança**, recomende a publicação. Se houver, destaque isso ao gerente. Publique só após a confirmação dele.
-5. Mostre o texto da ata para a pessoa levar ao Notion (ver `notion.md`).
+5. Grave a ata em `docs/atas/AAAA-MM-DD-assunto.md` no repositório e mostre o texto para a pessoa.
 6. **Próximo passo.** Para cada esclarecimento, sugira `altis-especificar` no RF afetado. Para cada mudança, sugira a
    formalização (documento MUD).

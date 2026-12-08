@@ -1,26 +1,35 @@
 ---
 name: altis-status
-description: Prepara a atualização de status do projeto para o Notion (sprint, itens, gates pendentes). Provisória até o processo no Notion ser documentado. Use quando a pessoa disser "atualizar o Notion", "status do projeto" ou "o que mudou na sprint".
+description: Planeja a sprint, monta o status do projeto e a pauta da review a partir das issues do GitLab, com pontos de complexidade e releases. Use quando a pessoa disser "planejar a sprint", "status do projeto", "o que mudou na sprint" ou "pauta da review".
 ---
 
-# altis-status — status para o Notion (provisória)
+# altis-status — planejamento, status e review no GitLab Issues
 
 ## Antes de começar
 
-1. Leia `principios.md`, `gates.md` e `projeto.md` em `referencias/` na raiz do plugin
+1. Leia `principios.md`, `gates.md`, `projeto.md`, `gestao.md` e `estimativa.md` em `referencias/` na raiz do plugin
    (Claude Code: `${CLAUDE_PLUGIN_ROOT}/referencias/`; Codex: `../../referencias/` a partir desta skill).
 2. Leia `altis.json` na raiz do projeto. Se não existir, pare e sugira `altis-iniciar`.
-3. Leia `notion.md` em `referencias/`.
 
-## Situação
+## Modos
 
-O processo da Altis no Notion ainda não está documentado. Por isso esta skill **não escreve no Notion por conta
-própria**.
+- `planejar`: monta a proposta da sprint.
+- `status`: resume o andamento.
+- `review`: monta a pauta da review com o cliente.
+
+Pergunte o modo se a pessoa não disser.
 
 ## Passos
 
-1. Junte o estado atual: `specs/indice.md`, MRs abertos e pipelines (MCP `gitlab`), `docs/historico.md`.
-2. Escreva um resumo por item: RF, título, status, gate pendente e responsável, links da spec e do MR.
-3. Mostre o resumo para a pessoa colar no Notion. Se ela pedir para escrever direto, confirme a página e as propriedades
-   antes, usando o MCP `notion`.
-4. Anote em `notion.md` (como sugestão para a documentação) qualquer estrutura do Notion que a pessoa explicar.
+1. Junte o estado: issues, rótulos, milestones e quadro (MCP `gitlab`), `specs/indice.md`, MRs abertos, pipelines e
+   `docs/historico.md`.
+2. **planejar.** Liste os itens com spec aprovada e pontos de complexidade, a capacidade (pontos por sprint) e as
+   dependências. Proponha a seleção sem passar da capacidade e mostre o que falta nos demais itens. Itens sem spec
+   aprovada ou sem pontos não entram. Os desenvolvedores podem ajustar pontos e tarefas.
+   **Gate: Fechar a sprint** (gerente e time). Só depois da confirmação, aplique o rótulo `sprint::NN` e os responsáveis,
+   uma confirmação por lote.
+3. **status.** Escreva um resumo por item: RF, título, pontos, status, gate pendente e responsável, links da spec e do MR.
+   Some os pontos concluídos na sprint e na release.
+4. **review.** Monte a pauta com as entregas da release em andamento, as pendências e as decisões a tomar. O resultado da
+   conversa vira ata com `altis-ata`.
+5. Mostre o resultado. Escrita nas issues só com a confirmação da pessoa.

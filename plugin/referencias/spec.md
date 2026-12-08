@@ -13,6 +13,10 @@ As seções até **Pendências** alimentam o documento de requisitos e o caderno
 - Tipo: novo | mudança (MUD-<PROJETO>-nnn) | correção
 - Fonte no legado: <só em projeto de reconstrução: arquivos, triggers, procedures e telas do legado, com caminho>
 
+## Complexidade
+
+`pontos_ia: <1|2|3|5|8|13>` · `pontos_final: <preenchido no planejamento>` · justificativa em uma linha.
+
 ## Descrição
 <o que o requisito permite ao usuário, em 2 a 4 frases, na linguagem do documento de requisitos>
 

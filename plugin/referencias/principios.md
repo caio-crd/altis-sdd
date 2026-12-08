@@ -14,8 +14,9 @@ Toda skill `altis-*` segue estas regras. Em caso de conflito, a regra do process
    Bug, ajuste pequeno ou refactor: trilha leve (`egm-lite`).
 6. **Evidência em vez de afirmação.** "Pronto" significa testes passando, pipeline verde e critérios de aceite verificados.
    Nunca apague nem afrouxe um teste para ficar verde.
-7. **Spec no repositório, gestão no Notion.** O que o agente precisa para implementar vive no GitLab. Backlog, sprint,
-   atas e status vivem no Notion, com link para o repositório.
+7. **Tudo no repositório; andamento nas issues.** Spec, documentos, atas e decisões vivem no repositório Git, para que o
+   agente tenha o contexto completo e a gestão use o controle de versão. Backlog, sprint, release e pontos de
+   complexidade vivem nas issues do GitLab, com link para o repositório. Ver `gestao.md`.
 8. **Gates são de quem são.** Um gate de pessoa nunca é aprovado por um agente. Um gate de agente só avança com evidência
    e chama a pessoa quando a checagem falha. Ver `gates.md`.
 9. **Ações que mudam ambiente pedem confirmação.** Merge, deploy e qualquer escrita fora do repositório local exigem o

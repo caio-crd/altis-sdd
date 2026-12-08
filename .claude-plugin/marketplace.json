@@ -8,7 +8,7 @@
     {
       "name": "altis",
       "source": "./plugin",
-      "description": "Processo SDD da Altis Lab+: specs com o Elephant-Goldfish Model, gates, GitLab e Notion.",
+      "description": "Processo SDD da Altis Lab+: specs com o Elephant-Goldfish Model, gates e GitLab.",
       "category": "development"
     }
   ]

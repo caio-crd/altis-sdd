@@ -32,4 +32,4 @@ Pergunte o modo se a pessoa não disser.
      `docs/historico.md` quando a pessoa informar.
    - `primeira-sprint`: se todos os itens passaram, registre "primeira sprint liberada por checagem" em
      `docs/historico.md` com o link do parecer. Se algum falhou, liste o que falta e peça a decisão do gerente.
-5. Mostre o texto do parecer para a pessoa levar à página do projeto no Notion.
+5. Grave o parecer em `docs/projeto/` (ou `docs/historico.md`) e mostre o texto para a pessoa.

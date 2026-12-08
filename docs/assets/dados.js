@@ -3,8 +3,8 @@
 // Base: fluxo de projetos v0.4 (reunião de 25/11/2026) + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
 
 window.ALTIS = {
-  versao: "0.2.1",
-  atualizado: "04/12/2026",
+  versao: "0.2.2",
+  atualizado: "08/12/2026",
 
   fases: [
     {
@@ -26,7 +26,7 @@ window.ALTIS = {
       titulo: "Ciclo da sprint",
       selo: "Desenvolvimento · ciclo contínuo",
       resumo: "Refinamento contínuo em paralelo com especificação, implementação, QA e review.",
-      intro: "Executar as entregas conhecidas enquanto as conversas com o cliente detalham o restante. Nenhum item vai para desenvolvimento sem spec revisada pelos peixinhos.",
+      intro: "Executar as entregas conhecidas enquanto as conversas com o cliente detalham o restante. O refinamento é contínuo, roda em paralelo à execução e é conduzido pelo PO ou Scrum Master. A sprint puxa só itens refinados e pontuados, e nenhum item vai para desenvolvimento sem spec revisada pelos peixinhos.",
       nota: "A iniciação não se repete. Mudança de escopo só segue depois da formalização (documento MUD). Trabalhar apenas com informação suficiente, sem completar lacunas por dedução.",
       trilhas: [
         { id: "refinamento", titulo: "Refinamento contínuo", etapas: ["conversar", "especificar", "requisitos-vivos", "item-claro"] },
@@ -37,13 +37,25 @@ window.ALTIS = {
       id: "versao",
       numero: 3,
       titulo: "Versão até a homologação do cliente",
-      selo: "Entrega · a cada pacote",
-      resumo: "Pacote aprovado internamente, disponibilizado e testado pelo cliente.",
-      intro: "Receber um pacote aprovado internamente, disponibilizá-lo na homologação do cliente e obter a validação. O processo automatizado termina aqui.",
+      selo: "Entrega · a cada release",
+      resumo: "Release aprovada internamente, disponibilizada e testada pelo cliente.",
+      intro: "Receber uma release aprovada internamente, disponibilizá-la na homologação do cliente e obter a validação. A entrega é por release testável, não por tarefa nem por sprint. O processo automatizado termina aqui.",
       nota: "Produção, correção em produção e repasse aparecem para fechar o fluxo, mas ficam fora da automação inicial.",
       trilhas: [
         { id: "homologacao", titulo: "Homologação do cliente", etapas: ["pacote-aprovado", "disponibilizar", "cliente-testa", "cliente-aprovou", "ajustar"] },
         { id: "fora", titulo: "Fora do escopo inicial", etapas: ["producao", "correcao-producao", "repasse"] }
+      ]
+    },
+    {
+      id: "existentes",
+      numero: 4,
+      titulo: "Integração de projetos existentes",
+      selo: "Futura · ainda não definida",
+      resumo: "Trazer ao processo um projeto que já existe, sem documento de contratação novo.",
+      intro: "Quarta trilha prevista pela equipe: levar um projeto em andamento para o processo SDD. Ainda não tem etapas definidas; o piloto do NSALES, uma reconstrução com paridade, ajuda a desenhá-la.",
+      nota: "Fora do escopo desta versão. Os projetos de reconstrução já são atendidos pelas fases 1 a 3, com o campo tipo reconstrucao.",
+      trilhas: [
+        { id: "fora", titulo: "A definir", etapas: ["integrar-existentes"] }
       ]
     }
   ],
@@ -55,11 +67,11 @@ window.ALTIS = {
       titulo: "Projeto aprovado", tipo: "marco",
       descricao: "Início a partir de um documento aprovado: PTEC, proposta comercial (PECOM) ou plano de trabalho.",
       skill: "altis-iniciar", egm: null, agentes: [],
-      faz: "Abre o projeto no Notion e no GitLab e importa o documento de contratação como referência somente leitura.",
+      faz: "Abre o projeto no GitLab (repositório e issues) e importa o documento de contratação como referência somente leitura.",
       entradas: "Aprovação de um dos documentos de contratação.",
       saidas: "Projeto aberto, documento de contratação em docs/origem/.",
       artefatos: ["Documento de contratação (PTEC, PECOM ou plano de trabalho)"],
-      onde: "Notion (original) + docs/origem/ no repositório",
+      onde: "docs/origem/ no repositório (o original fica com o gerente)",
       gate: { nome: "Confirmar documento de contratação", hoje: "Gerente", alvo: "pessoa" }
     },
     "kickoff": {
@@ -70,7 +82,7 @@ window.ALTIS = {
       entradas: "Documento aprovado com escopo e prazo contratados.",
       saidas: "TAP oficializado, apresentação, ata, calendário inicial, plano de execução e plano de risco iniciais.",
       artefatos: ["TAP", "PE", "PR"],
-      onde: "docs/projeto/ no repositório; registro da reunião no Notion",
+      onde: "docs/projeto/ no repositório; ata em docs/atas/",
       gate: { nome: "Oficializar o TAP", hoje: "Gerente e cliente", alvo: "pessoa" }
     },
     "analise": {
@@ -81,7 +93,7 @@ window.ALTIS = {
       entradas: "Documento de contratação, TAP, ata do kickoff, informações do cliente, resultados da POC.",
       saidas: "Backlog inicial em construção, decisões técnicas, dúvidas e hipóteses para a POC.",
       artefatos: ["Backlog inicial", "Decisões (docs/decisoes/)"],
-      onde: "Notion (backlog) + docs/decisoes/ no repositório",
+      onde: "Issues do GitLab (backlog) + docs/decisoes/ no repositório",
       gate: null
     },
     "poc": {
@@ -103,7 +115,7 @@ window.ALTIS = {
       entradas: "Backlog inicial, direção técnica e conclusões da POC.",
       saidas: "Parecer de prontidão com a recomendação: avançar ou continuar a análise.",
       artefatos: ["Parecer de prontidão"],
-      onde: "Página do projeto no Notion",
+      onde: "docs/projeto/ no repositório",
       gate: { nome: "Saídas iniciais suficientes", hoje: "Gerente e arquiteto", alvo: "pessoa" }
     },
     "base-inicial": {
@@ -113,7 +125,7 @@ window.ALTIS = {
       faz: "Marco: libera, em paralelo, o refinamento dos primeiros itens, os protótipos e a preparação técnica.",
       entradas: "Resultados da análise inicial e da POC.",
       saidas: "Backlog minimamente organizado e ideia inicial de arquitetura, componentes e tecnologias.",
-      artefatos: [], onde: "Notion", gate: null
+      artefatos: [], onde: "Issues do GitLab (backlog)", gate: null
     },
     "refinar-primeiros": {
       titulo: "Refinar os primeiros itens", tipo: "etapa",
@@ -156,7 +168,7 @@ window.ALTIS = {
       entradas: "Backlog inicial, primeiros itens detalhados, protótipos e base técnica.",
       saidas: "Checklist de prontidão; início do ciclo das sprints.",
       artefatos: ["Checklist de prontidão"],
-      onde: "Notion",
+      onde: "docs/projeto/ no repositório",
       gate: { nome: "Liberar a primeira sprint", hoje: "Gerente", alvo: "agente" }
     },
 
@@ -168,18 +180,18 @@ window.ALTIS = {
       entradas: "Dúvidas do backlog, informações ausentes e retornos do cliente.",
       saidas: "Atas de análise, decisões, dúvidas pendentes e acordos.",
       artefatos: ["Ata de análise"],
-      onde: "Notion",
+      onde: "docs/atas/ no repositório",
       gate: { nome: "Validar ata", hoje: "Gerente", alvo: "agente" }
     },
     "especificar": {
       titulo: "Refinar requisitos e protótipos", tipo: "etapa",
       descricao: "Detalhar os itens conhecidos com base nos novos acordos e atualizar os protótipos. Distinguir esclarecimento de mudança de escopo.",
       skill: "altis-especificar", egm: "egm-draft", agentes: ["elefante"],
-      faz: "O elefante escreve ou atualiza a spec do requisito: problema, regras (RN), critérios de aceite, alternativas e plano de implementação com os arquivos a mudar. Mudança de escopo vira um pedido de formalização (MUD) e fica pendente.",
+      faz: "O elefante escreve ou atualiza a spec do requisito: problema, regras (RN), critérios de aceite, alternativas e plano de implementação com os arquivos a mudar. Estima a complexidade em pontos, que o time ajusta no planejamento. Mudança de escopo vira um pedido de formalização (MUD) e fica pendente.",
       entradas: "Backlog, documento de requisitos, atas, decisões e mudanças aprovadas.",
-      saidas: "Specs mais detalhadas, critérios verificáveis, protótipos atualizados, pendências explícitas.",
+      saidas: "Specs mais detalhadas, critérios verificáveis, pontos de complexidade, protótipos atualizados, pendências explícitas.",
       artefatos: ["Spec do requisito", "MUD (quando houver mudança)"],
-      onde: "specs/ no repositório + Notion",
+      onde: "specs/ no repositório + issues do GitLab",
       gate: { nome: "Mudança de escopo", hoje: "Cliente", alvo: "pessoa" }
     },
     "requisitos-vivos": {
@@ -190,7 +202,7 @@ window.ALTIS = {
       entradas: "Specs aprovadas e decisões validadas.",
       saidas: "Backlog atualizado e documento de requisitos versionado.",
       artefatos: ["REQ"],
-      onde: "docs/projeto/ no repositório; backlog no Notion",
+      onde: "docs/projeto/ no repositório; backlog nas issues do GitLab",
       gate: { nome: "Revisão documental do cliente (5 dias úteis)", hoje: "Cliente", alvo: "pessoa" }
     },
     "item-claro": {
@@ -206,13 +218,13 @@ window.ALTIS = {
     },
     "planejar": {
       titulo: "Planejar a sprint", tipo: "etapa",
-      descricao: "Selecionar itens com informação suficiente, planejar a sprint e registrar as atividades no Notion.",
+      descricao: "Puxar do backlog os itens refinados e pontuados, ajustar a estimativa e planejar a sprint nas issues do GitLab.",
       skill: "altis-status", egm: null, agentes: [],
-      faz: "Lista os itens com spec aprovada e o que falta nos demais. A seleção é do time; o registro no Notion entra quando o processo do Notion estiver documentado.",
-      entradas: "Itens com spec aprovada, prioridades, dependências e capacidade.",
-      saidas: "Atividades selecionadas e registradas no Notion.",
+      faz: "Lista os itens com spec aprovada e pontos de complexidade, compara a soma com a capacidade do time e propõe a seleção. Os desenvolvedores podem ajustar os pontos e as tarefas geradas pela IA. A seleção é do time.",
+      entradas: "Itens com spec aprovada e pontos de complexidade, prioridades, dependências e capacidade em pontos por sprint.",
+      saidas: "Sprint planejada nas issues do GitLab, com pontos e responsáveis.",
       artefatos: ["Sprint planejada"],
-      onde: "Notion",
+      onde: "Issues do GitLab",
       gate: { nome: "Fechar a sprint", hoje: "Gerente e time", alvo: "pessoa" }
     },
     "desenvolver": {
@@ -267,16 +279,16 @@ window.ALTIS = {
       entradas: "Versão na homologação interna, critérios de aceite e caderno.",
       saidas: "Aprovação interna com evidências, ou defeitos para correção.",
       artefatos: ["Registro de execução dos testes", "Defeitos (issues)"],
-      onde: "GitLab (issues) + Notion",
+      onde: "GitLab (issues)",
       gate: { nome: "QA aprovou", hoje: "QA", alvo: "agente" }
     },
     "concluida": {
       titulo: "Task concluída internamente", tipo: "marco",
       descricao: "Elegível para compor uma versão. A versão ainda depende da homologação do cliente.",
       skill: "altis-status", egm: null, agentes: [],
-      faz: "Atualiza o status no Notion e fecha o item.",
+      faz: "Atualiza o status da issue no GitLab e fecha o item.",
       entradas: "Aprovação do QA.", saidas: "Item concluído.",
-      artefatos: [], onde: "Notion", gate: null
+      artefatos: [], onde: "Issues do GitLab", gate: null
     },
     "review": {
       titulo: "Review com o cliente", tipo: "etapa",
@@ -286,35 +298,35 @@ window.ALTIS = {
       entradas: "Entregas, resultados da validação interna e pendências.",
       saidas: "Feedback, prioridades e decisões para o próximo planejamento.",
       artefatos: ["Pauta e registro da review"],
-      onde: "Notion",
+      onde: "Issues do GitLab; ata em docs/atas/",
       gate: { nome: "Review da sprint", hoje: "Cliente", alvo: "pessoa" }
     },
     "pacote": {
-      titulo: "Preparar pacote para o cliente", tipo: "etapa",
-      descricao: "Selecionar itens aprovados internamente e apresentados na review. A cadência é combinada com o cliente.",
+      titulo: "Fechar a release para o cliente", tipo: "etapa",
+      descricao: "Agrupar os itens aprovados internamente numa release testável. A entrega é por release, não por tarefa nem por sprint, porque um item isolado do backlog pode não ser testável sozinho. A cadência segue o ritmo de revisão do cliente.",
       skill: "altis-pacote", egm: null, agentes: [],
-      faz: "Agrupa os itens, cria a tag no GitLab, gera o changelog e o documento de entregas, versões e testes.",
+      faz: "Agrupa os itens numa release, fecha o milestone no GitLab, cria a tag, gera o changelog e o documento de entregas, versões e testes.",
       entradas: "Itens aprovados internamente e resultados da review.",
-      saidas: "Pacote identificado e pronto para a homologação do cliente.",
+      saidas: "Release identificada e pronta para a homologação do cliente.",
       artefatos: ["ENT", "Tag no GitLab"],
       onde: "GitLab + docs/projeto/",
-      gate: { nome: "Fechar o pacote", hoje: "Gerente", alvo: "pessoa" }
+      gate: { nome: "Fechar a release", hoje: "Gerente", alvo: "pessoa" }
     },
 
     "pacote-aprovado": {
-      titulo: "Pacote aprovado internamente", tipo: "marco",
+      titulo: "Release aprovada internamente", tipo: "marco",
       descricao: "Resultado da integração e do QA, selecionado para homologação do cliente.",
       skill: null, egm: null, agentes: [],
       faz: "Marco de entrada da fase de versão.",
-      entradas: "Pacote fechado.", saidas: "Pacote pronto para a homologação do cliente.",
+      entradas: "Release fechada.", saidas: "Release pronta para a homologação do cliente.",
       artefatos: [], onde: "GitLab", gate: null
     },
     "disponibilizar": {
       titulo: "Disponibilizar ao cliente", tipo: "etapa",
-      descricao: "Promover o pacote para a branch e o ambiente de homologação do cliente, seguindo o procedimento do projeto.",
+      descricao: "Promover a release para a branch e o ambiente de homologação do cliente, seguindo o procedimento do projeto.",
       skill: "altis-homologar", egm: null, agentes: [],
       faz: "Dispara o pipeline de deploy na homologação do cliente, confere a versão publicada e envia o documento ENT com o caderno e o registro de execução.",
-      entradas: "Pacote aprovado e guia de deploy.",
+      entradas: "Release aprovada e guia de deploy.",
       saidas: "Versão identificada na homologação do cliente.",
       artefatos: ["ENT", "DEP"],
       onde: "GitLab CI/CD",
@@ -328,7 +340,7 @@ window.ALTIS = {
       entradas: "Versão na homologação do cliente e escopo da entrega.",
       saidas: "Aprovação registrada ou solicitações de ajuste.",
       artefatos: ["Retorno classificado"],
-      onde: "Notion + GitLab (issues)",
+      onde: "GitLab (issues)",
       gate: null
     },
     "cliente-aprovou": {
@@ -337,7 +349,7 @@ window.ALTIS = {
       skill: null, egm: null, agentes: [],
       faz: "Decisão do cliente.",
       entradas: "Resultado dos testes do cliente.", saidas: "Aceite da versão ou ajustes.",
-      artefatos: [], onde: "Notion",
+      artefatos: [], onde: "Issues do GitLab",
       gate: { nome: "Aceite da versão", hoje: "Cliente", alvo: "pessoa" }
     },
     "ajustar": {
@@ -348,10 +360,17 @@ window.ALTIS = {
       entradas: "Retorno do cliente e evidências.",
       saidas: "Correção retestada ou mudança analisada e planejada.",
       artefatos: ["Correção", "MUD"],
-      onde: "GitLab + Notion",
+      onde: "GitLab",
       gate: null
     },
 
+    "integrar-existentes": {
+      titulo: "Integrar um projeto existente", tipo: "fora",
+      descricao: "Levar um projeto que já existe para o processo: inventário do que há, specs a partir do comportamento atual e criação do backlog.",
+      skill: null, egm: null, agentes: [],
+      faz: "A definir. Hoje, use as fases 1 a 3 com tipo reconstrucao quando o projeto for reconstruído com paridade.",
+      entradas: "A definir.", saidas: "A definir.", artefatos: [], onde: "A definir", gate: null
+    },
     "producao": {
       titulo: "Publicar em produção", tipo: "fora",
       descricao: "Após a aprovação, a equipe do cliente publica no ambiente dela, conforme o guia de deploy.",
@@ -376,13 +395,14 @@ window.ALTIS = {
   },
 
   papeis: [
-    { nome: "Gerente", faz: "Planeja, acompanha dependências, comunica o andamento e encaminha decisões. Oficializa o TAP, fecha pacotes e autoriza o deploy na homologação do cliente." },
+    { nome: "Gerente", faz: "Planeja, acompanha dependências, comunica o andamento e encaminha decisões. Oficializa o TAP, fecha releases e autoriza o deploy na homologação do cliente." },
     { nome: "Arquiteto", faz: "Define e aprova a arquitetura, aceita conclusões de POC e decide, com o gerente, se a base inicial é suficiente." },
-    { nome: "Tech lead", faz: "Aprova a spec de cada requisito antes de ela ir para o desenvolvimento." },
+    { nome: "PO / Scrum Master", faz: "Conduz o refinamento contínuo do backlog, em paralelo à execução: prioriza, esclarece com o cliente e leva à sprint só itens refinados e pontuados." },
+    { nome: "Tech lead", faz: "Aprova a spec de cada requisito antes de ela ir para o desenvolvimento. Como a IA assume parte da gestão técnica da equipe, o papel pode ser acumulado pelo arquiteto." },
     { nome: "Desenvolvedor", faz: "Puxa o item, conduz o agente desenvolvedor e responde pelo MR. Um segundo desenvolvedor aprova o MR." },
     { nome: "QA", faz: "Revisa o caderno de testes, faz o teste exploratório e aprova a validação interna." },
     { nome: "Design", faz: "Valida protótipos e decisões de interface." },
-    { nome: "Cliente", faz: "Aprova documentos (5 dias úteis de revisão), autoriza mudanças de escopo, aprova os casos de teste e aceita cada versão." }
+    { nome: "Cliente", faz: "Aprova documentos (5 dias úteis de revisão), autoriza mudanças de escopo (o patrocinador do projeto aprova o documento de mudança), aprova os casos de teste e aceita cada versão." }
   ],
 
   agentes: [
@@ -409,13 +429,13 @@ window.ALTIS = {
     { n: "10", sigla: "DEP", titulo: "Guia de deploy", quando: "Preparação e versão", skill: "altis-documento", fonte: "Pipeline do GitLab CI/CD + arquitetura" },
     { n: "11", sigla: "TAG", titulo: "Termo de aceite geral", quando: "Encerramento", skill: "altis-documento", fonte: "Entregas e repasses registrados" },
     { n: "12", sigla: "MUD", titulo: "Formalização de mudanças", quando: "Quando houver mudança", skill: "altis-mudanca", fonte: "Pedido do cliente + análise de impacto" },
-    { n: "13", sigla: "ENT", titulo: "Entregas, versões e testes", quando: "A cada pacote", skill: "altis-pacote", fonte: "Tag, changelog, execução dos testes" }
+    { n: "13", sigla: "ENT", titulo: "Entregas, versões e testes", quando: "A cada release", skill: "altis-pacote", fonte: "Tag, changelog, execução dos testes" }
   ],
 
   ferramentas: [
     { nome: "GitLab.com", uso: "Repositório, specs, documentos, MRs, issues de defeito", mcp: "MCP oficial do GitLab", situacao: "ativo", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
     { nome: "GitLab CI/CD", uso: "Pipeline, deploy em DEV, homologação interna e homologação do cliente, geração dos documentos em PDF/DOCX", mcp: "MCP do GitLab (pipelines e jobs)", situacao: "ativo", nota: "Leitura livre; disparo de deploy só com gate.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
-    { nome: "Notion", uso: "Backlog, sprints, atas, status, acervo do projeto", mcp: "MCP hospedado do Notion", situacao: "declarado", nota: "As skills entram quando o processo no Notion estiver documentado.", link: "https://developers.notion.com/guides/mcp/get-started-with-mcp" },
+    { nome: "GitLab Issues", uso: "Backlog, sprint (rótulos e quadro), releases (milestones) e pontos de complexidade (peso)", mcp: "MCP do GitLab (issues)", situacao: "ativo", nota: "Em teste. A equipe decidiu tirar a gestão do Notion; se outra ferramenta de código aberto for escolhida, só esta linha e a skill altis-status mudam.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
     { nome: "Ferramenta de design", uso: "Protótipos", mcp: "A definir", situacao: "pendente" },
     { nome: "Transcrição de reuniões", uso: "Atas com o cliente", mcp: "A definir", situacao: "pendente" }
   ],
@@ -434,16 +454,18 @@ window.ALTIS = {
     ["O método", "Paridade", "", "Em projeto de reconstrução, o sistema novo faz exatamente o que o legado faz. Qualquer diferença é mudança e exige MUD."],
     ["O método", "Teste de caracterização", "", "Teste que aplica a mesma entrada ao sistema antigo e ao novo e compara os resultados. Prova a paridade."],
     ["O método", "Piloto", "", "Execução do processo num projeto real para validar skills, gates e documentos antes de adotar em todos."],
-    ["Plugin e ferramentas", "Plugin", "", "Pacote instalado no Claude Code ou no Codex com as skills altis-*, os agentes, os templates dos documentos e as ligações com GitLab e Notion."],
+    ["Plugin e ferramentas", "Plugin", "", "Pacote instalado no Claude Code ou no Codex com as skills altis-*, os agentes, os templates dos documentos e a ligação com o GitLab."],
     ["Plugin e ferramentas", "Skill", "", "Instrução que o agente segue numa etapa. Por exemplo, altis-especificar escreve a spec de um requisito."],
     ["Plugin e ferramentas", "Agente e subagente", "", "Agente é a sessão de IA que executa uma skill. Subagente é um agente aberto por outro, sem a conversa anterior."],
-    ["Plugin e ferramentas", "MCP", "Model Context Protocol", "Conexão padrão entre o agente e uma ferramenta. O plugin declara o MCP do GitLab e o do Notion."],
+    ["Plugin e ferramentas", "MCP", "Model Context Protocol", "Conexão padrão entre o agente e uma ferramenta. O plugin declara o MCP do GitLab."],
     ["Plugin e ferramentas", "CI/CD", "Integração e entrega contínuas", "Pipeline automático do GitLab que roda testes, gera os documentos e atualiza os ambientes a cada alteração."],
     ["Plugin e ferramentas", "Pipeline", "", "Sequência de jobs do GitLab CI/CD que roda a cada push ou MR."],
     ["Plugin e ferramentas", "MR", "Merge request", "Pedido de integração de uma branch no GitLab. É onde acontecem a revisão e a aprovação do código e da spec."],
     ["Plugin e ferramentas", "Branch e tag", "", "Branch é uma linha de trabalho no repositório. Tag marca uma versão entregue, por exemplo v1.2.0."],
     ["Plugin e ferramentas", "Changelog", "", "Lista do que mudou em cada versão."],
-    ["Plugin e ferramentas", "Notion", "", "Onde ficam o backlog, as sprints, as atas e o status do projeto. As specs ficam no repositório."],
+    ["Plugin e ferramentas", "GitLab Issues", "", "Onde ficam o backlog, a sprint, as releases e o status do projeto, em issues, rótulos e milestones. Spec, documentos e atas ficam no repositório."],
+    ["O método", "Pontos de complexidade", "", "Medida de estimativa de cada requisito, na escala 1, 2, 3, 5, 8, 13, proposta pela IA e ajustada pelo time. Serve para planejar a sprint e medir o esforço humano. Não é crédito de IA."],
+    ["Etapas e ambientes", "Release", "", "Conjunto de itens aprovados internamente que o cliente consegue testar. A entrega ao cliente é por release, não por tarefa nem por sprint."],
     ["Plugin e ferramentas", "PDF e DOCX", "", "Formatos em que os documentos para o cliente são gerados a partir do markdown."],
     ["Identificadores", "M01", "Módulo", "Agrupamento de requisitos. Dois dígitos, sequencial por projeto."],
     ["Identificadores", "RF", "Requisito funcional", "Funcionalidade verificável, identificada como M01-RF-001. O número do RF é sequencial no projeto, não no módulo."],
@@ -465,7 +487,7 @@ window.ALTIS = {
     ["Documentos da Altis", "DEP", "Guia de deploy", "Instalação, disponibilização e atualização da solução."],
     ["Documentos da Altis", "TAG", "Termo de aceite geral", "Registra o aceite global e o encerramento do projeto."],
     ["Documentos da Altis", "MUD", "Formalização de mudanças", "Registra o pedido de mudança, os impactos, as alternativas e a decisão. Sem MUD aprovado, a mudança não é executada."],
-    ["Documentos da Altis", "ENT", "Entregas, versões e testes", "Comunica cada pacote enviado ao cliente: conteúdo, testes e como avaliar."],
+    ["Documentos da Altis", "ENT", "Entregas, versões e testes", "Comunica cada release enviada ao cliente: conteúdo, testes e como avaliar."],
     ["Documentos da Altis", "Revisão documental", "", "O cliente tem 5 dias úteis para revisar cada documento enviado. Aprovação por falta de resposta só vale com acordo expresso registrado."],
     ["Etapas e ambientes", "POC", "Prova de conceito", "Experimento técnico, feito em branch descartável, para testar uma hipótese da análise."],
     ["Etapas e ambientes", "Backlog vivo", "", "Trabalho previsto que continua sendo detalhado durante as sprints."],
@@ -475,6 +497,6 @@ window.ALTIS = {
     ["Etapas e ambientes", "Homologação interna", "", "Ambiente da Altis onde o QA roda o caderno de testes antes de enviar ao cliente."],
     ["Etapas e ambientes", "Homologação do cliente", "", "Ambiente onde o cliente avalia a versão. O deploy exige autorização do gerente."],
     ["Etapas e ambientes", "BUG, MUDANÇA e DÚVIDA", "", "Classificação do retorno do cliente: divergência do acordado, alteração do compromisso ou pedido de esclarecimento."],
-    ["Papéis", "Gerente, arquiteto, tech lead, QA, design, cliente", "", "Os papéis que decidem nos gates. A página Papéis e agentes mostra o que cada um decide."]
+    ["Papéis", "Gerente, arquiteto, PO ou Scrum Master, tech lead, QA, design, cliente", "", "Os papéis que decidem nos gates. O PO ou Scrum Master conduz o refinamento contínuo; o tech lead pode ser acumulado pelo arquiteto. A página Papéis e agentes mostra o que cada um decide."]
   ]
 };

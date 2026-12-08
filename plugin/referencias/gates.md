@@ -21,12 +21,12 @@ Um gate é um ponto em que o fluxo só avança com uma decisão. Hoje toda decis
 | Liberar para homologação interna | Liberar | Gerente e QA | **Agente** | `altis-liberar` confere a evidência; promove só com a confirmação da pessoa |
 | QA aprovou | Validação interna | QA | **Agente** | Agente roda o automatizado e registra evidência; o QA aprova |
 | Review da sprint | Review | Cliente | Pessoa | — |
-| Fechar o pacote | Pacote | Gerente | Pessoa | — |
+| Fechar a release | Release | Gerente | Pessoa | `altis-pacote` monta a release e espera a confirmação |
 | Autorizar deploy na homologação do cliente | Disponibilizar | Gerente | Pessoa | `altis-homologar` só dispara com a autorização registrada |
 | Aceite da versão | Cliente aprovou? | Cliente | Pessoa | — |
 
 ## Como registrar uma decisão de gate
 
 - No GitLab: aprovação do MR ou comentário do responsável no MR.
-- No Notion: propriedade do item ou da página do projeto (formato a definir quando o processo no Notion for documentado).
+- Nas issues do GitLab: comentário do responsável na issue e mudança do rótulo de status (ver `gestao.md`).
 - Em `docs/historico.md` quando a decisão não cabe nos dois acima: data, gate, quem decidiu, decisão, link.
