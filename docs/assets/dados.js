@@ -3,7 +3,7 @@
 // Base: fluxo de projetos v0.4 (reunião de 25/11/2026) + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
 
 window.ALTIS = {
-  versao: "0.2.3",
+  versao: "0.2.4",
   atualizado: "08/12/2026",
 
   fases: [

@@ -15,7 +15,7 @@ branch e não cuida de issues, rótulos, milestones nem pipelines.
 | Issues, rótulos, milestones | `glab issue`, `glab label`, `glab api projects/:id/milestones` |
 | Pipelines e jobs | `glab ci status`, `glab ci view`, `glab ci run` |
 
-O MR em rascunho usa o prefixo `Draft:` no título. Passe sempre `pasta` (raiz do workspace) nas ferramentas do MCP.
+`gitlab_mesclar_mr` faz o merge de verdade: chame-a só depois da decisão da pessoa no gate. O MR em rascunho usa o prefixo `Draft:` no título. Passe sempre `pasta` (raiz do workspace) nas ferramentas do MCP.
 
 ## Configuração
 
@@ -37,6 +37,8 @@ O `glab` usa o mesmo token.
 
 1. Instale e autentique: `brew install glab`, depois `glab auth login --hostname gitlab.com` com o token acima
    (escopos `api` e `write_repository`). O `glab auth setup-git` configura o `git` para fazer push com ele.
+   O `glab` vem com `git_protocol` em `ssh`. Sem chave SSH, rode `glab config set git_protocol https --host gitlab.com`
+   antes do `glab auth setup-git`, senão o push falha.
 2. Confira com `glab auth status` e `glab repo view <grupo/projeto>`.
 3. Comandos mais usados:
 
