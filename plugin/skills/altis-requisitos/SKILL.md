@@ -28,9 +28,12 @@ cliente leia exatamente o que vai ser implementado.
    ```
 
    O script agrupa as RFs por módulo (campo `- Módulo:` da spec), inclui as RNFs de `specs/RNF-nnn/` e as regras de
-   `specs/regras-compartilhadas.md`. Descrição, regras e critérios de aceite vão para o cliente; plano de
-   implementação, decisões e pendências não vão.
-4. Leia o resultado. Se uma spec aprovada tem pendência aberta que afeta o cliente, aponte antes de enviar.
+   `specs/regras-compartilhadas.md`. Descrição, diferenças em relação ao legado (como "diferenças em relação ao
+   sistema atual"), regras e critérios de aceite vão para o cliente, sem a coluna "Fonte no legado"; comportamento do
+   legado, plano de implementação, decisões e pendências não vão.
+4. Leia o resultado. Se uma spec aprovada tem pendência aberta que afeta o cliente, aponte antes de enviar. Se o
+   script avisar que um trecho cita arquivo ou código do legado, reescreva o trecho na spec com o que o usuário vê e
+   compile de novo.
 5. Suba a versão conforme `documentos.md` se a anterior já foi enviada.
 
 ## Gerar PDF e DOCX

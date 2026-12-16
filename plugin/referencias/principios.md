@@ -8,8 +8,12 @@ Toda skill `altis-*` segue estas regras. Em caso de conflito, a regra do process
 2. **Não deduzir regras ausentes.** Falta de informação vira item em `## Pendências` da spec ou dúvida para o cliente.
    Nunca preencha uma regra de negócio, um valor ou um comportamento por suposição.
 3. **Documentos de origem preservados.** PTEC, PECOM e plano de trabalho ficam em `docs/origem/` e nunca são editados.
-4. **Esclarecimento × mudança.** Esclarecimento detalha o que já foi acordado e segue o fluxo. Mudança altera o compromisso
-   (escopo, prazo, custo) e só é executada depois do documento MUD autorizado. O envio do pedido não libera a execução.
+4. **Esclarecimento e ajuste simples × mudança.** Esclarecimento detalha o que já foi acordado. Ajuste simples muda um
+   detalhe sem mexer no compromisso: corrigir um defeito do sistema atual, um texto, uma validação, um filtro, a ordem
+   de uma lista. Os dois seguem o fluxo, sem MUD, e ficam registrados na ata e na spec (**Decisões e alternativas** ou,
+   em reconstrução, **Diferenças em relação ao legado**). Mudança altera escopo, prazo ou custo, ou causa perda de
+   dados, e só é executada depois do documento MUD autorizado. O envio do pedido não libera a execução. Na dúvida entre
+   ajuste simples e mudança, o agente pergunta ao gerente ou ao PO e não decide sozinho.
 5. **Cerimônia do tamanho do trabalho.** Requisito novo ou mudança aprovada: trilha completa (`egm-draft` + `egm-review`).
    Bug, ajuste pequeno ou refactor: trilha leve (`egm-lite`).
 6. **Evidência em vez de afirmação.** "Pronto" significa testes passando, pipeline verde e critérios de aceite verificados.
@@ -28,3 +32,6 @@ Toda skill `altis-*` segue estas regras. Em caso de conflito, a regra do process
     pontos é um requisito disfarçado e deve ser dividida. Ver `estimativa.md`.
 13. **A spec nasce de uma ata ou de um brainstorm interno.** Brainstorm com a IA detalha o que está no escopo; o que for
     novo para o cliente é alto impacto e, se mudar o compromisso, vira MUD.
+14. **Dados de teste são fictícios.** Testes automatizados, testes de tela, casos de caracterização, protótipos e
+    evidências usam dados fictícios, gerados por script versionado no repositório. Nenhum dado do cliente sai da base de
+    origem, nem como cópia anonimizada. O que só existe na produção e fica sem teste é registrado como risco aceito.

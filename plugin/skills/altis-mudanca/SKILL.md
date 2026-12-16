@@ -7,6 +7,11 @@ description: Formaliza um pedido de mudança do cliente (MUD) com análise de im
 
 Nenhuma mudança de escopo é especificada ou implementada antes de formalizada e aprovada.
 
+**Quando há MUD.** Só quando o pedido altera escopo, prazo ou custo, ou causa perda de dados (princípio 4). Ajuste
+simples, como corrigir um defeito do sistema atual, um texto, uma validação ou um filtro, não usa esta skill: fica
+registrado na ata e na spec (**Decisões e alternativas** ou **Diferenças em relação ao legado**) com quem aceitou. Se o
+pedido for um ajuste simples, diga isso e sugira `altis-especificar`. Na dúvida, pergunte ao gerente ou ao PO.
+
 ## Antes de começar
 
 1. Leia `principios.md`, `gates.md`, `projeto.md` e `documentos.md` em `referencias/` na raiz do plugin

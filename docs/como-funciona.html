@@ -21,7 +21,9 @@
     <tbody>
       <tr><td>O agente implementa algo diferente do que se quis, porque o requisito estava vago</td><td>A spec é escrita num modelo único e revisada por agentes que não viram a conversa, antes de qualquer código</td><td><a href="fluxo.html">Refinar requisitos</a> e a seção abaixo</td></tr>
       <tr><td>O agente preenche com suposição o que o cliente não disse</td><td>O que falta vira pendência para o cliente, e a spec com pendência bloqueante não é aprovada</td><td>Princípio "Não deduzir regras ausentes"</td></tr>
-      <tr><td>O agente atende um pedido que muda escopo, prazo ou custo sem ninguém decidir</td><td>Todo pedido do cliente é classificado, e mudança só avança com o documento MUD aprovado</td><td><a href="gates.html">Gates</a></td></tr>
+      <tr><td>O agente atende um pedido que muda escopo, prazo ou custo sem ninguém decidir</td><td>Todo pedido do cliente é classificado. Mudança (escopo, prazo, custo ou perda de dados) só avança com o documento MUD aprovado; ajuste simples segue registrado na ata e na spec, sem MUD</td><td><a href="gates.html">Gates</a></td></tr>
+      <tr><td>Ao reconstruir um sistema, o agente corrige em silêncio um defeito do sistema atual, e o cliente estranha a diferença</td><td>Toda diferença em relação ao legado fica listada na spec, com motivo e decisão, e vai para o documento de requisitos na linguagem do cliente, sem citar o código antigo</td><td>Seção abaixo</td></tr>
+      <tr><td>Dados reais do cliente vazam para testes e evidências</td><td>Testes, protótipos e evidências usam só dados fictícios, gerados por script no repositório. O que só existe na produção fica registrado como risco aceito</td><td>Princípio "Dados de teste fictícios"</td></tr>
       <tr><td>Os documentos entregues ao cliente se afastam do que o agente construiu</td><td>Os 13 documentos são markdown no repositório e o PDF é gerado das specs aprovadas</td><td><a href="documentos.html">Documentos</a></td></tr>
       <tr><td>O agente decide sozinho o que só uma pessoa deveria decidir</td><td>21 gates com responsável definido. A spec de baixo risco já é aprovada por agente, em teste; outros quatro gates poderão passar a um agente com evidência na fábrica semiautônoma</td><td><a href="gates.html">Gates</a> e <a href="papeis.html">Papéis e agentes</a></td></tr>
       <tr><td>A revisão humana de toda spec gerada pela IA vira gargalo e trava o time</td><td>Cada spec recebe um risco por critérios fixos. Baixo risco é aprovado automaticamente depois dos peixinhos; só o alto impacto vai para o arquiteto</td><td><a href="gates.html#risco">Risco da spec</a></td></tr>
@@ -78,7 +80,7 @@
   </table></div>
 
   <h2>A spec de um requisito</h2>
-  <p>A spec é o contrato entre quem decide e quem implementa. As três primeiras seções vão para o cliente no documento de requisitos. As demais ficam no repositório.</p>
+  <p>A spec é o contrato entre quem decide e quem implementa. Descrição, diferenças em relação ao legado, regras e critérios vão para o cliente no documento de requisitos. As demais seções ficam no repositório.</p>
 <pre>specs/M07-RF-001/spec.md
 
 # M07-RF-001 — Histórico de alterações da cotação expressa
@@ -89,6 +91,8 @@ Módulo · Status · Origem (ata ou brainstorm interno) · Tipo · Fonte no lega
 
 ## Descrição              vai para o documento de requisitos
 ## Comportamento do legado só em reconstrução: o que o sistema atual faz, com arquivo e linha
+## Diferenças em relação ao legado  só em reconstrução: o que o usuário vê hoje e no sistema novo, motivo
+                         e decisão; vão para o documento de requisitos sem a fonte no legado
 ## Regras e condições     RN-nnn, vão para o documento de requisitos
 ## Critérios de aceite    vão para o documento e viram casos CT-nnn
 ## Fora do escopo
@@ -96,6 +100,9 @@ Módulo · Status · Origem (ata ou brainstorm interno) · Tipo · Fonte no lega
 ## Pendências             o que falta do cliente; nunca preenchido por dedução
 ## Plano de implementação arquivos a mudar, dados, assinaturas, testes e ordem dos passos
 ## Tarefas                M07-RF-001-T01…, cada uma com pontos (no máximo 13)</pre>
+
+  <h3>Diferenças em relação ao legado</h3>
+  <p>Ao ler o código do sistema atual, o agente acha defeitos: um filtro que dá erro, itens que somem quando a descrição tem aspas, "Acesso Negado" para quem só pode visualizar. A spec pode propor corrigi-los, mas nunca em silêncio. Cada diferença vira uma linha com o que o usuário vê hoje, o que verá no sistema novo, o motivo e a decisão. Correção de defeito e ajuste simples não precisam de MUD; basta registrar quem aceitou. O que muda escopo, prazo ou custo, ou causa perda de dados, precisa da MUD aprovada. Quem aprova a spec recebe a lista numerada no MR e aceita cada ponto sabendo o que muda. No documento de requisitos, a lista aparece como "diferenças em relação ao sistema atual", sem arquivo, tabela ou trecho de código do legado.</p>
 
   <h2>Duas trilhas de cerimônia</h2>
   <div class="tabela"><table>

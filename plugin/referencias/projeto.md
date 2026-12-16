@@ -28,10 +28,13 @@ Criado por `altis-iniciar`. As skills leem este arquivo antes de qualquer coisa.
 `legado` aponta para o código e a base de referência:
 
 ```json
-"legado": { "repositorio": "<projeto no GitLab ou caminho>", "banco": "<cópia higienizada, só leitura>", "stack": "<tecnologias>", "reversa": "docs/legado/reversa/" }
+"legado": { "repositorio": "<projeto no GitLab ou caminho>", "banco": "<base de referência, só leitura; os dados não saem dela>", "stack": "<tecnologias>", "reversa": "docs/legado/reversa/" }
 ```
 
 `legado.reversa` aponta para a saída do Reversa, quando ele foi usado (ver `reversa.md`).
+
+`legado.banco` serve para ler a estrutura (tabelas, triggers, procedures) e confirmar comportamento. Os dados dele não
+são copiados para testes, protótipos ou evidências, nem anonimizados: os testes usam dados fictícios (princípio 14).
 
 `aprovacao.specBaixoRisco` diz quem aprova a spec de baixo risco: `automatica` (padrão, decisão de dezembro de 2026) ou
 `arquiteto`. A spec de alto impacto vai sempre para o arquiteto. Ver `risco-spec.md`.

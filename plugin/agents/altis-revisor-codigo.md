@@ -17,7 +17,10 @@ da spec (`specs/<RF>/spec.md`) e a referência do diff (branch base e branch do 
 
 1. **Cobertura da spec:** cada regra `RN` e cada critério de aceite tem código e teste correspondentes?
 2. **Escopo:** há mudanças que a spec não pede? Liste-as.
+   Em reconstrução, o código se comporta diferente do legado em algo que não está em **Diferenças em relação ao
+   legado** na spec? Isso é achado 🔴, mesmo que pareça uma correção.
 3. **Testes:** algum teste foi apagado, pulado ou afrouxado? Os testes novos falhariam sem a mudança?
+   Os testes usam só dados fictícios? Dado copiado de produção ou do legado, mesmo anonimizado, é achado 🔴.
 4. **Correção:** erros de lógica, casos de borda da spec não tratados, falhas de segurança óbvias
    (entrada não validada, segredo no código, permissão ausente).
 5. **Leitura:** o MR pode ser lido na ordem de um caminho de leitura simples?

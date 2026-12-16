@@ -3,7 +3,7 @@
 // Base: fluxo de projetos v0.4 (reunião de 25/11/2026), reuniões de 08/12 e de dezembro de 2026 + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
 
 window.ALTIS = {
-  versao: "0.3.1",
+  versao: "0.4.0",
   atualizado: "16/12/2026",
 
   // Ciclo de vida: Concepção (opcional) → Preparação → Sprint → Release. A trilha 4 é futura.
@@ -40,7 +40,7 @@ window.ALTIS = {
       selo: "Desenvolvimento · ciclo contínuo",
       resumo: "Refinamento contínuo em paralelo com especificação, implementação, QA e review.",
       intro: "Executar as entregas conhecidas enquanto as conversas com o cliente detalham o restante. O refinamento é contínuo, roda em paralelo à execução e é conduzido pelo PO ou Scrum Master. A spec nasce de uma ata do cliente ou de um brainstorm interno com a IA e é dividida em tarefas pontuadas (Módulo > Requisito > Tarefa). Nenhum item vai para desenvolvimento sem spec revisada pelos peixinhos; a de baixo risco é aprovada automaticamente, a de alto impacto pelo arquiteto.",
-      nota: "A iniciação não se repete. Mudança de escopo só segue depois da formalização (documento MUD). Trabalhar apenas com informação suficiente, sem completar lacunas por dedução.",
+      nota: "A iniciação não se repete. Mudança de escopo, prazo ou custo, ou que cause perda de dados, só segue depois da formalização (documento MUD); ajuste simples segue registrado na ata e na spec. Trabalhar apenas com informação suficiente, sem completar lacunas por dedução.",
       trilhas: [
         { id: "refinamento", titulo: "Refinamento contínuo", etapas: ["conversar", "especificar", "requisitos-vivos", "item-claro"] },
         { id: "execucao", titulo: "Execução", etapas: ["planejar", "desenvolver", "qa-caderno", "integrar", "liberar-interna", "qa-validar", "concluida", "review", "pacote"] }
@@ -251,9 +251,9 @@ window.ALTIS = {
     },
     "especificar": {
       titulo: "Refinar requisitos e protótipos", tipo: "etapa",
-      descricao: "Detalhar os itens conhecidos com base nos novos acordos ou num brainstorm interno com a IA e atualizar os protótipos. Distinguir esclarecimento de mudança de escopo.",
+      descricao: "Detalhar os itens conhecidos com base nos novos acordos ou num brainstorm interno com a IA e atualizar os protótipos. Distinguir esclarecimento e ajuste simples de mudança de escopo.",
       skill: "altis-especificar", egm: "egm-draft", agentes: ["elefante"],
-      faz: "O elefante escreve ou atualiza a spec do requisito: problema, regras (RN), critérios de aceite, alternativas e plano de implementação com os arquivos a mudar. A entrada é uma ata do cliente ou, sem ata e dentro do escopo, um brainstorm interno com a IA (egm-brainstorm), registrado em docs/brainstorm/. Divide o plano em tarefas pontuadas (tarefa acima de 13 pontos é um requisito e é dividida) e propõe o risco da spec. Mudança de escopo vira um pedido de formalização (MUD) e fica pendente.",
+      faz: "O elefante escreve ou atualiza a spec do requisito: problema, regras (RN), critérios de aceite, alternativas e plano de implementação com os arquivos a mudar. A entrada é uma ata do cliente ou, sem ata e dentro do escopo, um brainstorm interno com a IA (egm-brainstorm), registrado em docs/brainstorm/. Divide o plano em tarefas pontuadas (tarefa acima de 13 pontos é um requisito e é dividida) e propõe o risco da spec. Em reconstrução, lista as diferenças em relação ao legado, com motivo e decisão. Mudança de escopo vira um pedido de formalização (MUD) e fica pendente; ajuste simples não.",
       entradas: "Backlog, documento de requisitos, atas ou brainstorm interno, decisões e mudanças aprovadas.",
       saidas: "Specs mais detalhadas, critérios verificáveis, tarefas pontuadas, risco proposto, protótipos atualizados, pendências explícitas.",
       artefatos: ["Spec do requisito", "MUD (quando houver mudança)"],
@@ -525,8 +525,11 @@ window.ALTIS = {
     ["O método", "Risco da spec", "", "Classificação baixo ou alto de cada spec, por critérios fixos. Baixo risco é aprovado automaticamente depois dos peixinhos; alto impacto vai para o arquiteto."],
     ["Identificadores", "Tarefa", "", "Unidade de trabalho do desenvolvedor dentro de um requisito, como um endpoint ou uma tela, identificada como M01-RF-001-T01. É o que recebe pontos. Acima de 13 pontos, é um requisito e deve ser dividida."],
     ["Plugin e ferramentas", "Reversa", "", "Ferramenta de código aberto que faz a engenharia reversa de um sistema legado e gera specs a partir do código, sem alterá-lo."],
-    ["O método", "Paridade", "", "Em projeto de reconstrução, o sistema novo faz exatamente o que o legado faz. Qualquer diferença é mudança e exige MUD."],
-    ["O método", "Teste de caracterização", "", "Teste que aplica a mesma entrada ao sistema antigo e ao novo e compara os resultados. Prova a paridade."],
+    ["O método", "Paridade", "", "Em projeto de reconstrução, o sistema novo faz o que o legado faz, exceto nas diferenças listadas na spec, cada uma com motivo e decisão."],
+    ["O método", "Diferenças em relação ao legado", "", "Seção da spec de reconstrução com cada ponto em que o sistema novo se comporta diferente do atual, como a correção de um defeito. Vai para o documento de requisitos na linguagem do cliente, sem citar o código antigo."],
+    ["O método", "Ajuste simples", "", "Pedido que muda um detalhe sem mexer no compromisso, como corrigir um defeito do sistema atual, um texto ou um filtro. Fica registrado na ata e na spec, sem MUD."],
+    ["O método", "Dados fictícios", "", "Massa de dados criada para os testes, gerada por script no repositório. Testes, protótipos e evidências nunca usam dados do cliente, nem anonimizados."],
+    ["O método", "Teste de caracterização", "", "Teste que aplica a mesma entrada fictícia ao sistema antigo e ao novo e compara os resultados. Prova a paridade."],
     ["O método", "Piloto", "", "Execução do processo num projeto real para validar skills, gates e documentos antes de adotar em todos."],
     ["Plugin e ferramentas", "Plugin", "", "Pacote instalado no Claude Code ou no Codex com as skills altis-*, os agentes, os templates dos documentos e a ligação com o GitLab."],
     ["Plugin e ferramentas", "Skill", "", "Instrução que o agente segue numa etapa. Por exemplo, altis-especificar escreve a spec de um requisito."],
@@ -560,7 +563,7 @@ window.ALTIS = {
     ["Documentos da Altis", "MAN", "Manual do usuário", "Orienta o usuário nas tarefas previstas para a solução."],
     ["Documentos da Altis", "DEP", "Guia de deploy", "Instalação, disponibilização e atualização da solução."],
     ["Documentos da Altis", "TAG", "Termo de aceite geral", "Registra o aceite global e o encerramento do projeto."],
-    ["Documentos da Altis", "MUD", "Formalização de mudanças", "Registra o pedido de mudança, os impactos, as alternativas e a decisão. Sem MUD aprovado, a mudança não é executada."],
+    ["Documentos da Altis", "MUD", "Formalização de mudanças", "Registra o pedido de mudança (escopo, prazo, custo ou perda de dados), os impactos, as alternativas e a decisão. Sem MUD aprovado, a mudança não é executada. Ajuste simples não precisa de MUD."],
     ["Documentos da Altis", "ENT", "Entregas, versões e testes", "Comunica cada release enviada ao cliente: conteúdo, testes e como avaliar."],
     ["Documentos da Altis", "Revisão documental", "", "O cliente tem 5 dias úteis para revisar cada documento enviado. Aprovação por falta de resposta só vale com acordo expresso registrado."],
     ["Etapas e ambientes", "POC", "Prova de conceito", "Experimento técnico, feito em branch descartável, para testar uma hipótese da análise."],

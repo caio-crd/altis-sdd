@@ -1,6 +1,6 @@
 ---
 name: altis-ata
-description: Transforma a transcrição ou as notas de uma conversa com o cliente em ata, decisões e dúvidas, e classifica cada pedido em esclarecimento, mudança ou dúvida. Use quando a pessoa disser "fazer a ata", "reunião com o cliente", "transcrição da reunião" ou colar notas de uma conversa.
+description: Transforma a transcrição ou as notas de uma conversa com o cliente em ata, decisões e dúvidas, e classifica cada pedido em esclarecimento, ajuste simples, mudança ou dúvida. Use quando a pessoa disser "fazer a ata", "reunião com o cliente", "transcrição da reunião" ou colar notas de uma conversa.
 ---
 
 # altis-ata — ata de análise
@@ -19,12 +19,15 @@ description: Transforma a transcrição ou as notas de uma conversa com o client
    - **decisões** (o que foi acordado, com quem decidiu);
    - **pedidos do cliente**, cada um classificado:
      - **esclarecimento**: detalha algo já acordado → indica o RF afetado;
-     - **mudança**: altera escopo, prazo ou custo → precisa de formalização (MUD) antes de qualquer execução;
+     - **ajuste simples**: muda um detalhe sem mexer no compromisso (corrigir defeito do sistema atual, texto,
+       validação, filtro) → indica o RF afetado e quem aceitou; não precisa de MUD;
+     - **mudança**: altera escopo, prazo ou custo, ou causa perda de dados → precisa de formalização (MUD) antes de
+       qualquer execução;
      - **dúvida**: falta informação → fica pendente com responsável;
    - **pendências** com responsável e prazo, quando ditos na reunião.
 3. Só registre o que foi dito. Onde a transcrição for ambígua, marque "a confirmar" em vez de interpretar.
 4. **Gate: validar ata** (decisão do gerente; a skill recomenda). Se não houver nenhum pedido classificado como
    **mudança**, recomende a publicação. Se houver, destaque isso ao gerente. Publique só após a confirmação dele.
 5. Grave a ata em `docs/atas/AAAA-MM-DD-assunto.md` no repositório e mostre o texto para a pessoa.
-6. **Próximo passo.** Para cada esclarecimento, sugira `altis-especificar` no RF afetado. Para cada mudança, sugira a
+6. **Próximo passo.** Para cada esclarecimento e ajuste simples, sugira `altis-especificar` no RF afetado. Para cada mudança, sugira a
    formalização (documento MUD).

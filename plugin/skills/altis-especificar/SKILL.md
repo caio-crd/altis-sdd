@@ -16,8 +16,13 @@ description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefa
 
 1. **Qual RF.** Identifique o RF pelo ID ou título em `specs/indice.md`. Se for um RF novo, atribua o próximo número
    conforme `ids.md` e confirme com a pessoa.
-2. **Mudança ou esclarecimento?** Se o pedido altera escopo, prazo ou custo e não há MUD autorizado, **pare**: crie só a
-   lista de impactos para a formalização e marque o RF como bloqueado em `specs/indice.md`.
+2. **Esclarecimento, ajuste simples ou mudança?** (princípio 4)
+   - **Esclarecimento** ou **ajuste simples** (corrigir um defeito do sistema atual, um texto, uma validação, um
+     filtro): siga sem MUD e registre a decisão, com quem aceitou, em **Decisões e alternativas** ou, em reconstrução,
+     em **Diferenças em relação ao legado**.
+   - **Mudança** (altera escopo, prazo ou custo, ou causa perda de dados) sem MUD autorizado: **pare**. Crie só a
+     lista de impactos para a formalização e marque o RF como bloqueado em `specs/indice.md`.
+   - Na dúvida, pergunte ao gerente ou ao PO. Não abra MUD por conta própria para um ajuste simples.
 2.1 **Entrada: ata ou brainstorm interno.** A spec parte de uma ata do cliente (`docs/atas/`) ou de um brainstorm interno.
    Sem ata, e com o item dentro do escopo, rode `egm-brainstorm` (`/egm:egm-brainstorm` no Claude Code) com o
    contexto do item e grave o resultado em `docs/brainstorm/AAAA-MM-DD-tema.md`, com quem participou. O campo **Origem**
@@ -32,13 +37,23 @@ description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefa
    as triggers, as procedures e as consultas do RF. Preencha **Fonte no legado** e **Comportamento do legado** com
    citações (arquivo e linha). O que o código não deixa claro vira pergunta em **Pendências** para a referência
    técnica do cliente, nunca suposição.
+   Defeitos achados no legado não são corrigidos em silêncio. Para cada um que a spec propõe corrigir, e para qualquer
+   outro comportamento que o sistema novo terá diferente do atual, escreva uma linha em **Diferenças em relação ao
+   legado** (regras em `referencias/spec.md`): o que o usuário vê hoje, o que verá no sistema novo, o motivo e a
+   decisão. Quando a decisão ainda não existe, pergunte ao cliente pela ata, com a proposta e a opção de manter igual,
+   e deixe a linha "a confirmar" em **Pendências**.
 5. **Conferência da Altis**, antes de entregar:
    - todo critério de aceite é falsificável;
    - toda regra tem ID `RN-nnn` novo ou reutilizado;
    - nada foi deduzido: o que falta está em **Pendências**;
    - o campo **Origem** aponta para atas ou decisões reais;
    - em reconstrução, toda regra cita o trecho do legado e todo critério pode ser verificado comparando legado e
-     sistema novo com a mesma entrada.
+     sistema novo com a mesma entrada;
+   - em reconstrução, todo ponto em que a spec se afasta de **Comportamento do legado** está em **Diferenças em
+     relação ao legado**, com decisão e com um critério de aceite que descreve o resultado novo;
+   - **Descrição**, **Diferenças**, **Regras** e **Critérios** falam do que o usuário vê: arquivo, tabela, trigger,
+     função ou trecho de código só na coluna **Fonte no legado** e em **Comportamento do legado**, que não vão para o
+     cliente.
 5.1 **Tarefas e complexidade.** Divida o plano de implementação em tarefas (`<RF>-T01`…), cada uma uma unidade de trabalho
    do desenvolvedor, e proponha os pontos de cada tarefa (escala em `estimativa.md`). Tarefa acima de 13 pontos é um
    requisito: divida. O campo **Complexidade** da spec é a soma. A equipe ajusta no planejamento. Não use créditos de
