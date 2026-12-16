@@ -1,6 +1,6 @@
 ---
 name: altis-especificar
-description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefante, usando egm-draft e o modelo de spec da Altis. Use quando a pessoa disser "especificar o requisito", "escrever a spec", "refinar o RF", "detalhar o item" ou trouxer um esclarecimento do cliente para um RF.
+description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefante, usando egm-draft e o modelo de spec da Altis, a partir de uma ata do cliente ou de um brainstorm interno com a IA. Divide o requisito em tarefas pontuadas e classifica o risco. Use quando a pessoa disser "especificar o requisito", "escrever a spec", "refinar o RF", "detalhar o item", "brainstorm do requisito" ou trouxer um esclarecimento do cliente para um RF.
 ---
 
 # altis-especificar — spec do requisito (elefante)
@@ -10,7 +10,7 @@ description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefa
 1. Leia `principios.md`, `gates.md` e `projeto.md` em `referencias/` na raiz do plugin
    (Claude Code: `${CLAUDE_PLUGIN_ROOT}/referencias/`; Codex: `../../referencias/` a partir desta skill).
 2. Leia `altis.json` na raiz do projeto. Se não existir, pare e sugira `altis-iniciar`.
-3. Leia `spec.md` e `ids.md` em `referencias/`.
+3. Leia `spec.md`, `ids.md`, `estimativa.md` e `risco-spec.md` em `referencias/`.
 
 ## Passos
 
@@ -18,6 +18,11 @@ description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefa
    conforme `ids.md` e confirme com a pessoa.
 2. **Mudança ou esclarecimento?** Se o pedido altera escopo, prazo ou custo e não há MUD autorizado, **pare**: crie só a
    lista de impactos para a formalização e marque o RF como bloqueado em `specs/indice.md`.
+2.1 **Entrada: ata ou brainstorm interno.** A spec parte de uma ata do cliente (`docs/atas/`) ou de um brainstorm interno.
+   Sem ata, e com o item dentro do escopo, rode `egm-brainstorm` (`/egm:egm-brainstorm` no Claude Code) com o
+   contexto do item e grave o resultado em `docs/brainstorm/AAAA-MM-DD-tema.md`, com quem participou. O campo **Origem**
+   aponta para a ata ou para esse arquivo. Comportamento que o brainstorm criou e o cliente não viu é critério A8 de
+   `risco-spec.md`; o que mudar escopo, prazo ou custo segue o passo 2.
 3. **Contexto do elefante.** Leia a spec atual (se existir), as atas e decisões ligadas ao RF, o protótipo aplicável,
    o documento de arquitetura e o código relevante.
 4. **Rascunho com o EGM.** Chame `egm-draft` (`/egm:egm-draft` no Claude Code; selecione no Codex) pedindo que o
@@ -34,7 +39,12 @@ description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefa
    - o campo **Origem** aponta para atas ou decisões reais;
    - em reconstrução, toda regra cita o trecho do legado e todo critério pode ser verificado comparando legado e
      sistema novo com a mesma entrada.
-5.1 **Complexidade.** Proponha os pontos do requisito (escala em `estimativa.md`) e grave no campo **Complexidade** da spec. A equipe ajusta no planejamento. Não use créditos de IA como medida.
+5.1 **Tarefas e complexidade.** Divida o plano de implementação em tarefas (`<RF>-T01`…), cada uma uma unidade de trabalho
+   do desenvolvedor, e proponha os pontos de cada tarefa (escala em `estimativa.md`). Tarefa acima de 13 pontos é um
+   requisito: divida. O campo **Complexidade** da spec é a soma. A equipe ajusta no planejamento. Não use créditos de
+   IA como medida.
+5.2 **Risco.** Classifique a spec pelos critérios de `risco-spec.md` e preencha o campo **Risco** com os critérios que se
+   aplicam. Na dúvida, alto.
 6. Atualize `specs/indice.md` (status `em revisão`, RNs e pendências) e crie a branch `rf/<RF>-<resumo>`.
 7. **Próximo passo.** `altis-revisar-spec` com o caminho da spec.
 

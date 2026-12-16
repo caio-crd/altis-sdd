@@ -21,7 +21,7 @@
   <div class="grade trio">
     <div class="cartao el"><span class="tag elefante">Elefante</span><h3 style="margin-top:12px">Lembra de tudo</h3><p>É a sessão longa, com todo o contexto do projeto: documento de contratação, atas, decisões, specs e código. Escreve a spec e o design, e trata os achados da revisão. Não escreve código de produção.</p></div>
     <div class="cartao px"><span class="tag peixinho">Peixinhos</span><h3 style="margin-top:12px">Não lembram de nada</h3><p>São agentes novos, sem memória, criados só para uma revisão. Leem apenas o documento e o material de base. O que um peixinho não entende, o desenvolvedor e o cliente também não entenderiam.</p></div>
-    <div class="cartao pe"><span class="tag pessoa">Pessoa</span><h3 style="margin-top:12px">Decide</h3><p>O EGM recomenda, o gate decide. Aprovar a spec, o MR, a release e qualquer mudança de compromisso é sempre de uma pessoa.</p></div>
+    <div class="cartao pe"><span class="tag pessoa">Pessoa</span><h3 style="margin-top:12px">Decide</h3><p>O EGM recomenda, o gate decide. Aprovar a spec de alto impacto, o MR, a release e qualquer mudança de compromisso é de uma pessoa. A spec de baixo risco é aprovada pelo agente depois dos peixinhos (<a href="gates.html#risco">critérios</a>).</p></div>
   </div>
 
   <h2>As skills do EGM</h2>
@@ -54,9 +54,10 @@
   <div class="tabela"><table>
     <thead><tr><th>Etapa do processo</th><th>Skill do EGM</th><th>Skill da Altis</th><th>Gate</th></tr></thead>
     <tbody>
+      <tr><td>Concepção</td><td><code>egm-brainstorm</code></td><td><code>altis-conceber</code></td><td>Concepção suficiente (gerente e arquiteto)</td></tr>
       <tr><td>Análise inicial</td><td><code>egm-brainstorm</code></td><td><code>altis-analisar</code></td><td>Saídas suficientes (gerente e arquiteto)</td></tr>
-      <tr><td>Refinar requisitos</td><td><code>egm-draft</code></td><td><code>altis-especificar</code></td><td>—</td></tr>
-      <tr><td>Item suficientemente claro?</td><td><code>egm-review</code> e <code>egm-resolve</code></td><td><code>altis-revisar-spec</code></td><td>Aprovar a spec (arquiteto)</td></tr>
+      <tr><td>Refinar requisitos</td><td><code>egm-draft</code>; <code>egm-brainstorm</code> no brainstorm interno, sem ata</td><td><code>altis-especificar</code></td><td>—</td></tr>
+      <tr><td>Item suficientemente claro?</td><td><code>egm-review</code> e <code>egm-resolve</code></td><td><code>altis-revisar-spec</code></td><td>Aprovar a spec (agente se baixo risco; arquiteto se alto)</td></tr>
       <tr><td>Preparação técnica</td><td><code>egm-draft</code> e <code>egm-review</code></td><td><code>altis-arquitetura</code></td><td>Aprovar arquitetura (arquiteto)</td></tr>
       <tr><td>Desenvolvimento de bug ou ajuste pequeno</td><td><code>egm-lite</code></td><td><code>altis-desenvolver</code></td><td>Aprovar o MR (segundo desenvolvedor)</td></tr>
     </tbody>

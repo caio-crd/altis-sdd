@@ -23,7 +23,10 @@ description: Implementa uma spec aprovada com o agente desenvolvedor, testes pri
 
 1. **Spec aprovada.** Confirme em `specs/indice.md` que o RF está `aprovada`. Se não estiver, pare e indique
    `altis-revisar-spec`. Bug do QA ou do cliente: use `egm-lite` em vez da spec completa e siga do passo 4.
-2. **Branch.** Crie ou atualize `rf/<RF>-<resumo>` a partir da branch base de `altis.json`.
+1.1 **Tarefa.** Trabalhe uma tarefa por vez (`<RF>-T01`…, seção **Tarefas** da spec), na ordem do plano. Se o RF tem uma
+   tarefa só, a tarefa é o RF.
+2. **Branch.** Crie ou atualize `rf/<RF>-T<nn>-<resumo>` (ou `rf/<RF>-<resumo>` para RF de uma tarefa) a partir da
+   branch base de `altis.json`.
 3. **Autonomia.** Pergunte à pessoa como ela quer conduzir:
    - **supervisionada**: a pessoa revisa cada passo do plano;
    - **autopilot**: o agente segue o plano inteiro e entrega no fim.
