@@ -13,11 +13,29 @@
     <h1>Gates</h1>
     <p class="lead" id="lead"></p>
   </section>
-  <div class="aviso">Hoje toda decisão de gate é de uma pessoa. As skills conferem a evidência (pipeline verde, caderno aprovado, checklist completa) e recomendam. Os quatro gates marcados como “Agente com evidência” são candidatos a passar para um agente na fábrica semiautônoma, depois do piloto e de uma decisão da gestão.</div>
+  <div class="aviso">Quase todo gate é decidido por uma pessoa: as skills conferem a evidência (pipeline verde, caderno aprovado, checklist completa) e recomendam. A exceção, decidida na reunião de dezembro de 2026 e em teste no piloto, é a <b>spec de baixo risco</b>, aprovada pelo agente depois da revisão dos peixinhos. Os outros gates marcados como “Agente com evidência” são candidatos a passar para um agente na fábrica semiautônoma, depois do piloto e de uma decisão da gestão.</div>
   <div class="tabela"><table>
     <thead><tr><th>Fase</th><th>Gate</th><th>Etapa</th><th>Quem decide hoje</th><th>Na fábrica semiautônoma</th></tr></thead>
     <tbody id="linhas"></tbody>
   </table></div>
+
+  <h2 id="risco">Risco da spec: quando a aprovação é automática</h2>
+  <p>Revisar à mão toda spec gerada pela IA é lento e não escala. Por isso cada spec recebe um risco. Quem escreve a spec (<code>altis-especificar</code>) propõe; depois dos peixinhos, <code>altis-revisar-spec</code> confere. <b>Basta um critério para a spec ser de alto impacto</b>, e na dúvida ela é de alto impacto. Só o arquiteto pode rebaixar.</p>
+  <div class="tabela"><table>
+    <thead><tr><th>#</th><th>Alto impacto quando a spec…</th><th>Exemplo</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>nasce de uma mudança de escopo (MUD) ou, em reconstrução, diverge do legado</td><td>Regra de cálculo diferente do sistema atual</td></tr>
+      <tr><td>A2</td><td>mexe na arquitetura: componente, serviço, integração externa, dependência nova ou RNF</td><td>Integração com o ERP do cliente</td></tr>
+      <tr><td>A3</td><td>altera dados existentes: migração, remoção ou mudança de tipo de coluna, trigger, procedure</td><td>Mudar a chave de uma tabela</td></tr>
+      <tr><td>A4</td><td>toca segurança ou dados sensíveis: autenticação, permissões, dados pessoais (LGPD)</td><td>Novo perfil de acesso</td></tr>
+      <tr><td>A5</td><td>envolve dinheiro, fiscal ou contrato</td><td>Desconto por volume, imposto</td></tr>
+      <tr><td>A6</td><td>muda uma regra compartilhada por outros requisitos ou um contrato público (API, arquivo trocado)</td><td>Alterar uma RN usada em três RFs</td></tr>
+      <tr><td>A7</td><td>é grande: o requisito soma mais de 13 pontos, ou uma tarefa tem 8 ou mais</td><td>—</td></tr>
+      <tr><td>A8</td><td>veio de brainstorm interno e cria comportamento que o cliente não viu</td><td>Funcionalidade sugerida pela IA</td></tr>
+      <tr><td>A9</td><td>saiu da revisão com dúvida: achado contestado, peixinho que não entendeu, pendência aberta</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:16px"><b>Baixo risco</b> é a spec sem nenhum desses critérios: uma tela de cadastro ou listagem num módulo existente, um filtro, um campo novo sem migração, uma validação, um relatório que só lê dados. Ela é aprovada pelo agente, que registra no MR os critérios conferidos e faz o merge. O projeto pode desligar a aprovação automática em <code>altis.json</code>, e o arquiteto vê no planejamento da sprint a lista das specs aprovadas automaticamente e pode reabrir qualquer uma. Os critérios são a primeira versão e serão calibrados com os bugs que aparecerem. Fonte: <a href="https://github.com/caio-crd/altis-sdd/blob/main/plugin/referencias/risco-spec.md"><code>risco-spec.md</code></a>.</p>
 </main>
 <script src="assets/dados.js"></script>
 <script src="assets/site.js"></script>
@@ -25,7 +43,7 @@
   var g = todosGates();
   var dentro = g.filter(function (x) { return x.etapa.tipo !== "fora"; });
   var agentes = dentro.filter(function (x) { return x.etapa.gate.alvo === "agente"; }).length;
-  document.getElementById("lead").textContent = "Do projeto aprovado até a homologação do cliente há " + dentro.length +
+  document.getElementById("lead").textContent = "Da Concepção até a homologação do cliente há " + dentro.length +
     " gates. Na fábrica semiautônoma, " + (dentro.length - agentes) + " continuam com uma pessoa e " + agentes +
     " passam a ser decididos por agentes com evidência.";
   document.getElementById("linhas").innerHTML = g.map(function (x) {

@@ -1,6 +1,6 @@
 ---
 name: altis-revisar-spec
-description: Revisa a spec de um requisito com peixinhos sem contexto (egm-review e egm-resolve) e abre o MR da spec para o arquiteto aprovar. Use quando a pessoa disser "revisar a spec", "o item está claro?", "passar pelos peixinhos" ou depois de altis-especificar.
+description: Revisa a spec de um requisito com peixinhos sem contexto (egm-review e egm-resolve), confere o risco, aprova automaticamente a spec de baixo risco e manda a de alto impacto para o arquiteto. Use quando a pessoa disser "revisar a spec", "o item está claro?", "passar pelos peixinhos" ou depois de altis-especificar.
 ---
 
 # altis-revisar-spec — revisão pelos peixinhos
@@ -10,6 +10,7 @@ description: Revisa a spec de um requisito com peixinhos sem contexto (egm-revie
 1. Leia `principios.md`, `gates.md` e `projeto.md` em `referencias/` na raiz do plugin
    (Claude Code: `${CLAUDE_PLUGIN_ROOT}/referencias/`; Codex: `../../referencias/` a partir desta skill).
 2. Leia `altis.json` na raiz do projeto. Se não existir, pare e sugira `altis-iniciar`.
+3. Leia `risco-spec.md` em `referencias/`.
 
 ## Passos
 
@@ -28,8 +29,17 @@ description: Revisa a spec de um requisito com peixinhos sem contexto (egm-revie
    contexto não substitui os peixinhos.
 4. **MR da spec.** Faça commit de `specs/<RF>/` e de `specs/indice.md` e abra um MR em rascunho pelo MCP `gitlab`:
    título `spec: <RF> — <título>`, descrição com o resumo da revisão e os achados resolvidos e contestados.
-5. **Gate: aprovar a spec do item** (arquiteto). Com pendência bloqueante aberta, o MR fica em rascunho e o item volta
-   para o refinamento até a resposta. Peça a revisão do arquiteto definido em `altis.json`. A skill nunca
-   aprova nem faz merge. Depois da aprovação, marque o RF como `aprovada` em `specs/indice.md`.
-6. **Próximo passo.** RF aprovado entra no planejamento da sprint e na atualização do documento de requisitos e do
+5. **Risco.** Confira o campo **Risco** contra os critérios A1 a A9 de `risco-spec.md`, agora com os relatórios dos
+   peixinhos. Corrija para cima se algum critério se aplica; nunca rebaixe sozinho. Aplique o rótulo `risco::baixo` ou
+   `risco::alto` na issue do RF.
+6. **Gate: aprovar a spec do item.**
+   - **Baixo risco**, peixinhos sem achado aberto, sem pendência e `aprovacao.specBaixoRisco` igual a `automatica` em
+     `altis.json`: a skill aprova. No MR, marque o RF como `aprovada` na spec e em `specs/indice.md` (com a nota
+     `automática`) e registre em `docs/historico.md`. Comente a classificação e os critérios conferidos, tire o MR do
+     rascunho e faça o merge.
+   - **Alto impacto**, ou `specBaixoRisco` igual a `arquiteto`: peça a revisão do arquiteto definido em `altis.json`.
+     A skill não aprova nem faz merge. Depois da aprovação, marque o RF como `aprovada`.
+   - Com pendência bloqueante aberta, o MR fica em rascunho e o item volta para o refinamento até a resposta, em
+     qualquer risco.
+7. **Próximo passo.** RF aprovado entra no planejamento da sprint e na atualização do documento de requisitos e do
    caderno de testes.

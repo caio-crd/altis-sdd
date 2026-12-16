@@ -1,8 +1,9 @@
 # Plugin Altis SDD
 
 Plugin do processo SDD da Altis Lab+ para **Claude Code** e **Codex**. Ele conduz cada requisito do projeto aprovado até
-a homologação do cliente: a spec é escrita pelo elefante, revisada por peixinhos sem contexto, aprovada por uma pessoa e
-só então implementada.
+a homologação do cliente, no ciclo **Concepção (opcional) → Preparação → Sprint → Release**: a spec é escrita pelo
+elefante, revisada por peixinhos sem contexto, aprovada (automaticamente se o risco for baixo, pelo arquiteto se for
+alto) e só então implementada, tarefa por tarefa.
 
 O processo completo está em https://caio-crd.github.io/altis-sdd/.
 
@@ -37,19 +38,20 @@ Configure os MCPs conforme [mcp-ferramentas.md](mcp-ferramentas.md#codex).
 
 ## Começando
 
-Num projeto novo, peça "iniciar projeto" (`altis-iniciar`). Num projeto em andamento, pergunte "onde estou?" (`altis`).
+Num projeto com requisitos ainda imaturos, comece pela Concepção (`altis-conceber`). Num projeto aprovado, peça "iniciar projeto" (`altis-iniciar`). Num projeto em andamento, pergunte "onde estou?" (`altis`).
 
 ## Skills
 
 | Skill | Etapa do fluxo | Gate que respeita |
 | --- | --- | --- |
 | `altis` | Guia: em que etapa o projeto está e qual skill usar | — |
+| `altis-conceber` | Concepção (antes do TAP), com `egm-brainstorm` e Reversa no legado | Concepção suficiente (gerente e arquiteto) |
 | `altis-iniciar` | Projeto aprovado | Confirmar documento de contratação (gerente) |
 | `altis-analisar` | Análise inicial, com `egm-brainstorm` | — |
 | `altis-prontidao` | Saídas iniciais suficientes · base para a primeira sprint | Gerente e arquiteto · agente com evidência |
 | `altis-ata` | Conversar com o cliente | Validar ata (agente; gerente se houver mudança) |
-| `altis-especificar` | Refinar requisitos, com `egm-draft` | Mudança de escopo (cliente) |
-| `altis-revisar-spec` | Item suficientemente claro?, com `egm-review` e `egm-resolve` | Aprovar a spec (arquiteto) |
+| `altis-especificar` | Refinar requisitos a partir de ata ou brainstorm interno, com `egm-draft`; tarefas e risco | Mudança de escopo (cliente) |
+| `altis-revisar-spec` | Item suficientemente claro?, com `egm-review` e `egm-resolve` | Aprovar a spec: agente se baixo risco, arquiteto se alto |
 | `altis-desenvolver` | Desenvolvimento | — |
 | `altis-mr` | Integrar em desenvolvimento | Aprovar o MR (segundo desenvolvedor) |
 | `altis-liberar` | Liberar para homologação interna | Gerente e QA; a skill confere a evidência |
@@ -95,5 +97,6 @@ Os peixinhos que revisam specs (compreensão, crítico, prontidão para implemen
 
 ## Referências
 
-Regras que todas as skills seguem, em [`referencias/`](referencias): princípios, gates, IDs, modelo de spec,
+Regras que todas as skills seguem, em [`referencias/`](referencias): princípios, gates, risco da spec, hierarquia e
+estimativa, IDs, modelo de spec, análise técnica da Concepção, Reversa,
 estrutura do projeto (`altis.json`), documentos e GitLab (código, issues e pipelines). Ferramentas e MCPs em [mcp-ferramentas.md](mcp-ferramentas.md).

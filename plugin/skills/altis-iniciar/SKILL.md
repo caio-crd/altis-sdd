@@ -14,7 +14,10 @@ Leia `principios.md` e `projeto.md` em `referencias/` na raiz do plugin
    Se a pessoa só tiver um link, registre o link em `altis.json` e peça uma cópia para a pasta.
 2. **Dados do projeto.** Pergunte, numa única mensagem, o que não estiver no documento: sigla do projeto (usada nos IDs,
    por exemplo `TUTUBE`), nome, cliente, projeto no GitLab.com, branch base, branches dos ambientes e nomes dos papéis
-   (gerente, arquiteto, PO ou Scrum Master, QA, design). Campos sem resposta ficam vazios.
+   (gerente, arquiteto, PO ou Scrum Master, QA, design) e quem aprova a spec de baixo risco (`aprovacao.specBaixoRisco`,
+   padrão `automatica`; ver `risco-spec.md`). Campos sem resposta ficam vazios.
+2.1 **Concepção.** Se houve Concepção, mova a pasta `docs/concepcao/` (atas e análise técnica) para o repositório do
+   projeto sem editar e use a análise técnica para preencher o que der dos dados acima.
 3. **Estrutura.** Crie `altis.json`, `docs/projeto/`, `docs/atas/`, `docs/decisoes/`, `docs/historico.md` e `specs/indice.md`
    conforme `projeto.md`. Mostre a árvore criada antes de gravar e grave só com a confirmação.
 4. **Gate: confirmar documento de contratação.** Registre em `docs/historico.md` quem confirmou e quando. A skill não
