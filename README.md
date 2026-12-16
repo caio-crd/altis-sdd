@@ -2,17 +2,17 @@
 
 Processo de desenvolvimento orientado a especificação (SDD) da Altis Lab+, do projeto aprovado à homologação do cliente.
 
-O processo mantém as três fases do fluxo de projetos da Altis (início e preparação, ciclo da sprint, versão) e usa o
-[Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) do Google dentro delas: cada requisito é
-especificado por um agente com contexto (elefante), revisado por agentes sem contexto (peixinhos) e aprovado por uma
-pessoa antes de virar código.
+O ciclo de vida é **Concepção (opcional, antes do TAP) → Preparação → Sprint → Release**, e o processo usa o
+[Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) do Google dentro dele: cada requisito é
+especificado por um agente com contexto (elefante), revisado por agentes sem contexto (peixinhos) e aprovado antes de
+virar código, automaticamente se o risco for baixo e pelo arquiteto se for alto.
 
 ## Conteúdo
 
 | Pasta | O que tem | Situação |
 | --- | --- | --- |
-| `docs/` | Site do processo (GitHub Pages) | Proposta v0.2.0 |
-| `plugin/` | Plugin para Claude Code e Codex: skills `altis-*`, agentes, MCP do GitLab | v0.2.0 |
+| `docs/` | Site do processo (GitHub Pages) | Proposta v0.3.0 |
+| `plugin/` | Plugin para Claude Code e Codex: skills `altis-*`, agentes, MCP do GitLab | v0.3.0 |
 | `plugin/templates/` | Os 13 documentos da Altis em markdown | v0.2.0 |
 | `plugin/scripts/` | Geração de PDF e DOCX no layout da Altis e compilação do documento de requisitos | v0.2.0 |
 | `plugin/ci/` | Job do GitLab CI que gera os documentos | v0.2.0 |

@@ -185,3 +185,4 @@ section { margin-bottom: 16px; }
 .diag-fig figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
 .leg { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 8px 0 16px; }
 .leg .laco { color: var(--peixinho); font-weight: 600; }
+.diag .n.opc { stroke-dasharray: 3 3; }

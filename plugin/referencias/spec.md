@@ -9,13 +9,17 @@ As seções até **Pendências** alimentam o documento de requisitos e o caderno
 
 - Módulo: M02 — Catálogo e permissões
 - Status: rascunho | em revisão | aprovada | implementada
-- Origem: <atas, decisões e documentos que sustentam o requisito, com link>
+- Origem: <atas do cliente ou brainstorm interno (docs/brainstorm/), decisões e documentos que sustentam o requisito, com link>
 - Tipo: novo | mudança (MUD-<PROJETO>-nnn) | correção
 - Fonte no legado: <só em projeto de reconstrução: arquivos, triggers, procedures e telas do legado, com caminho>
 
 ## Complexidade
 
-`pontos_ia: <1|2|3|5|8|13>` · `pontos_final: <preenchido no planejamento>` · justificativa em uma linha.
+`pontos_ia: <soma das tarefas>` · `pontos_final: <preenchido no planejamento>` · justificativa em uma linha.
+
+## Risco
+
+`risco: baixo | alto` · critérios de `risco-spec.md` que se aplicam (A1 a A9) ou "nenhum" · justificativa em uma linha.
 
 ## Descrição
 <o que o requisito permite ao usuário, em 2 a 4 frases, na linguagem do documento de requisitos>
@@ -50,9 +54,22 @@ trigger, procedure, consulta). Fica no repositório e não vai para o documento 
 <pontos de teste, um por critério de aceite, escritos antes do código>
 ### Ordem dos passos
 1. <passo pequeno, verificável>
+
+## Tarefas
+| ID | Tarefa | Passos do plano | pontos_ia | pontos_final |
+| --- | --- | --- | --- | --- |
+| M02-RF-005-T01 | <unidade de trabalho do desenvolvedor, por exemplo um endpoint> | 1, 2 | 3 | |
 ```
 
 ## Regras
+
+- **Origem.** A entrada da spec é uma **ata** de conversa com o cliente (`docs/atas/`) ou um **brainstorm interno** com a
+  IA (`egm-brainstorm`, registrado em `docs/brainstorm/AAAA-MM-DD-tema.md`). Brainstorm detalha o que já está no
+  escopo; comportamento novo, que o cliente não viu, deixa a spec de alto impacto (critério A8 de `risco-spec.md`) e,
+  se mudar escopo, prazo ou custo, exige MUD.
+- **Tarefas.** Cada tarefa cobre passos do plano de implementação e tem no máximo 13 pontos. Acima disso, divida (ver
+  `estimativa.md`). A seção **Tarefas** fica fora do documento de requisitos, como o plano.
+- **Risco.** O campo **Risco** decide quem aprova a spec: agente (baixo) ou arquiteto (alto). Ver `risco-spec.md`.
 
 - Em projeto de reconstrução (`"tipo": "reconstrucao"` em `altis.json`), a fonte da verdade é o comportamento do
   legado. Cada regra cita o trecho do legado que a sustenta, e cada critério de aceite é verificável por um teste de

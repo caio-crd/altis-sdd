@@ -1,19 +1,32 @@
 // Dados do processo SDD da Altis Lab+.
 // Fonte única do site: fases, etapas, gates, papéis, agentes, documentos e ferramentas.
-// Base: fluxo de projetos v0.4 (reunião de 25/11/2026) + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
+// Base: fluxo de projetos v0.4 (reunião de 25/11/2026), reuniões de 08/12 e de dezembro de 2026 + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
 
 window.ALTIS = {
-  versao: "0.2.4",
-  atualizado: "08/12/2026",
+  versao: "0.3.0",
+  atualizado: "16/12/2026",
 
+  // Ciclo de vida: Concepção (opcional) → Preparação → Sprint → Release. A trilha 4 é futura.
   fases: [
+    {
+      id: "concepcao",
+      numero: 0,
+      titulo: "Concepção",
+      selo: "Pré-projeto · opcional",
+      resumo: "Atas de reunião viram uma análise técnica que alimenta o TAP. Para projetos com requisitos imaturos.",
+      intro: "Muitos projetos chegam sem requisitos claros, e a análise inicial exige um TAP assinado. A Concepção resolve isso: antes do TAP, as reuniões com o cliente viram atas, e o elefante transforma as atas numa análise técnica com escopo, módulos candidatos, direção técnica, estimativa macro, riscos e dúvidas. Quando o projeto parte de um sistema legado sem documentação, o Reversa extrai módulos e regras do código.",
+      nota: "Projeto com requisitos claros pula esta fase e começa na Preparação. A Concepção não cria IDs definitivos nem issues: eles nascem na análise inicial, depois do TAP.",
+      trilhas: [
+        { id: "concepcao", titulo: "Da ata à análise técnica", etapas: ["atas-concepcao", "reversa", "analise-tecnica", "concepcao-suficiente", "insumos-tap"] }
+      ]
+    },
     {
       id: "inicio",
       numero: 1,
-      titulo: "Início e preparação",
-      selo: "Iniciação · acontece uma vez",
+      titulo: "Preparação",
+      selo: "Abertura · acontece uma vez",
       resumo: "Documento aprovado, kickoff, TAP e base inicial para desenvolver.",
-      intro: "Abrir o projeto a partir de um documento aprovado, formalizar os alinhamentos no TAP e preparar uma base suficiente para começar. Aqui nasce o elefante do projeto: a sessão que guarda o contexto e passa a ser a memória do projeto.",
+      intro: "Abrir o projeto a partir de um documento aprovado, formalizar os alinhamentos no TAP (com a análise técnica da Concepção, quando houve) e preparar uma base suficiente para começar. Aqui nasce o elefante do projeto: a sessão que guarda o contexto e passa a ser a memória do projeto.",
       nota: "A saída é uma base suficiente, não um backlog completo. Depois que as sprints começam, o detalhamento continua no ciclo de desenvolvimento, sem voltar à iniciação.",
       trilhas: [
         { id: "abertura", titulo: "Abertura e descoberta", etapas: ["aprovado", "kickoff", "analise", "poc", "saidas", "base-inicial"] },
@@ -23,10 +36,10 @@ window.ALTIS = {
     {
       id: "sprint",
       numero: 2,
-      titulo: "Ciclo da sprint",
+      titulo: "Sprint",
       selo: "Desenvolvimento · ciclo contínuo",
       resumo: "Refinamento contínuo em paralelo com especificação, implementação, QA e review.",
-      intro: "Executar as entregas conhecidas enquanto as conversas com o cliente detalham o restante. O refinamento é contínuo, roda em paralelo à execução e é conduzido pelo PO ou Scrum Master. A sprint puxa só itens refinados e pontuados, e nenhum item vai para desenvolvimento sem spec revisada pelos peixinhos.",
+      intro: "Executar as entregas conhecidas enquanto as conversas com o cliente detalham o restante. O refinamento é contínuo, roda em paralelo à execução e é conduzido pelo PO ou Scrum Master. A spec nasce de uma ata do cliente ou de um brainstorm interno com a IA e é dividida em tarefas pontuadas (Módulo > Requisito > Tarefa). Nenhum item vai para desenvolvimento sem spec revisada pelos peixinhos; a de baixo risco é aprovada automaticamente, a de alto impacto pelo arquiteto.",
       nota: "A iniciação não se repete. Mudança de escopo só segue depois da formalização (documento MUD). Trabalhar apenas com informação suficiente, sem completar lacunas por dedução.",
       trilhas: [
         { id: "refinamento", titulo: "Refinamento contínuo", etapas: ["conversar", "especificar", "requisitos-vivos", "item-claro"] },
@@ -36,7 +49,7 @@ window.ALTIS = {
     {
       id: "versao",
       numero: 3,
-      titulo: "Versão até a homologação do cliente",
+      titulo: "Release",
       selo: "Entrega · a cada release",
       resumo: "Release aprovada internamente, disponibilizada e testada pelo cliente.",
       intro: "Receber uma release aprovada internamente, disponibilizá-la na homologação do cliente e obter a validação. A entrega é por release testável, não por tarefa nem por sprint. O processo automatizado termina aqui.",
@@ -50,9 +63,9 @@ window.ALTIS = {
       id: "existentes",
       numero: 4,
       titulo: "Integração de projetos existentes",
-      selo: "Futura · ainda não definida",
+      selo: "Futura · em desenho",
       resumo: "Trazer ao processo um projeto que já existe, sem documento de contratação novo.",
-      intro: "Quarta trilha prevista pela equipe: levar um projeto em andamento para o processo SDD. Ainda não tem etapas definidas; o piloto do NSALES, uma reconstrução com paridade, ajuda a desenhá-la.",
+      intro: "Quarta trilha prevista pela equipe: levar um projeto em andamento para o processo SDD. Ainda não tem etapas definidas. A ferramenta escolhida para o inventário é o Reversa, que faz a engenharia reversa do código sem documentação e gera módulos e requisitos; o candidato ao primeiro uso é o MaxTrack, um sistema .NET MVC dos anos 2000. O piloto do NSALES, uma reconstrução com paridade, também ajuda a desenhá-la.",
       nota: "Fora do escopo desta versão. Os projetos de reconstrução já são atendidos pelas fases 1 a 3, com o campo tipo reconstrucao.",
       trilhas: [
         { id: "fora", titulo: "A definir", etapas: ["integrar-existentes"] }
@@ -63,12 +76,65 @@ window.ALTIS = {
   // tipo: etapa | decisao | marco | opcional | fora
   // gate.hoje = quem decide hoje; gate.alvo = alvo na fábrica semiautônoma ("pessoa" | "agente")
   etapas: {
+    "atas-concepcao": {
+      titulo: "Reuniões de concepção", tipo: "etapa",
+      descricao: "Conversar com o cliente sobre o problema, o objetivo e o que ele imagina, antes de existir TAP. Cada reunião vira uma ata.",
+      skill: "altis-ata", egm: null, agentes: ["elefante"],
+      faz: "Transforma a transcrição ou as notas de cada reunião em ata, com decisões e dúvidas. As atas são a entrada da Concepção.",
+      entradas: "Reuniões com o cliente (transcrição ou notas) e documentos que ele enviou.",
+      saidas: "Atas de concepção.",
+      artefatos: ["Atas de concepção"],
+      onde: "docs/concepcao/atas/ no repositório (ou numa pasta de trabalho, se o repositório ainda não existe)",
+      gate: null
+    },
+    "reversa": {
+      titulo: "Engenharia reversa do legado", tipo: "opcional",
+      descricao: "Quando o projeto parte de um sistema sem documentação, extrair do código os módulos, as regras e os fluxos que ele já tem.",
+      skill: null, egm: null, agentes: [],
+      faz: "O Reversa roda numa cópia do legado, com agentes que leem o código e geram specs rastreáveis em _reversa_sdd/, sem alterar o sistema. A Altis usa essa saída como candidatos a módulos e requisitos, nunca como spec aprovada.",
+      entradas: "Cópia do código legado, versionada.",
+      saidas: "Módulos, regras e fluxos extraídos, com o arquivo e a linha de origem.",
+      artefatos: ["Saída do Reversa"],
+      onde: "docs/legado/reversa/ no repositório",
+      gate: null
+    },
+    "analise-tecnica": {
+      titulo: "Análise técnica", tipo: "etapa",
+      descricao: "Transformar as atas (e, no legado, a saída do Reversa) numa análise técnica: escopo, módulos candidatos, direção técnica, estimativa macro, riscos e dúvidas.",
+      skill: "altis-conceber", egm: "egm-brainstorm", agentes: ["elefante", "peixinho-compreensao"],
+      faz: "O elefante faz o brainstorm técnico com as atas, compara alternativas e escreve a análise técnica, marcando a maturidade de cada módulo. Um peixinho lê só a análise e tenta explicar o projeto de volta. Não escreve código nem cria requisitos definitivos.",
+      entradas: "Atas de concepção, documentos do cliente, saída do Reversa quando houver.",
+      saidas: "Análise técnica com escopo, módulos e requisitos candidatos, direção técnica, estimativa macro em pontos, riscos, hipóteses para POC e dúvidas.",
+      artefatos: ["Análise técnica"],
+      onde: "docs/concepcao/analise-tecnica.md",
+      gate: null
+    },
+    "concepcao-suficiente": {
+      titulo: "Concepção suficiente?", tipo: "decisao",
+      descricao: "Decidir se a análise técnica basta para escrever a proposta ou o TAP, ou se é preciso outra rodada com o cliente.",
+      skill: "altis-conceber", egm: null, agentes: [],
+      faz: "A skill apresenta a análise técnica, as dúvidas que bloqueiam o TAP e a recomendação, e para. Quem decide é o gerente com o arquiteto.",
+      entradas: "Análise técnica e dúvidas abertas.",
+      saidas: "Decisão: seguir para a proposta e o TAP, nova rodada com o cliente, ou arquivar.",
+      artefatos: [],
+      onde: "Fim da análise técnica",
+      gate: { nome: "Concepção suficiente", hoje: "Gerente e arquiteto", alvo: "pessoa" }
+    },
+    "insumos-tap": {
+      titulo: "Insumos para o TAP", tipo: "marco",
+      descricao: "A análise técnica alimenta a proposta (quando ainda não existe) e o TAP oficial.",
+      skill: null, egm: null, agentes: [],
+      faz: "Marco: o gerente leva a seção O que vai para o TAP para a proposta e para o TAP. Com o contrato aprovado, altis-iniciar importa docs/concepcao/ e a Preparação começa.",
+      entradas: "Análise técnica aceita.",
+      saidas: "Escopo, limites, premissas e marcos para o TAP.",
+      artefatos: [], onde: "docs/concepcao/", gate: null
+    },
     "aprovado": {
       titulo: "Projeto aprovado", tipo: "marco",
       descricao: "Início a partir de um documento aprovado: PTEC, proposta comercial (PECOM) ou plano de trabalho.",
       skill: "altis-iniciar", egm: null, agentes: [],
       faz: "Abre o projeto no GitLab (repositório e issues) e importa o documento de contratação como referência somente leitura.",
-      entradas: "Aprovação de um dos documentos de contratação.",
+      entradas: "Aprovação de um dos documentos de contratação; a análise técnica da Concepção, quando houve.",
       saidas: "Projeto aberto, documento de contratação em docs/origem/.",
       artefatos: ["Documento de contratação (PTEC, PECOM ou plano de trabalho)"],
       onde: "docs/origem/ no repositório (o original fica com o gerente)",
@@ -79,7 +145,7 @@ window.ALTIS = {
       descricao: "Apresentar escopo macro e calendário, ajustar os alinhamentos considerando o prazo contratado e formalizar a abertura.",
       skill: "altis-documento", egm: null, agentes: ["elefante"],
       faz: "Rascunha o TAP, o plano de execução e o plano de risco a partir do documento aprovado e da ata do kickoff (altis-ata), e gera os PDFs no layout da Altis.",
-      entradas: "Documento aprovado com escopo e prazo contratados.",
+      entradas: "Documento aprovado com escopo e prazo contratados e, quando houve Concepção, a análise técnica.",
       saidas: "TAP oficializado, apresentação, ata, calendário inicial, plano de execução e plano de risco iniciais.",
       artefatos: ["TAP", "PE", "PR"],
       onde: "docs/projeto/ no repositório; ata em docs/atas/",
@@ -89,8 +155,8 @@ window.ALTIS = {
       titulo: "Análise inicial", tipo: "etapa",
       descricao: "Entender necessidades com o cliente e discutir requisitos, componentes, tecnologias e alternativas. Orientar a POC e incorporar seus resultados.",
       skill: "altis-analisar", egm: "egm-brainstorm", agentes: ["elefante"],
-      faz: "Conduz a entrevista em rodadas com resposta recomendada, registra decisões e dúvidas e monta o backlog inicial por módulo (M01, M02…). Não escreve código.",
-      entradas: "Documento de contratação, TAP, ata do kickoff, informações do cliente, resultados da POC.",
+      faz: "Conduz a entrevista em rodadas com resposta recomendada, registra decisões e dúvidas e monta o backlog inicial por módulo (M01, M02…) com os requisitos conhecidos. Se houve Concepção, parte da análise técnica em vez de recomeçar. Em reconstrução de legado, lê a saída do Reversa. Não escreve código.",
+      entradas: "Documento de contratação, TAP, ata do kickoff, análise técnica da Concepção, saída do Reversa, informações do cliente, resultados da POC.",
       saidas: "Backlog inicial em construção, decisões técnicas, dúvidas e hipóteses para a POC.",
       artefatos: ["Backlog inicial", "Decisões (docs/decisoes/)"],
       onde: "Issues do GitLab (backlog) + docs/decisoes/ no repositório",
@@ -185,11 +251,11 @@ window.ALTIS = {
     },
     "especificar": {
       titulo: "Refinar requisitos e protótipos", tipo: "etapa",
-      descricao: "Detalhar os itens conhecidos com base nos novos acordos e atualizar os protótipos. Distinguir esclarecimento de mudança de escopo.",
+      descricao: "Detalhar os itens conhecidos com base nos novos acordos ou num brainstorm interno com a IA e atualizar os protótipos. Distinguir esclarecimento de mudança de escopo.",
       skill: "altis-especificar", egm: "egm-draft", agentes: ["elefante"],
-      faz: "O elefante escreve ou atualiza a spec do requisito: problema, regras (RN), critérios de aceite, alternativas e plano de implementação com os arquivos a mudar. Estima a complexidade em pontos, que o time ajusta no planejamento. Mudança de escopo vira um pedido de formalização (MUD) e fica pendente.",
-      entradas: "Backlog, documento de requisitos, atas, decisões e mudanças aprovadas.",
-      saidas: "Specs mais detalhadas, critérios verificáveis, pontos de complexidade, protótipos atualizados, pendências explícitas.",
+      faz: "O elefante escreve ou atualiza a spec do requisito: problema, regras (RN), critérios de aceite, alternativas e plano de implementação com os arquivos a mudar. A entrada é uma ata do cliente ou, sem ata e dentro do escopo, um brainstorm interno com a IA (egm-brainstorm), registrado em docs/brainstorm/. Divide o plano em tarefas pontuadas (tarefa acima de 13 pontos é um requisito e é dividida) e propõe o risco da spec. Mudança de escopo vira um pedido de formalização (MUD) e fica pendente.",
+      entradas: "Backlog, documento de requisitos, atas ou brainstorm interno, decisões e mudanças aprovadas.",
+      saidas: "Specs mais detalhadas, critérios verificáveis, tarefas pontuadas, risco proposto, protótipos atualizados, pendências explícitas.",
       artefatos: ["Spec do requisito", "MUD (quando houver mudança)"],
       onde: "specs/ no repositório + issues do GitLab",
       gate: { nome: "Mudança de escopo", hoje: "Cliente", alvo: "pessoa" }
@@ -209,18 +275,18 @@ window.ALTIS = {
       titulo: "Item suficientemente claro?", tipo: "decisao",
       descricao: "Encaminhar ao planejamento somente itens com informação suficiente. Os demais continuam no refinamento; não deduzir regras ausentes.",
       skill: "altis-revisar-spec", egm: "egm-review + egm-resolve", agentes: ["peixinho-compreensao", "peixinho-critico", "peixinho-prontidao"],
-      faz: "Peixinhos sem contexto revisam a spec em estágios: compreensão (consegue explicar de volta?), crítica antagônica (design, estrutura e estilo, com casos de borda e dependências ocultas) e prontidão para implementação (arquivos, estruturas e assinaturas presentes). No piloto foram sete peixinhos em duas rodadas. O elefante resolve os achados.",
+      faz: "Peixinhos sem contexto revisam a spec em estágios: compreensão (consegue explicar de volta?), crítica antagônica (design, estrutura e estilo, com casos de borda e dependências ocultas) e prontidão para implementação (arquivos, estruturas e assinaturas presentes). No piloto foram sete peixinhos em duas rodadas. O elefante resolve os achados. Depois a skill confere o risco pelos critérios de alto impacto (mudança de escopo, arquitetura, dados existentes, segurança, dinheiro, regra compartilhada, tamanho, brainstorm sem validação do cliente, dúvida na revisão): sem nenhum, aprova e faz o merge; com algum, chama o arquiteto.",
       entradas: "Spec atualizada, regras conhecidas e pendências.",
-      saidas: "Spec aprovada, ou pendências devolvidas ao refinamento.",
+      saidas: "Risco conferido; spec aprovada (automaticamente se o risco for baixo, pelo arquiteto se for alto), ou pendências devolvidas ao refinamento.",
       artefatos: ["Parecer de revisão", "Spec aprovada"],
       onde: "MR da spec no GitLab",
-      gate: { nome: "Aprovar a spec do item", hoje: "Arquiteto", alvo: "pessoa" }
+      gate: { nome: "Aprovar a spec do item", hoje: "Agente se o risco for baixo; arquiteto se for alto", alvo: "agente" }
     },
     "planejar": {
       titulo: "Planejar a sprint", tipo: "etapa",
-      descricao: "Puxar do backlog os itens refinados e pontuados, ajustar a estimativa e planejar a sprint nas issues do GitLab.",
+      descricao: "Puxar do backlog as tarefas dos requisitos refinados, ajustar a estimativa e planejar a sprint nas issues do GitLab.",
       skill: "altis-status", egm: null, agentes: [],
-      faz: "Lista os itens com spec aprovada e pontos de complexidade, compara a soma com a capacidade do time e propõe a seleção. Os desenvolvedores podem ajustar os pontos e as tarefas geradas pela IA. A seleção é do time.",
+      faz: "Lista os requisitos com spec aprovada e suas tarefas pontuadas, compara a soma com a capacidade do time e propõe a seleção, de preferência fechando requisitos inteiros. Mostra à parte as specs aprovadas automaticamente, que o arquiteto pode reabrir. Os desenvolvedores podem ajustar os pontos e as tarefas geradas pela IA. A seleção é do time.",
       entradas: "Itens com spec aprovada e pontos de complexidade, prioridades, dependências e capacidade em pontos por sprint.",
       saidas: "Sprint planejada nas issues do GitLab, com pontos e responsáveis.",
       artefatos: ["Sprint planejada"],
@@ -229,7 +295,7 @@ window.ALTIS = {
     },
     "desenvolver": {
       titulo: "Desenvolvimento", tipo: "etapa",
-      descricao: "Implementar o item e executar os testes técnicos.",
+      descricao: "Implementar o item, tarefa por tarefa, e executar os testes técnicos.",
       skill: "altis-desenvolver", egm: "egm-lite (bugs e ajustes pequenos)", agentes: ["desenvolvedor"],
       faz: "Segue o plano de implementação da spec: testes primeiro, implementação, compilação, lint e testes a cada passo. Bug e ajuste pequeno usam o egm-lite.",
       entradas: "Spec aprovada, protótipo, base técnica e padrões do projeto.",
@@ -368,7 +434,7 @@ window.ALTIS = {
       titulo: "Integrar um projeto existente", tipo: "fora",
       descricao: "Levar um projeto que já existe para o processo: inventário do que há, specs a partir do comportamento atual e criação do backlog.",
       skill: null, egm: null, agentes: [],
-      faz: "A definir. Hoje, use as fases 1 a 3 com tipo reconstrucao quando o projeto for reconstruído com paridade.",
+      faz: "A definir. O inventário do que existe será feito com o Reversa (candidato: MaxTrack). Hoje, use as fases 1 a 3 com tipo reconstrucao quando o projeto for reconstruído com paridade.",
       entradas: "A definir.", saidas: "A definir.", artefatos: [], onde: "A definir", gate: null
     },
     "producao": {
@@ -396,7 +462,7 @@ window.ALTIS = {
 
   papeis: [
     { nome: "Gerente", faz: "Planeja, acompanha dependências, comunica o andamento e encaminha decisões. Oficializa o TAP, fecha releases e autoriza o deploy na homologação do cliente." },
-    { nome: "Arquiteto", faz: "Papel único que reúne o antigo tech lead. Define e aprova a arquitetura, aceita conclusões de POC, decide com o gerente se a base inicial é suficiente e aprova a spec de cada requisito antes do desenvolvimento." },
+    { nome: "Arquiteto", faz: "Papel único que reúne o antigo tech lead. Decide com o gerente se a Concepção basta, define e aprova a arquitetura, aceita conclusões de POC, decide com o gerente se a base inicial é suficiente e aprova as specs de alto impacto. As de baixo risco são aprovadas automaticamente, e ele pode reabri-las antes da sprint." },
     { nome: "PO / Scrum Master", faz: "Conduz o refinamento contínuo do backlog, em paralelo à execução: prioriza, esclarece com o cliente e leva à sprint só itens refinados e pontuados." },
     { nome: "Desenvolvedor", faz: "Puxa o item, conduz o agente desenvolvedor e responde pelo MR. Um segundo desenvolvedor aprova o MR." },
     { nome: "QA", faz: "Revisa o caderno de testes, faz o teste exploratório e aprova a validação interna." },
@@ -435,6 +501,7 @@ window.ALTIS = {
     { nome: "GitLab.com", uso: "Repositório, specs, documentos, MRs, issues de defeito", mcp: "MCP oficial do GitLab", situacao: "ativo", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
     { nome: "GitLab CI/CD", uso: "Pipeline, deploy em DEV, homologação interna e homologação do cliente, geração dos documentos em PDF/DOCX", mcp: "MCP do GitLab (pipelines e jobs)", situacao: "ativo", nota: "Leitura livre; disparo de deploy só com gate.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
     { nome: "GitLab Issues", uso: "Backlog, sprint (rótulos e quadro), releases (milestones) e pontos de complexidade (peso no Premium, rótulo pontos::N no Free)", mcp: "MCP do GitLab (issues)", situacao: "ativo", nota: "Em teste. A equipe decidiu tirar a gestão do Notion; se outra ferramenta de código aberto for escolhida, só esta linha e a skill altis-status mudam.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
+    { nome: "Reversa", uso: "Engenharia reversa de sistemas legados sem documentação: extrai módulos, regras e fluxos do código para a Concepção, a reconstrução e a trilha de projetos existentes", mcp: "Não usa MCP: instala agentes no repositório do legado (npx reversa install)", situacao: "pendente", nota: "Decidido em dezembro de 2026; candidato ao primeiro uso: MaxTrack (.NET MVC). Roda sempre numa cópia do legado.", link: "https://github.com/sandeco/reversa" },
     { nome: "Ferramenta de design", uso: "Protótipos", mcp: "A definir", situacao: "pendente" },
     { nome: "Transcrição de reuniões", uso: "Atas com o cliente", mcp: "A definir", situacao: "pendente" }
   ],
@@ -450,6 +517,13 @@ window.ALTIS = {
     ["O método", "Fábrica semiautônoma", "", "Visão de longo prazo: agentes rodando na nuvem e pessoas entrando só nos gates."],
     ["O método", "Trilha completa e trilha leve", "", "A completa (brainstorm, draft, review, resolve) vale para requisito novo e mudança. A leve (egm-lite) vale para bug, ajuste pequeno e refactor."],
     ["O método", "egm-brainstorm, egm-draft, egm-review, egm-resolve, egm-lite", "", "Skills do EGM. Brainstorm explora abordagens, draft escreve o documento, review chama os peixinhos, resolve trata os achados, lite é o caminho curto."],
+    ["O método", "Ciclo de vida", "", "Concepção (opcional, antes do TAP) → Preparação → Sprint → Release. A trilha de projetos existentes é futura."],
+    ["O método", "Concepção", "Pré-projeto", "Fase opcional antes do TAP, para projetos com requisitos imaturos. Entrada: atas de reunião. Saída: análise técnica que alimenta o TAP."],
+    ["Etapas e ambientes", "Análise técnica", "", "Documento interno da Concepção com escopo, módulos candidatos, direção técnica, estimativa macro, riscos e dúvidas. Fica em docs/concepcao/."],
+    ["O método", "Brainstorm interno", "", "Sessão do time com a IA (egm-brainstorm) que gera ou detalha uma spec sem ata do cliente. Vale para o que está no escopo; o que for novo para o cliente é alto impacto."],
+    ["O método", "Risco da spec", "", "Classificação baixo ou alto de cada spec, por critérios fixos. Baixo risco é aprovado automaticamente depois dos peixinhos; alto impacto vai para o arquiteto."],
+    ["Identificadores", "Tarefa", "", "Unidade de trabalho do desenvolvedor dentro de um requisito, como um endpoint ou uma tela, identificada como M01-RF-001-T01. É o que recebe pontos. Acima de 13 pontos, é um requisito e deve ser dividida."],
+    ["Plugin e ferramentas", "Reversa", "", "Ferramenta de código aberto que faz a engenharia reversa de um sistema legado e gera specs a partir do código, sem alterá-lo."],
     ["O método", "Paridade", "", "Em projeto de reconstrução, o sistema novo faz exatamente o que o legado faz. Qualquer diferença é mudança e exige MUD."],
     ["O método", "Teste de caracterização", "", "Teste que aplica a mesma entrada ao sistema antigo e ao novo e compara os resultados. Prova a paridade."],
     ["O método", "Piloto", "", "Execução do processo num projeto real para validar skills, gates e documentos antes de adotar em todos."],
@@ -463,10 +537,10 @@ window.ALTIS = {
     ["Plugin e ferramentas", "Branch e tag", "", "Branch é uma linha de trabalho no repositório. Tag marca uma versão entregue, por exemplo v1.2.0."],
     ["Plugin e ferramentas", "Changelog", "", "Lista do que mudou em cada versão."],
     ["Plugin e ferramentas", "GitLab Issues", "", "Onde ficam o backlog, a sprint, as releases e o status do projeto, em issues, rótulos e milestones. Spec, documentos e atas ficam no repositório."],
-    ["O método", "Pontos de complexidade", "", "Medida de estimativa de cada requisito, na escala 1, 2, 3, 5, 8, 13, proposta pela IA e ajustada pelo time. Serve para planejar a sprint e medir o esforço humano. Não é crédito de IA."],
+    ["O método", "Pontos de complexidade", "", "Medida de estimativa de cada tarefa, na escala 1, 2, 3, 5, 8, 13, proposta pela IA e ajustada pelo time. O requisito soma as suas tarefas. Serve para planejar a sprint e medir o esforço humano. Não é crédito de IA."],
     ["Etapas e ambientes", "Release", "", "Conjunto de itens aprovados internamente que o cliente consegue testar. A entrega ao cliente é por release, não por tarefa nem por sprint."],
     ["Plugin e ferramentas", "PDF e DOCX", "", "Formatos em que os documentos para o cliente são gerados a partir do markdown."],
-    ["Identificadores", "M01", "Módulo", "Agrupamento de requisitos. Dois dígitos, sequencial por projeto."],
+    ["Identificadores", "M01", "Módulo", "Agrupamento de alto nível de requisitos. Dois dígitos, sequencial por projeto. Hierarquia: Módulo > Requisito > Tarefa."],
     ["Identificadores", "RF", "Requisito funcional", "Funcionalidade verificável, identificada como M01-RF-001. O número do RF é sequencial no projeto, não no módulo."],
     ["Identificadores", "RN", "Regra de negócio", "Regra ou condição de funcionamento, identificada como RN-003. Pode ser compartilhada entre RFs."],
     ["Identificadores", "RNF", "Requisito não funcional", "Condição de desempenho, segurança, disponibilidade e similares, identificada como RNF-001."],

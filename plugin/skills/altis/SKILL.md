@@ -7,9 +7,11 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
 
 ## Antes de começar
 
-1. Leia `principios.md`, `gates.md`, `projeto.md` e `fluxo.md` em `referencias/` na raiz do plugin
+1. Leia `principios.md`, `gates.md`, `projeto.md`, `fluxo.md` e `risco-spec.md` em `referencias/` na raiz do plugin
    (Claude Code: `${CLAUDE_PLUGIN_ROOT}/referencias/`; Codex: `../../referencias/` a partir desta skill).
-2. Leia `altis.json` na raiz do projeto. Se não existir, pare e sugira `altis-iniciar`.
+2. Leia `altis.json` na raiz do projeto. Se não existir e houver `docs/concepcao/`, o projeto está na Concepção: siga
+   `altis-conceber`. Se não existir nada, pergunte se os requisitos estão maduros: sim, `altis-iniciar`; não,
+   `altis-conceber`.
 
 ## O que fazer
 
@@ -20,7 +22,7 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
 3. Para cada item, use as transições de `fluxo.md` e descubra **o que pode rodar agora**. Cada requisito segue a sua
    linha, e um gate pendente bloqueia só o item dele.
 4. Responda em até 15 linhas:
-   - a fase atual (Início e preparação, Sprint ou Entrega) e, na sprint, a sprint e a release em andamento;
+   - a fase atual (Concepção, Preparação, Sprint ou Release) e, na sprint, a sprint e a release em andamento;
    - os itens parados num gate, quem precisa decidir (ver `gates.md`) e o que está bloqueado por mudança de escopo
      ou por pendência do cliente;
    - o que pode rodar agora, por item, com a skill que executa;
@@ -31,12 +33,13 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
 
 | Etapa | Skill |
 | --- | --- |
+| Concepção: atas → análise técnica que alimenta o TAP (com `egm-brainstorm` e, no legado, Reversa) | `altis-conceber` |
 | Abrir o projeto | `altis-iniciar` |
 | Análise inicial (com `egm-brainstorm`) | `altis-analisar` |
 | Saídas iniciais suficientes · base para a primeira sprint | `altis-prontidao` |
 | Conversa com o cliente → ata | `altis-ata` |
 | Escrever a spec de um RF (com `egm-draft`) | `altis-especificar` |
-| Revisar a spec com peixinhos (com `egm-review`) | `altis-revisar-spec` |
+| Revisar a spec com peixinhos (com `egm-review`) e aprovar a de baixo risco | `altis-revisar-spec` |
 | Implementar uma spec aprovada | `altis-desenvolver` |
 | Abrir o MR com revisão sem contexto | `altis-mr` |
 | Liberar para a homologação interna | `altis-liberar` |

@@ -12,7 +12,7 @@
   <section class="capa">
     <span class="selo">Processo em piloto</span>
     <h1>Do projeto aprovado à homologação do cliente, com a spec antes do código.</h1>
-    <p class="lead">O processo SDD da Altis mantém as fases do fluxo de projetos (início, sprint e entrega, mais uma quarta, futura, para projetos existentes) e coloca o Elephant-Goldfish Model dentro delas: cada requisito é especificado por um agente com contexto, revisado por agentes sem contexto e aprovado por uma pessoa antes de virar código.</p>
+    <p class="lead">O ciclo de vida de um projeto na Altis é <b>Concepção → Preparação → Sprint → Release</b>. A Concepção é opcional e vem antes do TAP, para projetos que chegam com requisitos imaturos. O Elephant-Goldfish Model roda dentro das fases: cada requisito é especificado por um agente com contexto, revisado por agentes sem contexto e aprovado antes de virar código, automaticamente se o risco for baixo e pelo arquiteto se for alto.</p>
   </section>
 
   <section class="grade trio">
@@ -29,11 +29,12 @@
     <div class="cartao pe">
       <span class="tag pessoa">Pessoa</span>
       <h3 style="margin-top:12px">Decide nos gates</h3>
-      <p>Gerente, arquiteto, QA e cliente aprovam o que só uma pessoa pode aprovar. O resto avança com evidência.</p>
+      <p>Gerente, arquiteto, QA e cliente aprovam o que só uma pessoa pode aprovar, como a spec de alto impacto. A spec de baixo risco e o resto avançam com evidência.</p>
     </div>
   </section>
 
   <h2>As fases</h2>
+  <p>Concepção (opcional) → Preparação → Sprint → Release. A quarta trilha, de projetos existentes, é futura.</p>
   <div class="grade" id="fases"></div>
 
   <h2>Princípios</h2>
@@ -45,7 +46,9 @@
     <li><b>Cerimônia do tamanho do trabalho.</b> Requisito novo usa o EGM completo; bug e ajuste pequeno usam o <code>egm-lite</code>.</li>
     <li><b>Evidência em vez de afirmação.</b> Testes, pipeline do GitLab CI/CD e caderno de testes provam que o item está pronto.</li>
     <li><b>Tudo no repositório, andamento nas issues.</b> Spec, documentos e atas vivem no Git, que dá ao agente o contexto completo. Backlog, sprint e release vivem nas issues do GitLab.</li>
-    <li><b>Estimar em pontos de complexidade.</b> A IA propõe os pontos, o time ajusta, e a sprint puxa itens refinados e pontuados. Entrega ao cliente é por release testável.</li>
+    <li><b>Módulo &gt; Requisito &gt; Tarefa.</b> O cliente aprova requisitos; o time estima e executa tarefas, em pontos de complexidade que a IA propõe e o time ajusta. Tarefa acima de 13 pontos é um requisito e é dividida. Entrega ao cliente é por release testável.</li>
+    <li><b>A spec nasce de uma ata ou de um brainstorm interno.</b> Sem reunião com o cliente, o time pode detalhar com a IA o que já está no escopo. O que for novo para o cliente vai para a revisão humana.</li>
+    <li><b>Revisão humana onde importa.</b> Spec de baixo risco é aprovada automaticamente depois dos peixinhos. Spec de alto impacto (escopo, arquitetura, dados, segurança, dinheiro, regra compartilhada) vai para o arquiteto.</li>
     <li><b>Documentos gerados, não redigitados.</b> Os 13 documentos da Altis são markdown no repositório, gerados a partir das specs e do código.</li>
   </ol>
 
@@ -63,7 +66,7 @@
     <a class="cartao" href="execucao.html"><h3>Uma execução</h3><p>A sequência de skills de um projeto, com os arquivos de entrada e saída.</p></a>
     <a class="cartao" href="como-funciona.html"><h3>Como funciona</h3><p>Por que o processo existe e um requisito real do piloto, do início ao fim.</p></a>
     <a class="cartao" href="fluxo.html"><h3>Fluxo</h3><p>Cada etapa, com skill, agente, artefato e gate.</p></a>
-    <a class="cartao" href="gates.html"><h3>Gates</h3><p>Onde uma pessoa decide hoje e onde um agente decide amanhã.</p></a>
+    <a class="cartao" href="gates.html"><h3>Gates</h3><p>Onde uma pessoa decide, onde um agente decide e os critérios de risco da spec.</p></a>
     <a class="cartao" href="documentos.html"><h3>Documentos</h3><p>Os 13 documentos da Altis e a rastreabilidade RF → RN → CT.</p></a>
     <a class="cartao" href="ferramentas.html"><h3>Ferramentas e MCPs</h3><p>GitLab.com, GitLab Issues e GitLab CI/CD.</p></a>
     <a class="cartao" href="evolucao.html"><h3>Fábrica semiautônoma</h3><p>Agentes na nuvem e pessoas só nos gates.</p></a>

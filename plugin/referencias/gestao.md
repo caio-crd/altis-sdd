@@ -9,12 +9,15 @@ stack. Se a equipe trocar de ferramenta, só este arquivo e a skill `altis-statu
 | O quê | Onde |
 | --- | --- |
 | Spec, documentos, atas, decisões | Repositório: `specs/`, `docs/projeto/`, `docs/atas/`, `docs/decisoes/` |
-| Backlog | Issues do projeto no GitLab: uma issue por requisito, título `M07-RF-001 — título` |
-| Status do item | Rótulo `status::refinando`, `spec-aprovada`, `planejado`, `em-desenvolvimento`, `em-qa`, `concluido` |
+| Módulo | Rótulo `modulo::M07` em todas as issues do módulo |
+| Backlog (requisitos) | Issues do projeto no GitLab: uma issue por requisito, título `M07-RF-001 — título` |
+| Tarefas | Tarefas filhas (*child tasks*) da issue do requisito, título `M07-RF-001-T01 — título`. Ver `estimativa.md` |
+| Status do requisito | Rótulo `status::refinando`, `spec-aprovada`, `planejado`, `em-desenvolvimento`, `em-qa`, `concluido` |
 | Tipo | Rótulo `tipo::rf`, `bug`, `duvida`, `mudanca` |
+| Risco da spec | Rótulo `risco::baixo` ou `risco::alto`. Ver `risco-spec.md` |
 | Sprint | Rótulo `sprint::NN` e o quadro do projeto |
 | Release | Milestone do GitLab, com o nome da versão (`v1.2.0`) |
-| Pontos de complexidade | Peso (weight) da issue. Ver `estimativa.md` |
+| Pontos de complexidade | Peso (weight) de cada tarefa; no plano Free, rótulo `pontos::N`. O requisito soma as tarefas. Ver `estimativa.md` |
 
 Cada issue aponta para a spec (`specs/<RF>/spec.md`) e a spec aponta para a issue no campo **Origem**. O repositório é a
 fonte oficial do conteúdo; a issue é a fonte do andamento.
@@ -29,5 +32,6 @@ fonte oficial do conteúdo; a issue é a fonte do andamento.
 ## Itens a validar na prática
 
 - Nomes e conjunto de rótulos de status.
+- Se as tarefas filhas do GitLab aceitam peso e rótulos no plano da Altis; se não, cada tarefa vira uma issue `tipo::tarefa` ligada à do requisito.
 - Se o plano do GitLab da Altis oferece peso, milestones e quadros como descrito.
 - Se o GitLab Issues basta ou se outra ferramenta de código aberto, auto-hospedada, será escolhida.
