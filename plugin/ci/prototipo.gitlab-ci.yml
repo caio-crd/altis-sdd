@@ -1,0 +1,24 @@
+# Publica o protótipo (prototipo/) no GitLab Pages a cada push na branch base.
+# Inclua no .gitlab-ci.yml do projeto:
+#   include:
+#     - local: ci/prototipo.gitlab-ci.yml
+# O protótipo fica em https://<grupo>.gitlab.io/<projeto>/. Restrinja o acesso ao Pages nas configurações do projeto
+# (Settings > General > Visibility > Pages) para só membros e convidados do cliente.
+
+pages:
+  stage: .post
+  image: node:22-alpine
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - prototipo/**/*
+  script:
+    - cd prototipo
+    - npm ci
+    - npm run build
+    - npm run build:arquivo
+    - rm -rf ../public && mv dist ../public
+    - cp dist-arquivo/index.html ../public/prototipo-arquivo-unico.html
+  artifacts:
+    paths:
+      - public

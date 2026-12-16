@@ -30,6 +30,8 @@ Projeto com requisitos claros pula a fase 0 e começa em `altis-iniciar`.
 | `altis-analisar` | projeto de reconstrução com legado e sem saída do Reversa | Reversa (ver `reversa.md`); depois **volta** para `altis-analisar` |
 | `altis-arquitetura` | arquiteto aprova a arquitetura | `altis-ci`; com as outras frentes prontas, `altis-prontidao` modo `primeira-sprint` |
 | `altis-ci` | pipeline verde | `altis-prontidao` modo `primeira-sprint` |
+| `altis-prototipar` | design e cliente validam os protótipos | com as outras frentes prontas, `altis-prontidao` modo `primeira-sprint` |
+| `altis-prototipar` | validação pede mudança na spec ou no escopo | `altis-especificar` ou `altis-mudanca` |
 | `altis-analisar` | há hipótese técnica | POC (`altis-desenvolver`, modo POC); depois **volta** para `altis-analisar` |
 | `altis-analisar` | sem hipótese técnica | `altis-prontidao` modo `base-inicial` |
 | `altis-prontidao` (base-inicial) | gerente e arquiteto aceitam | as três frentes em paralelo (abaixo) |
@@ -38,7 +40,7 @@ Projeto com requisitos claros pula a fase 0 e começa em `altis-iniciar`.
 | `altis-prontidao` (primeira-sprint) | falta algo | **volta** para a frente que falta |
 
 **Três frentes em paralelo**, sem ordem entre si: specs dos primeiros itens (`altis-especificar` e `altis-revisar-spec`),
-protótipos (design) e arquitetura, repositório e pipeline (`altis-arquitetura`, depois `altis-ci`). A fase só
+protótipos (`altis-prototipar`, com o design) e arquitetura, repositório e pipeline (`altis-arquitetura`, depois `altis-ci`). A fase só
 fecha em `altis-prontidao` modo `primeira-sprint`.
 
 ## Fase 2 · sprint

@@ -8,7 +8,7 @@ declarada (o MCP está configurado, mas as skills ainda não dependem dele) ou p
 | GitLab.com | Ativo | `gitlab` — https://gitlab.com/api/v4/mcp (oficial, GA, todos os planos) | Repositório, MRs, issues |
 | GitLab CI/CD | Ativo | o mesmo `gitlab` (toolset `ci`) | Pipelines, jobs, deploy com gate |
 | GitLab Issues | Ativo, em teste | o mesmo `gitlab` | Backlog, sprint, releases (milestones) e pontos de complexidade |
-| Ferramenta de design | Pendente | — | Protótipos |
+| CoreUI Free React Admin Template v5.7.0 (MIT) | Ativo | Não precisa | Base dos protótipos (`altis-prototipar`, ver `referencias/prototipo.md`) |
 | Transcrição de reuniões | Pendente | — | Atas |
 
 O servidor usa OAuth no navegador na primeira conexão. Tokens de acesso pessoal do GitLab não funcionam com o

@@ -3,7 +3,7 @@
 // Base: fluxo de projetos v0.4 (reunião de 25/11/2026), reuniões de 08/12 e de dezembro de 2026 + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
 
 window.ALTIS = {
-  versao: "0.3.0",
+  versao: "0.3.1",
   atualizado: "16/12/2026",
 
   // Ciclo de vida: Concepção (opcional) → Preparação → Sprint → Release. A trilha 4 é futura.
@@ -207,12 +207,12 @@ window.ALTIS = {
     "prototipos": {
       titulo: "Protótipos", tipo: "etapa",
       descricao: "Criar e validar telas a partir das informações disponíveis. Os protótipos continuam evoluindo durante as sprints.",
-      skill: "altis-documento", egm: null, agentes: ["elefante"],
-      faz: "Os protótipos são feitos pelo design. A skill mantém o documento de UX/UI a partir deles e das specs. O design valida.",
+      skill: "altis-prototipar", egm: null, agentes: ["elefante"],
+      faz: "altis-prototipar gera, a partir das specs, um protótipo navegável sobre o template de admin panel padrão (CoreUI Free React, MIT): telas com dados fictícios, filtros, formulários e regras simuladas, e marca como 'A definir' o que a spec não diz. O design ajusta, altis-documento mantém o documento de UX/UI com as capturas, e design e cliente validam.",
       entradas: "Requisitos, necessidades de interface e fluxos discutidos com o cliente.",
       saidas: "Protótipos e decisões de interface.",
       artefatos: ["UX"],
-      onde: "Ferramenta de design (a definir) + docs/projeto/",
+      onde: "prototipo/ no repositório (publicado no GitLab Pages ou como arquivo único) + docs/projeto/",
       gate: { nome: "Validar protótipos", hoje: "Design e cliente", alvo: "pessoa" }
     },
     "preparacao-tecnica": {
@@ -501,6 +501,7 @@ window.ALTIS = {
     { nome: "GitLab.com", uso: "Repositório, specs, documentos, MRs, issues de defeito", mcp: "MCP oficial do GitLab", situacao: "ativo", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
     { nome: "GitLab CI/CD", uso: "Pipeline, deploy em DEV, homologação interna e homologação do cliente, geração dos documentos em PDF/DOCX", mcp: "MCP do GitLab (pipelines e jobs)", situacao: "ativo", nota: "Leitura livre; disparo de deploy só com gate.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
     { nome: "GitLab Issues", uso: "Backlog, sprint (rótulos e quadro), releases (milestones) e pontos de complexidade (peso no Premium, rótulo pontos::N no Free)", mcp: "MCP do GitLab (issues)", situacao: "ativo", nota: "Em teste. A equipe decidiu tirar a gestão do Notion; se outra ferramenta de código aberto for escolhida, só esta linha e a skill altis-status mudam.", link: "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/" },
+    { nome: "CoreUI Free React Admin Template", uso: "Base dos protótipos navegáveis (React 19, Bootstrap 5, MIT)", mcp: "Não precisa: altis-prototipar usa o template fixado na v5.7.0", situacao: "ativo", nota: "Só os componentes gratuitos. Protótipos em React por decisão da equipe (16/12/2026).", link: "https://github.com/coreui/coreui-free-react-admin-template" },
     { nome: "Reversa", uso: "Engenharia reversa de sistemas legados sem documentação: extrai módulos, regras e fluxos do código para a Concepção, a reconstrução e a trilha de projetos existentes", mcp: "Não usa MCP: instala agentes no repositório do legado (npx reversa install)", situacao: "pendente", nota: "Decidido em dezembro de 2026; candidato ao primeiro uso: MaxTrack (.NET MVC). Roda sempre numa cópia do legado.", link: "https://github.com/sandeco/reversa" },
     { nome: "Ferramenta de design", uso: "Protótipos", mcp: "A definir", situacao: "pendente" },
     { nome: "Transcrição de reuniões", uso: "Atas com o cliente", mcp: "A definir", situacao: "pendente" }

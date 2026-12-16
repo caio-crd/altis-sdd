@@ -47,6 +47,7 @@ description: Guia do processo SDD da Altis. Mostra em que etapa o projeto está,
 | Publicar na homologação do cliente | `altis-homologar` |
 | Classificar o retorno do cliente | `altis-retorno` |
 | Planejar a sprint, status e review (issues do GitLab) | `altis-status` |
+| Protótipo navegável das telas a partir das specs | `altis-prototipar` |
 | Preparação técnica: arquitetura, repositório | `altis-arquitetura` |
 | Pipeline e runners do GitLab CI/CD | `altis-ci` |
 | Documentos do cliente (TAP, PE, EA, PR, UX, MAN, DEP, TAG) | `altis-documento` |

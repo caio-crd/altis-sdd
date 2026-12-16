@@ -24,7 +24,7 @@ os componentes e as tecnologias. Onde você não conseguir explicar, escreva "n�
 
 `primeira-sprint`:
 - [ ] Há specs aprovadas suficientes para a capacidade da primeira sprint.
-- [ ] Os protótipos aplicáveis a esses itens existem.
+- [ ] Os protótipos aplicáveis a esses itens existem (`prototipo/`, de `altis-prototipar`) e foram validados.
 - [ ] O repositório tem estrutura inicial e pipeline verde.
 - [ ] O documento de arquitetura foi aprovado.
 

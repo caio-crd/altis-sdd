@@ -59,6 +59,7 @@ Num projeto com requisitos ainda imaturos, comece pela Concepção (`altis-conce
 | `altis-homologar` | Disponibilizar ao cliente | Autorizar deploy (gerente) |
 | `altis-retorno` | Cliente testa a versão | — |
 | `altis-status` | Planejar a sprint, status e review, nas issues do GitLab | Fechar a sprint (gerente e time) |
+| `altis-prototipar` | Protótipos, sobre o admin panel padrão (CoreUI Free React) | Validar protótipos (design e cliente) |
 | `altis-arquitetura` | Preparação técnica, com `egm-draft` e `egm-review` | Aprovar arquitetura (arquiteto) |
 | `altis-ci` | Pipeline do GitLab CI/CD e runners | — |
 | `altis-documento` | Abertura, preparação técnica, repasse | Revisão documental (cliente) |

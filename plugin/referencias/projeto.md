@@ -60,4 +60,5 @@ specs/
   M01-RF-001/
     spec.md
     revisao/     relatórios dos peixinhos (egm-review)
+prototipo/       protótipo navegável (altis-prototipar); ver prototipo.md
 ```
