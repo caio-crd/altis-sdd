@@ -3,7 +3,7 @@
 // Base: fluxo de projetos v0.4 (reunião de 25/11/2026), reuniões de 08/12 e de dezembro de 2026 + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
 
 window.ALTIS = {
-  versao: "0.3.0",
+  versao: "0.3.1",
   atualizado: "16/12/2026",
 
   // Ciclo de vida: Concepção (opcional) → Preparação → Sprint → Release. A trilha 4 é futura.
