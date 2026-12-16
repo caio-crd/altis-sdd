@@ -35,6 +35,10 @@ O diagrama mostra onde a solução é acessada, como suas partes se distribuem e
 
 <!-- instrução: 2 parágrafos lendo o diagrama: onde cada usuário acessa e por onde passam as informações. -->
 
+Os ambientes de teste usam somente dados fictícios, criados para os testes. Nenhum dado do cliente é copiado para esses ambientes, nem de forma anonimizada.
+
+<!-- instrução: como a massa fictícia é gerada e carregada em cada ambiente; o que fica sem teste por não existir na massa fictícia. -->
+
 ## 04. Componentes, tecnologias e comunicação
 
 Os componentes são as partes técnicas que desempenham funções na solução e se comunicam para atender aos usuários. A tabela complementa o diagrama ao apresentar a função de cada componente, as tecnologias adotadas e os detalhes de comunicação que afetam o funcionamento da solução.

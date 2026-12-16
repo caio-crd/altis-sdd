@@ -1,8 +1,9 @@
 # Modelo de spec de requisito
 
 Arquivo: `specs/<RF>/spec.md`, por exemplo `specs/M02-RF-005/spec.md`.
-As seções até **Pendências** alimentam o documento de requisitos e o caderno de testes. O **Plano de implementação**
-é para o agente desenvolvedor e não vai para o cliente.
+**Descrição**, **Diferenças em relação ao legado**, **Regras e condições** e **Critérios de aceite** vão para o
+documento de requisitos (sem a coluna "Fonte no legado") e alimentam o caderno de testes. **Comportamento do legado**,
+**Decisões**, **Pendências**, o **Plano de implementação** e as **Tarefas** ficam no repositório e não vão para o cliente.
 
 ```markdown
 # M02-RF-005 — Compartilhar vídeos com as crianças
@@ -27,6 +28,14 @@ As seções até **Pendências** alimentam o documento de requisitos e o caderno
 ## Comportamento do legado
 <só em projeto de reconstrução: o que o sistema atual faz hoje, com citação do trecho de origem (arquivo e linha,
 trigger, procedure, consulta). Fica no repositório e não vai para o documento de requisitos.>
+
+## Diferenças em relação ao legado
+<só em projeto de reconstrução, e só quando a spec propõe que o sistema novo se comporte diferente do atual.
+Sem diferença, escreva "Nenhuma: o sistema novo reproduz o comportamento atual.">
+
+| ID | Hoje | No sistema novo | Motivo | Decisão | Fonte no legado |
+| --- | --- | --- | --- | --- | --- |
+| DL-01 | Quem só pode visualizar abre a cotação e recebe "Acesso Negado". | Quem pode visualizar também abre a cotação. | Defeito: a permissão de visualizar não vale no detalhe. | Ajuste simples, aceito na ata de 2026-12-15 | `<arquivo>:<linha>` |
 
 ## Regras e condições
 | ID | Regra ou condição |
@@ -73,8 +82,21 @@ trigger, procedure, consulta). Fica no repositório e não vai para o documento 
 
 - Em projeto de reconstrução (`"tipo": "reconstrucao"` em `altis.json`), a fonte da verdade é o comportamento do
   legado. Cada regra cita o trecho do legado que a sustenta, e cada critério de aceite é verificável por um teste de
-  caracterização: a mesma entrada no legado e no sistema novo produz o mesmo resultado. Diferença intencional em
-  relação ao legado é mudança e exige MUD.
+  caracterização: a mesma entrada no legado e no sistema novo produz o mesmo resultado, exceto nas diferenças listadas.
+- **Diferenças em relação ao legado.** Ler o legado revela defeitos: filtro que dá erro, item que some quando a
+  descrição tem aspas, "Acesso Negado" para quem só visualiza. A spec pode propor corrigi-los, mas toda diferença
+  intencional fica nesta seção, uma por linha, para quem aprova aceitar cada uma sabendo o que muda:
+  - **Hoje** e **No sistema novo** descrevem o que o usuário vê, na linguagem do documento de requisitos. Nada de
+    arquivo, tabela, trigger, função, consulta ou trecho de código: isso vai só na coluna **Fonte no legado** e em
+    **Comportamento do legado**, que ficam no repositório.
+  - **Motivo**: defeito, segurança, consistência com outra tela ou decisão do cliente.
+  - **Decisão**: correção de defeito e ajuste simples não precisam de MUD e citam quem aceitou (ata com o cliente,
+    ou o PO quando o cliente delegou). Diferença que muda escopo, prazo ou custo, ou causa perda de dados, cita a
+    `MUD-<PROJETO>-nnn` aprovada. Sem decisão, escreva "a confirmar" e repita o item em **Pendências** como
+    bloqueante.
+  - Cada diferença tem pelo menos um critério de aceite que descreve o resultado novo.
+  - Diferença que não está na seção é defeito, no MR e no QA.
+  - Spec com diferença é de alto impacto (critério A1 de `risco-spec.md`) e vai para o arquiteto.
 - Cada critério de aceite precisa ser falsificável: alguém consegue mostrar que ele **não** foi atendido.
 - Nada no plano de implementação contradiz uma regra `RN`.
 - A seção **Plano de implementação** é o limite que o `egm-review` usa para separar a revisão da funcionalidade

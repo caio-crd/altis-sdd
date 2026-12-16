@@ -27,7 +27,7 @@ Definir os testes funcionais e seus procedimentos para que alguém consiga execu
 
 As condições de execução reúnem o ambiente, os acessos e os dados necessários para reproduzir os testes. Antes de iniciar os casos, a pessoa responsável pela execução confere se essas condições estão atendidas.
 
-<!-- instrução: versão, ambiente de homologação, dispositivos e massa de dados de teste. -->
+<!-- instrução: versão, ambiente de homologação, dispositivos e massa de dados de teste. A massa é fictícia, nunca cópia de dados do cliente, nem anonimizada. -->
 
 ## 03. Caderno de testes
 

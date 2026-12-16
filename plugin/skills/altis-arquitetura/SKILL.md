@@ -22,6 +22,12 @@ description: Conduz a preparação técnica: escreve o design de arquitetura com
    decisões e alternativas. O que não estiver nos insumos fica "A definir", nunca suposição.
 4. **Revisão.** Chame `egm-review` com peixinhos sem contexto, incluindo o estágio de prontidão para implementação.
    Trate os achados com `egm-resolve`. Se o ambiente não cria subagentes, pare e avise.
+4.1 **Dados de teste.** O design define a massa de dados dos testes automatizados, dos testes de tela e dos casos de
+   caracterização: **dados fictícios**, gerados por script versionado no repositório (seed ou fábricas), carregados do
+   mesmo jeito em cada ambiente de teste e, em reconstrução, também no legado rodando localmente para comparação.
+   Nunca uma cópia da produção, nem anonimizada: nenhum dado do cliente sai da base de origem (princípio 14). Os casos
+   raros que só existem na produção ficam sem teste; registre isso como risco aceito no plano de risco, e quando um
+   defeito real revelar um caso assim, acrescente-o à massa fictícia.
 5. **Decisões.** Cada decisão técnica vira um arquivo em `docs/decisoes/AAAA-MM-DD-titulo.md`.
 6. **Estrutura.** Proponha a árvore do repositório (pastas, branches de `altis.json`, padrões de código e de teste) e
    mostre antes de criar. Crie só com a confirmação da pessoa. Não crie o projeto no GitLab sem pedido explícito.

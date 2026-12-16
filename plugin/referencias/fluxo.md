@@ -49,14 +49,15 @@ Refinamento e execução andam em paralelo. A ponte entre os dois é o **item pr
 
 | De | Condição | Para |
 | --- | --- | --- |
-| `altis-ata` | pedido é esclarecimento | `altis-especificar` no RF afetado |
+| `altis-ata` | pedido é esclarecimento ou ajuste simples (sem MUD, princípio 4) | `altis-especificar` no RF afetado |
 | `altis-especificar` (brainstorm interno) | não há ata, mas o item está no escopo e a IA pode detalhar | `egm-brainstorm` registrado em `docs/brainstorm/`; depois `altis-especificar` |
-| `altis-ata` | pedido é mudança de escopo | `altis-mudanca` |
+| `altis-ata` | pedido é mudança: escopo, prazo, custo ou perda de dados | `altis-mudanca` |
 | `altis-ata` | é dúvida sem resposta | pergunta ao cliente; com a resposta, **volta** para `altis-ata` |
 | `altis-mudanca` | MUD autorizada pelo patrocinador | `altis-especificar` |
 | `altis-mudanca` | MUD recusada ou pendente | o RF fica bloqueado em `specs/indice.md` |
 | `altis-especificar` | spec escrita | `altis-revisar-spec` |
-| `altis-especificar` | o pedido altera escopo, prazo ou custo sem MUD | `altis-mudanca` |
+| `altis-especificar` | o pedido altera escopo, prazo ou custo, ou causa perda de dados, sem MUD | `altis-mudanca` |
+| `altis-especificar` | em reconstrução, a spec propõe comportamento diferente do legado | linha em **Diferenças em relação ao legado** com decisão; sem decisão, pergunta ao cliente em `altis-ata` |
 | `altis-revisar-spec` | achado exige mudar a spec | **volta** para `altis-especificar` |
 | `altis-revisar-spec` | pendência bloqueante do cliente | MR em rascunho; pergunta ao cliente em `altis-ata`; com a resposta, **volta** para `altis-revisar-spec` |
 | `altis-revisar-spec` | risco **baixo** (`risco-spec.md`), peixinhos sem achado aberto e sem pendência | aprovação automática; `altis-requisitos`, `altis-qa-caderno` e o planejamento |
@@ -83,6 +84,7 @@ Refinamento e execução andam em paralelo. A ponte entre os dois é o **item pr
 | `altis-homologar` | gerente autoriza o deploy | `altis-retorno` |
 | `altis-retorno` | ocorrência é BUG | `altis-desenvolver` (trilha leve), `altis-mr`, `altis-qa-executar`, nova release; **volta** para `altis-pacote` |
 | `altis-retorno` | ocorrência é MUDANÇA | `altis-mudanca` |
+| `altis-retorno` | pedido é ajuste simples, sem mexer no compromisso | `altis-especificar` registra na spec, sem MUD; depois `altis-desenvolver` (trilha leve) |
 | `altis-retorno` | ocorrência é DÚVIDA | `altis-ata` |
 | `altis-retorno` | cliente aprova | aceite da versão; produção, correção em produção e repasse ficam com o time e o cliente, fora da automação inicial |
 

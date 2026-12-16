@@ -12,7 +12,10 @@ requisitos, só os trechos entre os marcadores:
     <!-- gerado: requisitos não funcionais --> ... <!-- /gerado: requisitos não funcionais -->
 
 O resto do documento (visão geral, módulos, evolução) é escrito por pessoas e não é tocado.
-O Plano de implementação, as Decisões e as Pendências das specs não vão para o cliente.
+Vão para o cliente a Descrição, as Diferenças em relação ao legado (como "diferenças em relação ao sistema atual"),
+as Regras e condições e os Critérios de aceite, sem a coluna "Fonte no legado". O Comportamento do legado, o Plano de
+implementação, as Decisões e as Pendências das specs não vão para o cliente. O script avisa quando um trecho que vai
+para o cliente cita arquivo ou código do legado.
 """
 import argparse
 import re
@@ -48,6 +51,7 @@ def ler_spec(caminho: Path):
         "modulo": campo(texto, "Módulo"), "status": campo(texto, "Status").split("|")[0].strip().lower(),
         "descricao": s.get("descrição", ""), "regras": s.get("regras e condições", ""),
         "criterios": s.get("critérios de aceite", ""),
+        "diferencas": s.get("diferenças em relação ao legado", ""),
     }
 
 
@@ -72,16 +76,40 @@ def sem_colunas_internas(texto):
     return "\n".join(saida)
 
 
+# Sinais de detalhe interno do legado num trecho que vai para o cliente: caminho de arquivo, arquivo com linha ou código.
+VAZAMENTO = re.compile(r"`[^`]+`|\b[\w/.-]+\.(?:php|sql|js|ts|vue|java|cs|py|cshtml|aspx|xml)\b(?::\d+)?", re.I)
+
+
+def sem_diferenca(texto):
+    return not texto or texto.lower().startswith("nenhuma")
+
+
+def avisar_vazamento(spec, trechos):
+    for nome, texto in trechos:
+        achados = sorted(set(VAZAMENTO.findall(texto)))
+        if achados:
+            print(f"aviso: {spec['id']} ({nome}) cita detalhe interno que vai para o cliente: {', '.join(achados)}. "
+                  "Descreva o que o usuário vê e deixe arquivo e código na coluna 'Fonte no legado'.", file=sys.stderr)
+
+
 def bloco_rf(spec, nivel="####"):
+    regras, criterios = sem_colunas_internas(spec["regras"]), sem_colunas_internas(spec["criterios"])
+    diferencas = "" if sem_diferenca(spec["diferencas"]) else sem_colunas_internas(spec["diferencas"])
+    avisar_vazamento(spec, [("descrição", spec["descricao"]), ("diferenças", diferencas), ("regras", regras),
+                            ("critérios", criterios)])
     linhas = [f"{nivel} {spec['id']} — {spec['titulo']}", "", spec["descricao"], ""]
+    if diferencas:
+        linhas += ["**Diferenças em relação ao sistema atual**", "",
+                   "Neste requisito, o sistema novo funciona de forma diferente do sistema atual nos pontos abaixo.", "",
+                   diferencas, ""]
     if spec["regras"]:
         linhas += ["**Regras e condições de funcionamento**", "",
                    "As regras e condições a seguir orientam o funcionamento deste requisito.", "",
-                   sem_colunas_internas(spec["regras"]), ""]
+                   regras, ""]
     if spec["criterios"]:
         linhas += ["**Critérios de aceite**", "",
                    "O requisito será considerado atendido quando as condições abaixo forem verificadas.", "",
-                   sem_colunas_internas(spec["criterios"]), ""]
+                   criterios, ""]
     return "\n".join(linhas)
 
 

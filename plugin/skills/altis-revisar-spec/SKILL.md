@@ -25,10 +25,20 @@ description: Revisa a spec de um requisito com peixinhos sem contexto (egm-revie
    - modo: interativo, com os cinco estágios.
    Os relatórios vão para `specs/<RF>/revisao/`. Use `egm-resolve` para tratar os achados, aplicando só as correções
    que a pessoa aprovar.
+2.1 **Diferenças em relação ao legado** (só em reconstrução). Depois do `egm-resolve`, confira você mesmo, comparando
+   **Comportamento do legado** com regras e critérios:
+   - todo ponto em que a spec se afasta do legado está listado na seção, inclusive os que os peixinhos propuseram;
+     o que faltar, acrescente ou volte para `altis-especificar`;
+   - cada linha tem decisão (ajuste simples com quem aceitou, ou `MUD-<PROJETO>-nnn` aprovada) ou está "a confirmar"
+     em **Pendências**; diferença que muda escopo, prazo ou custo, ou causa perda de dados, sem MUD bloqueia a aprovação;
+   - **Descrição**, **Diferenças**, **Regras** e **Critérios** não citam arquivo, tabela, trigger, função ou código
+     do legado. Rode `compilar_requisitos.py` num diretório temporário se quiser o aviso automático.
 3. **Sem subagente, sem revisão.** Se o ambiente não criar subagentes de contexto novo, pare e avise. Revisão no mesmo
    contexto não substitui os peixinhos.
 4. **MR da spec.** Faça commit de `specs/<RF>/` e de `specs/indice.md` e abra um MR em rascunho pelo MCP `gitlab`:
-   título `spec: <RF> — <título>`, descrição com o resumo da revisão e os achados resolvidos e contestados.
+   título `spec: <RF> — <título>`, descrição com o resumo da revisão e os achados resolvidos e contestados. Em
+   reconstrução, a descrição lista as **diferenças em relação ao legado**, numeradas, uma frase cada, na linguagem do
+   cliente. Quem aprova a spec aprova essa lista; peça o aceite dela de forma explícita.
 5. **Risco.** Confira o campo **Risco** contra os critérios A1 a A9 de `risco-spec.md`, agora com os relatórios dos
    peixinhos. Corrija para cima se algum critério se aplica; nunca rebaixe sozinho. Aplique o rótulo `risco::baixo` ou
    `risco::alto` na issue do RF.

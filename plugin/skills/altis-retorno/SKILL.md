@@ -14,8 +14,9 @@ description: Organiza o retorno do cliente sobre uma versão e classifica cada o
 ## Classificação (plano de execução, seção 12)
 
 - **BUG**: o resultado diverge do que foi acordado (spec aprovada, critério de aceite, caso de teste).
-- **MUDANÇA**: pedido de alteração do compromisso. Segue análise de impacto e formalização (MUD) antes de qualquer
-  execução.
+- **MUDANÇA**: pedido de alteração do compromisso (escopo, prazo ou custo, ou perda de dados). Segue análise de impacto
+  e formalização (MUD) antes de qualquer execução. Pedido de ajuste simples, que não mexe no compromisso, não é MUDANÇA:
+  vai para `altis-especificar`, que registra o ajuste na spec do RF afetado, e depois para a trilha leve.
 - **DÚVIDA**: é preciso esclarecer o uso ou uma definição.
 
 ## Passos

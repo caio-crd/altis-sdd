@@ -99,6 +99,48 @@ def test_compilar_requisitos(tmp_path):
     assert "Interno." not in saida, "o plano de implementação é interno"
 
 
+DIFERENCAS = """## Diferenças em relação ao legado
+
+| ID | Hoje | No sistema novo | Motivo | Decisão | Fonte no legado |
+| --- | --- | --- | --- | --- | --- |
+| DL-01 | Quem só visualiza recebe "Acesso Negado". | Quem visualiza também abre o vídeo. | Defeito. | Ajuste simples, aceito na ata | Videos.php:40 |
+
+"""
+
+
+def compilar(tmp_path, spec):
+    (tmp_path / "specs" / "M02-RF-005").mkdir(parents=True)
+    (tmp_path / "specs" / "M02-RF-005" / "spec.md").write_text(spec, encoding="utf-8")
+    (tmp_path / "docs" / "projeto").mkdir(parents=True)
+    req = tmp_path / "docs" / "projeto" / "05-requisitos.md"
+    req.write_text((RAIZ / "templates" / "05-requisitos.md").read_text(encoding="utf-8"), encoding="utf-8")
+    r = subprocess.run([sys.executable, "-I", str(SCRIPTS / "compilar_requisitos.py"), "--specs", str(tmp_path / "specs"),
+                        "--req", str(req)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return req.read_text(encoding="utf-8"), r.stderr
+
+
+def test_diferencas_do_legado_vao_ao_cliente_sem_a_fonte(tmp_path):
+    saida, avisos = compilar(tmp_path, SPEC.replace("## Regras e condições", DIFERENCAS + "## Regras e condições"))
+    assert "Diferenças em relação ao sistema atual" in saida and "DL-01" in saida
+    assert "Videos.php" not in saida, "a fonte no legado não pode ir para o documento do cliente"
+    assert "aviso" not in avisos
+
+
+def test_sem_diferenca_nao_cria_secao(tmp_path):
+    texto = SPEC.replace("## Regras e condições", "## Diferenças em relação ao legado\n\nNenhuma: o sistema novo "
+                         "reproduz o comportamento atual.\n\n## Regras e condições")
+    saida, _ = compilar(tmp_path, texto)
+    assert "Diferenças em relação ao sistema atual" not in saida
+
+
+def test_avisa_detalhe_do_legado_no_texto_do_cliente(tmp_path):
+    texto = SPEC.replace("O responsável compartilha um vídeo com a criança.",
+                         "O responsável compartilha um vídeo, como em Videos.php:12.")
+    _, avisos = compilar(tmp_path, texto)
+    assert "Videos.php:12" in avisos
+
+
 def test_compilar_ignora_spec_nao_aprovada(tmp_path):
     (tmp_path / "specs" / "M02-RF-005").mkdir(parents=True)
     (tmp_path / "specs" / "M02-RF-005" / "spec.md").write_text(SPEC.replace("aprovada", "em revisão"), encoding="utf-8")
