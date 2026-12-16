@@ -1,6 +1,6 @@
 ---
 name: altis-prototipar
-description: Gera ou atualiza o protótipo navegável das telas de um ou mais requisitos (M07-RF-002), a partir das specs, sobre o template de admin panel padrão da Altis (CoreUI Free Vue, MIT). Use quando a pessoa disser "prototipar", "protótipo da tela", "gerar layout", "mockup funcional" ou "telas para o cliente validar".
+description: Gera ou atualiza o protótipo navegável das telas de um ou mais requisitos (M07-RF-002), a partir das specs, sobre o template de admin panel padrão da Altis (CoreUI Free React, MIT). Use quando a pessoa disser "prototipar", "protótipo da tela", "gerar layout", "mockup funcional" ou "telas para o cliente validar".
 ---
 
 # altis-prototipar — protótipo navegável a partir da spec
@@ -28,21 +28,23 @@ campos que aparecem conforme o estado. Não tem back-end e não é o início do 
    acesso). Nunca troque o template nem a versão fixada no script sem decisão do arquiteto em `docs/decisoes/`.
 3. **Telas.** Para cada RF, liste as telas que ele pede (lista, detalhe, formulário, modal, aba) e mostre a lista à
    pessoa antes de escrever. Cada tela vira:
-   - um arquivo em `prototipo/src/views/<modulo>/<Tela>.vue` (ex.: `views/m07/CotacoesLista.vue`);
-   - uma entrada em `prototipo/src/telas.js` com `caminho`, `nome`, `requisitos`, `revisar`, `modulo` e, para rotas
-     com parâmetro, `exemplo`. Menu, rotas e roteiro de revisão saem daí.
+   - um componente React em `prototipo/src/views/<modulo>/<Tela>.jsx` (ex.: `views/m07/CotacoesLista.jsx`);
+   - uma entrada em `prototipo/src/telas.js` com `caminho`, `nome`, `componente` (`React.lazy`), `requisitos`,
+     `revisar`, `modulo` e, para rotas com parâmetro, `exemplo`. Menu, rotas e roteiro de revisão saem daí.
 4. **Dados e comportamento.** Escreva os dados fictícios e as operações em `prototipo/src/mocks/<entidade>.js`, conforme
-   `prototipo/src/mocks/README.md`. Cada regra (RN) e critério de aceite (CA) que se vê na tela deve funcionar no
+   `prototipo/src/mocks/README.md`: toda função que altera dados chama `notificar()`, e as telas usam `useLoja()`
+   para redesenhar. Cada regra (RN) e critério de aceite (CA) que se vê na tela deve funcionar no
    protótipo: um filtro filtra, uma mudança de status grava o que a regra manda, um campo condicional aparece só no
    estado certo, um perfil sem permissão não vê o que a regra esconde. Comente no código o ID da regra que cada trecho
    simula.
 5. **Fidelidade à spec.** Rótulos, colunas, filtros, domínios e ordem padrão vêm da spec, com a grafia dela. O que a
    spec não diz não se inventa: marque na tela com `<ADefinir motivo="..."/>` e liste no relatório. Pendência aberta
    na spec aparece como `ADefinir` com o número da pendência. Marque cada tela e bloco com `RefRequisito`.
-6. **Componentes.** Use o layout e os componentes gratuitos de `@coreui/vue` (CCard, CForm*, CTable, CModal, CNav,
-   CBadge, CToast) e os da camada Altis: `TabelaDados` para listagens, `CabecalhoTela`, `RefRequisito`, `ADefinir`. Não
-   use componentes Pro do CoreUI nem bibliotecas novas sem pedir.
-7. **Verificação.** Em `prototipo/`, rode `npm run build` (sem erros) e, com `npm run preview` no ar,
+6. **Componentes.** Use o layout e os componentes gratuitos de `@coreui/react` (CCard, CForm*, CTable, CModal, CNav,
+   CBadge, CToast), ícones de `@coreui/icons` e os da camada Altis: `TabelaDados` para listagens, `CabecalhoTela`,
+   `RefRequisito`, `ADefinir`. O perfil simulado está no Redux (`useSelector((s) => s.perfil)`). Não use componentes
+   Pro do CoreUI nem bibliotecas novas sem pedir.
+7. **Verificação.** Em `prototipo/`, rode `npm run build` (sem erros) e, com `npm run serve` no ar,
    `node <raiz do plugin>/scripts/verificar_prototipo.mjs http://localhost:4173/ capturas`. O script abre cada tela do
    roteiro, falha com erro de JavaScript ou rota quebrada e salva capturas. Percorra no navegador, com Playwright ou à
    mão, cada CA que o protótipo simula e anote o resultado.

@@ -1,6 +1,6 @@
 // Cotações expressas fictícias (M07). Nenhum dado vem do legado ou da NOVUS.
-import { reactive } from 'vue'
-import { hojeISO, normalizar } from '@/utils/formato'
+import { hojeISO, normalizar } from '../utils/formato'
+import { notificar } from '../utils/loja'
 
 // Domínios exibidos na lista e no detalhe (rótulos do legado, conforme o protótipo estático de 15/12).
 // Os códigos são fictícios, exceto 5 = Convertido em Oportunidade (M07-RF-001, CA-06).
@@ -92,7 +92,7 @@ function gerar(n) {
   }
 }
 
-const cotacoes = reactive(Array.from({ length: 48 }, (_, i) => gerar(i + 1)))
+const cotacoes = Array.from({ length: 48 }, (_, i) => gerar(i + 1))
 
 // Histórico inicial: algumas alterações antigas, para a aba não abrir vazia.
 for (const c of cotacoes) {
@@ -146,14 +146,19 @@ function aplicar(c, novos, usuario) {
     }
   }
   Object.assign(c, novos)
+  // Objeto novo a cada mudança, para o React perceber a alteração.
+  cotacoes[cotacoes.indexOf(c)] = { ...c, historico: [...c.historico] }
+  notificar()
 }
 
 /** Caminho 1, formulário: grava o alterador e refaz a validade para hoje + 3 dias (comportamento do legado). */
 export function salvarFormulario(id, campos, usuario) {
   const c = obter(id)
   c.alterador = usuario
-  aplicar(c, { ...campos, validade: hojeISO(3) }, usuario)
   c.ultimoSalvamentoFormulario = hojeISO()
+  if (campos.cliente) c.clienteNome = campos.cliente.split(' - ')[0]
+  if (campos.contato) c.contatoNome = campos.contato.split(' || ')[0]
+  aplicar(c, { ...campos, validade: hojeISO(3) }, usuario)
 }
 
 /** Caminho 2, kanban: muda status, motivo da perda e notas; mantém o último alterador (RN-004). */
@@ -161,19 +166,20 @@ export function mudarStatusKanban(id, { status, motivoPerda, notasDistribuidor }
   const c = obter(id)
   const novos = { status: Number(status), motivoPerda: motivoPerda || null }
   if (notasDistribuidor) novos.notasDistribuidor = notasDistribuidor
+  if (Number(status) === 4) c.distribuidor = DISTRIBUIDOR
   aplicar(c, novos, c.alterador)
-  c.distribuidor = Number(status) === 4 ? DISTRIBUIDOR : c.distribuidor
 }
 
 /** Caminho 3, gerar oportunidade: status 5 e vínculo; mantém o último alterador (RN-004, CA-06). */
 export function gerarOportunidade(id) {
   const c = obter(id)
-  aplicar(c, { status: 5 }, c.alterador)
   c.oportunidade = `Oportunidade ${c.id}`
+  aplicar(c, { status: 5 }, c.alterador)
 }
 
 /** Itens não geram histórico (RN-003). */
 export function alterarQuantidade(id, indice, qtd) {
   const c = obter(id)
   c.itens[indice].qtd = qtd
+  notificar()
 }

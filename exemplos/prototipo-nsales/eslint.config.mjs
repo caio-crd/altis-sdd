@@ -1,11 +1,18 @@
-import eslintPluginVue from 'eslint-plugin-vue'
+import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
+import eslintPluginReact from 'eslint-plugin-react'
+import eslintPluginReactHooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
 
 export default [
-  { ignores: ['dist/', '.demos/', 'eslint.config.mjs'] },
-  ...eslintPluginVue.configs['flat/essential'],
+  { ignores: ['eslint.config.mjs'] },
   {
-    files: ['src/**/*.{js,vue}'],
+    ...eslintPluginReact.configs.flat.recommended,
+    ...eslintPluginReact.configs.flat['jsx-runtime'],
+    files: ['src/**/*.{js,jsx}'],
+    plugins: {
+      eslintPluginReact,
+      'react-hooks': eslintPluginReactHooks,
+    },
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -13,11 +20,20 @@ export default [
       },
       ecmaVersion: 'latest',
       sourceType: 'module',
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+    },
+    settings: {
+      react: {
+        version: 'detect',
+      },
     },
     rules: {
-      'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
-      'no-debugger': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
-      'vue/multi-word-component-names': 'off',
+      ...eslintPluginReactHooks.configs.recommended.rules,
     },
   },
+  eslintPluginPrettierRecommended,
 ]

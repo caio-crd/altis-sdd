@@ -1,4 +1,4 @@
-// Abre cada tela do roteiro de revisão de um protótipo já publicado ou em `npm run preview`, procura erros de
+// Abre cada tela do roteiro de revisão de um protótipo já publicado ou em `npm run serve`, procura erros de
 // JavaScript e salva uma captura por tela (para o documento de UX/UI).
 // Uso: node verificar_prototipo.mjs <url-do-prototipo> [pasta-capturas]
 // Ex.: node verificar_prototipo.mjs http://localhost:4173/ prototipo/capturas
