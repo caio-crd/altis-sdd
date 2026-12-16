@@ -1,6 +1,6 @@
 {
   "name": "altis",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Processo SDD da Altis Lab+: do projeto aprovado à homologação do cliente, com specs revisadas pelo Elephant-Goldfish Model e gates humanos.",
   "author": { "name": "Altis Lab+" },
   "repository": "https://github.com/caio-crd/altis-sdd",
@@ -11,7 +11,7 @@
     "shortDescription": "Processo SDD da Altis",
     "developerName": "Altis Lab+",
     "category": "Productivity",
-    "capabilities": ["Especificar requisitos", "Revisar specs", "Implementar com gates"],
+    "capabilities": ["Especificar requisitos", "Revisar specs", "Prototipar telas", "Implementar com gates"],
     "defaultPrompt": [
       "Onde estou no processo deste projeto?",
       "Especificar o requisito M01-RF-001.",

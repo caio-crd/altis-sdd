@@ -13,7 +13,7 @@ plugin. O PDF e o DOCX no layout da Altis são gerados por `scripts/gerar_docume
 | 03 | `03-estado-da-arte.md` | Estado da arte (EA) | `altis-documento` | POC e referências consultadas (com data de consulta) |
 | 04 | `04-plano-de-risco.md` | Plano de risco (PR) | `altis-documento` | TAP, PE, atas |
 | 05 | `05-requisitos.md` | Requisitos (REQ) | `altis-requisitos` | Specs aprovadas; seções 03 e 04 geradas |
-| 06 | `06-ux-ui.md` | UX/UI (UX) | `altis-documento` | Protótipos + RFs |
+| 06 | `06-ux-ui.md` | UX/UI (UX) | `altis-documento` | Protótipos de `altis-prototipar` (capturas e `prototipo/telas.md`) + RFs |
 | 07 | `07-arquitetura.md` | Arquitetura (ARQ) | `altis-documento` | Design de arquitetura revisado com o EGM + repositório |
 | 08 | `08-caderno-de-testes.md` | Caderno de testes (CT) | `altis-qa-caderno` | Critérios de aceite das specs aprovadas |
 | 09 | `09-manual-do-usuario.md` | Manual do usuário (MAN) | `altis-documento` | RFs implementados + telas |

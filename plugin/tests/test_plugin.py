@@ -123,3 +123,17 @@ def test_larguras_somam_a_largura_util():
     g.larguras(t, total_cm=16.6)
     total = sum(int(c.get(qn("w:w"))) for c in t._tbl.tblGrid)
     assert abs(total - int(16.6 * 567)) < 20
+
+
+def test_base_do_prototipo_completa():
+    """A camada Altis do protótipo tem as peças que a skill altis-prototipar cita, e o script é bash válido."""
+    base = RAIZ / "prototipo" / "base"
+    for rel in (
+        "src/telas.js", "src/router/index.js", "src/_nav.js", "src/prototipo.config.js", "src/mocks/README.md",
+        "src/components/TabelaDados.vue", "src/components/ADefinir.vue", "src/components/RefRequisito.vue",
+        "src/components/CabecalhoTela.vue", "src/components/AvisoPrototipo.vue", "telas.md", "vite.config.mjs",
+    ):
+        assert (base / rel).is_file(), rel
+    script = SCRIPTS / "prototipo_base.sh"
+    assert subprocess.run(["bash", "-n", str(script)]).returncode == 0
+    assert 'CORE_UI_TAG="${CORE_UI_TAG:-v5.6.0}"' in script.read_text(encoding="utf-8")
