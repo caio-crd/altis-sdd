@@ -49,6 +49,22 @@
     </tbody>
   </table></div>
 
+  <h3>Quantos peixinhos, conforme o risco</h3>
+  <p>Cada peixinho lê a spec do zero, então o custo da revisão cresce com o número de peixinhos, com o que cada um lê e com as rodadas. A Altis ajusta os três ao risco da spec, sem trocar o modelo dos peixinhos.</p>
+  <div class="tabela"><table>
+    <thead><tr><th>Spec</th><th>Peixinhos</th><th>O que cada um lê</th></tr></thead>
+    <tbody>
+      <tr><td>Baixo risco</td><td>3: compreensão, crítico de design e prontidão</td><td>A spec e um resumo de contexto de até 15 KB</td></tr>
+      <tr><td>Alto impacto</td><td>Os cinco estágios, 10 peixinhos</td><td>A spec e o mesmo resumo de contexto</td></tr>
+      <tr><td>Reconstrução</td><td>Mais 1, de fidelidade ao legado</td><td>Só os trechos do legado que a spec cita</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Uma passada por estágio.</b> A Altis não repete a crítica até duas rodadas limpas, como faz o modo interativo do EGM.</li>
+    <li><b>Segunda rodada só com bloqueio</b>, e só com os peixinhos que bloquearam. Bloqueio que sobra leva a spec ao arquiteto.</li>
+    <li><b>Relatórios curtos:</b> achados primeiro, no máximo 10 por peixinho, sem resumir a spec.</li>
+  </ul>
+
   <h2>Como a Altis usa o EGM</h2>
   <p>O elefante é a sessão do projeto, que nasce na abertura e passa a ser a memória dele. Os peixinhos revisam a spec de cada requisito e a arquitetura. Onde o EGM entra:</p>
   <div class="tabela"><table>

@@ -10,9 +10,9 @@ documento de requisitos (sem a coluna "Fonte no legado") e alimentam o caderno d
 
 - Módulo: M02 — Catálogo e permissões
 - Status: rascunho | em revisão | aprovada | implementada
-- Origem: <atas do cliente ou brainstorm interno (docs/brainstorm/), decisões e documentos que sustentam o requisito, com link>
+- Origem: <atas do cliente ou brainstorm interno (docs/brainstorm/), decisões e documentos que sustentam o requisito, com o caminho entre crases>
 - Tipo: novo | mudança (MUD-<PROJETO>-nnn) | correção
-- Fonte no legado: <só em projeto de reconstrução: arquivos, triggers, procedures e telas do legado, com caminho>
+- Fonte no legado: <só em projeto de reconstrução: arquivos, triggers, procedures e telas do legado, com caminho e faixa de linhas>
 
 ## Complexidade
 
@@ -79,6 +79,13 @@ Sem diferença, escreva "Nenhuma: o sistema novo reproduz o comportamento atual.
 - **Tarefas.** Cada tarefa cobre passos do plano de implementação e tem no máximo 13 pontos. Acima disso, divida (ver
   `estimativa.md`). A seção **Tarefas** fica fora do documento de requisitos, como o plano.
 - **Risco.** O campo **Risco** decide quem aprova a spec: agente (baixo) ou arquiteto (alto). Ver `risco-spec.md`.
+  Ele também decide o tamanho da revisão dos peixinhos (`revisao-spec.md`).
+- **Citações sem link.** Outras specs, atas, decisões, protótipos e a MUD são citados pelo caminho entre crases, por
+  exemplo `docs/atas/2026-12-09-respostas.md` #12, e não por link Markdown. O `egm-review` acrescenta ao contexto de
+  cada peixinho todo arquivo com link na spec, e isso multiplica o custo da revisão. Os trechos que o peixinho precisa
+  vão em `specs/<RF>/revisao/contexto.md`.
+- **Fonte no legado com faixa de linhas.** Cite `arquivo:inicio-fim`, não o arquivo inteiro, salvo arquivo curto (até
+  300 linhas). A revisão monta o excerto do legado a partir dessas faixas.
 
 - Em projeto de reconstrução (`"tipo": "reconstrucao"` em `altis.json`), a fonte da verdade é o comportamento do
   legado. Cada regra cita o trecho do legado que a sustenta, e cada critério de aceite é verificável por um teste de

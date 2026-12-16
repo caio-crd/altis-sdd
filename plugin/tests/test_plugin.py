@@ -180,3 +180,12 @@ def test_base_do_prototipo_completa():
     script = SCRIPTS / "prototipo_base.sh"
     assert subprocess.run(["bash", "-n", str(script)]).returncode == 0
     assert 'CORE_UI_TAG="${CORE_UI_TAG:-v5.7.0}"' in script.read_text(encoding="utf-8")
+
+
+def test_revisao_da_spec_proporcional_e_sem_modo_interativo():
+    skill = (RAIZ / "skills" / "altis-revisar-spec" / "SKILL.md").read_text(encoding="utf-8")
+    assert "`revisao-spec.md`" in skill
+    assert (RAIZ / "referencias" / "revisao-spec.md").exists()
+    assert (RAIZ / "referencias" / "revisores" / "fidelidade-legado.md").exists()
+    assert "modo: interativo" not in skill, "a revisão roda em passada única (revisao-spec.md)"
+    assert "`docs/projeto/` (requisitos e arquitetura)" not in skill, "o peixinho não lê docs/projeto/ inteiro"

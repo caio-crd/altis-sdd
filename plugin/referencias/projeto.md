@@ -62,6 +62,6 @@ specs/
   indice.md      lista de módulos, RFs, RNs, RNFs e CTs com status
   M01-RF-001/
     spec.md
-    revisao/     relatórios dos peixinhos (egm-review)
+    revisao/     contexto.md (trechos que os peixinhos leem) e relatórios dos peixinhos (egm-review)
 prototipo/       protótipo navegável (altis-prototipar); ver prototipo.md
 ```
