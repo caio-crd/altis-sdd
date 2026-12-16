@@ -39,6 +39,9 @@ dados, validação de formulário, texto e mensagem, relatório que só lê dado
 
 Se `aprovacao.specBaixoRisco` for `"arquiteto"` em `altis.json`, toda spec vai para o arquiteto, como antes.
 
+O risco também decide o **tamanho da revisão**: a spec de baixo risco passa por 3 peixinhos, a de alto impacto pelos
+cinco estágios do `egm-review`, sempre em uma passada, com segunda rodada só quando há bloqueio. Ver `revisao-spec.md`.
+
 ## Rede de segurança
 
 - `altis-status` lista as specs aprovadas automaticamente desde o último planejamento. O arquiteto pode reabrir qualquer

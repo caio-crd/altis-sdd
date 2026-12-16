@@ -46,7 +46,9 @@ description: Escreve ou atualiza a spec de um requisito (M01-RF-001) com o elefa
    - todo critério de aceite é falsificável;
    - toda regra tem ID `RN-nnn` novo ou reutilizado;
    - nada foi deduzido: o que falta está em **Pendências**;
-   - o campo **Origem** aponta para atas ou decisões reais;
+   - o campo **Origem** aponta para atas ou decisões reais, pelo caminho entre crases e sem link Markdown (link faz a
+     revisão ler o arquivo inteiro; ver `revisao-spec.md`);
+   - em reconstrução, **Fonte no legado** cita faixas de linhas (`arquivo:inicio-fim`), não arquivos inteiros;
    - em reconstrução, toda regra cita o trecho do legado e todo critério pode ser verificado comparando legado e
      sistema novo com a mesma entrada;
    - em reconstrução, todo ponto em que a spec se afasta de **Comportamento do legado** está em **Diferenças em

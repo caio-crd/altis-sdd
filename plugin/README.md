@@ -97,6 +97,6 @@ Os peixinhos que revisam specs (compreensão, crítico, prontidão para implemen
 
 ## Referências
 
-Regras que todas as skills seguem, em [`referencias/`](referencias): princípios, gates, risco da spec, hierarquia e
+Regras que todas as skills seguem, em [`referencias/`](referencias): princípios, gates, risco da spec, tamanho da revisão da spec, hierarquia e
 estimativa, IDs, modelo de spec, análise técnica da Concepção, Reversa,
 estrutura do projeto (`altis.json`), documentos e GitLab (código, issues e pipelines). Ferramentas e MCPs em [mcp-ferramentas.md](mcp-ferramentas.md).

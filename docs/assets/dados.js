@@ -3,7 +3,7 @@
 // Base: fluxo de projetos v0.4 (reunião de 25/11/2026), reuniões de 08/12 e de dezembro de 2026 + Elephant-Goldfish Model (Google) + modelos de documentos da Altis.
 
 window.ALTIS = {
-  versao: "0.4.0",
+  versao: "0.5.0",
   atualizado: "16/12/2026",
 
   // Ciclo de vida: Concepção (opcional) → Preparação → Sprint → Release. A trilha 4 é futura.
@@ -275,7 +275,7 @@ window.ALTIS = {
       titulo: "Item suficientemente claro?", tipo: "decisao",
       descricao: "Encaminhar ao planejamento somente itens com informação suficiente. Os demais continuam no refinamento; não deduzir regras ausentes.",
       skill: "altis-revisar-spec", egm: "egm-review + egm-resolve", agentes: ["peixinho-compreensao", "peixinho-critico", "peixinho-prontidao"],
-      faz: "Peixinhos sem contexto revisam a spec em estágios: compreensão (consegue explicar de volta?), crítica antagônica (design, estrutura e estilo, com casos de borda e dependências ocultas) e prontidão para implementação (arquivos, estruturas e assinaturas presentes). No piloto foram sete peixinhos em duas rodadas. O elefante resolve os achados. Depois a skill confere o risco pelos critérios de alto impacto (mudança de escopo, arquitetura, dados existentes, segurança, dinheiro, regra compartilhada, tamanho, brainstorm sem validação do cliente, dúvida na revisão): sem nenhum, aprova e faz o merge; com algum, chama o arquiteto.",
+      faz: "Peixinhos sem contexto revisam a spec em estágios: compreensão (consegue explicar de volta?), crítica antagônica (design, estrutura e estilo, com casos de borda e dependências ocultas) e prontidão para implementação (arquivos, estruturas e assinaturas presentes). O tamanho da revisão segue o risco: 3 peixinhos na spec de baixo risco e os cinco estágios na de alto impacto, mais um leitor de fidelidade ao legado em reconstrução. Cada peixinho lê só a spec e um resumo do contexto que ela cita, em uma passada; a segunda rodada só acontece quando há achado bloqueante. O elefante resolve os achados. Depois a skill confere o risco pelos critérios de alto impacto (mudança de escopo, arquitetura, dados existentes, segurança, dinheiro, regra compartilhada, tamanho, brainstorm sem validação do cliente, dúvida na revisão): sem nenhum, aprova e faz o merge; com algum, chama o arquiteto.",
       entradas: "Spec atualizada, regras conhecidas e pendências.",
       saidas: "Risco conferido; spec aprovada (automaticamente se o risco for baixo, pelo arquiteto se for alto), ou pendências devolvidas ao refinamento.",
       artefatos: ["Parecer de revisão", "Spec aprovada"],
